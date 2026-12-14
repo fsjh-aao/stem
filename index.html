@@ -235,20 +235,21 @@
     padding: 24px 32px 36px;
   }
 
-  /* 抽籤規則醒目提示框（置於表單上方讓家長填表前一眼看清規則） */
+  /* 抽籤規則醒目提示框（置於表單上方，與表單同寬置中對齊） */
   .lottery-banner {
+    max-width: 820px;
+    margin: 0 auto 18px;
     background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-    border: 2.5px solid #f59e0b;
-    border-radius: 20px;
-    padding: 16px 22px;
+    border: 2px solid #f59e0b;
+    border-radius: 18px;
+    padding: 14px 20px;
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 22px;
+    gap: 14px;
   }
 
   .lottery-icon {
-    font-size: 2.9rem;
+    font-size: 2.3rem;
     flex-shrink: 0;
     animation: wobbleDice 3s ease-in-out infinite;
   }
@@ -261,37 +262,38 @@
 
   .lottery-text h4 {
     font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
-    font-size: 1.32rem;
+    font-size: 1.15rem;
     font-weight: 900;
     color: #92400e;
-    margin-bottom: 6px;
-    line-height: 1.45;
+    margin-bottom: 4px;
+    line-height: 1.4;
   }
 
   .lottery-text p {
-    font-size: 1.1rem;
+    font-size: 0.98rem;
     color: #78350f;
     font-weight: 500;
-    line-height: 1.8;
+    line-height: 1.65;
   }
 
   .highlight-num {
     background: #dc2626;
     color: #ffffff;
-    padding: 2px 11px;
-    border-radius: 8px;
+    padding: 1px 9px;
+    border-radius: 7px;
     font-weight: 900;
-    margin: 0 3px;
+    margin: 0 2px;
   }
 
-  /* 自訂大字體線上報名表單容器（移至頁面最上方核心區） */
+  /* 線上登記報名表單容器（聚焦適中寬度 820px 置中、排版緊湊） */
   .form-section {
+    max-width: 820px;
+    margin: 0 auto 16px;
     background: #ffffff;
-    border-radius: 26px;
-    border: 3px solid #93c5fd;
-    box-shadow: 0 10px 0 #dbeafe;
-    padding: 32px 32px 38px;
-    margin-bottom: 44px;
+    border-radius: 22px;
+    border: 2.5px solid #93c5fd;
+    box-shadow: 0 8px 0 #dbeafe;
+    padding: 22px 26px 26px;
   }
 
   .form-header-bar {
@@ -299,34 +301,34 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    padding-bottom: 20px;
-    border-bottom: 2.5px dashed #cbd5e1;
-    margin-bottom: 26px;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 2px dashed #cbd5e1;
+    margin-bottom: 18px;
   }
 
   .form-header-title {
     font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
-    font-size: 1.65rem;
+    font-size: 1.42rem;
     font-weight: 900;
     color: #1d4ed8;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
   /* 即時名額徽章 */
   .quota-badge {
     background: #eff6ff;
-    border: 2px solid #60a5fa;
+    border: 1.5px solid #60a5fa;
     color: #1e40af;
-    font-size: 1.08rem;
+    font-size: 0.96rem;
     font-weight: 900;
-    padding: 8px 18px;
+    padding: 6px 15px;
     border-radius: 50px;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
 
   .quota-badge.full {
@@ -335,11 +337,11 @@
     color: #b91c1c;
   }
 
-  /* 表單網格排版（寬螢幕雙欄、手機單欄） */
+  /* 表單網格排版（6 欄彈性配置：三欄／雙欄／全寬緊湊對齊） */
   .custom-form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px 26px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px 16px;
     text-align: left;
   }
 
@@ -348,41 +350,48 @@
     flex-direction: column;
   }
 
-  .form-group.full-width {
-    grid-column: 1 / -1;
-  }
+  .form-group.col-2 { grid-column: span 2; }
+  .form-group.col-3 { grid-column: span 3; }
+  .form-group.full-width { grid-column: 1 / -1; }
 
   .form-label {
-    font-size: 1.15rem;
+    font-size: 1.02rem;
     font-weight: 800;
     color: #1e293b;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     display: flex;
-    align-items: center;
-    gap: 6px;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .label-sub {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #64748b;
   }
 
   .req-star {
     color: #e11d48;
-    font-size: 1.22rem;
+    font-size: 1.08rem;
   }
 
   .form-hint {
-    font-size: 0.94rem;
+    font-size: 0.85rem;
     color: #64748b;
-    margin-bottom: 8px;
-    line-height: 1.5;
+    margin-bottom: 5px;
+    line-height: 1.4;
   }
 
   .form-input, .form-textarea {
     width: 100%;
     font-family: 'Noto Sans TC', sans-serif;
-    font-size: 1.15rem;
+    font-size: 1.02rem;
     color: #0f172a;
     background: #f8fafc;
-    border: 2.5px solid #cbd5e1;
-    border-radius: 16px;
-    padding: 14px 18px;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px 13px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   }
 
@@ -390,20 +399,19 @@
     outline: none;
     background: #ffffff;
     border-color: #2563eb;
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
   }
 
   .form-textarea {
-    min-height: 100px;
+    min-height: 68px;
     resize: vertical;
   }
 
-  /* 大按鈕式單選卡片 */
+  /* 緊湊按鈕式單選卡片 */
   .radio-cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-top: 2px;
+    gap: 10px;
   }
 
   .radio-option {
@@ -422,12 +430,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 14px 16px;
+    gap: 7px;
+    padding: 9px 12px;
     background: #f8fafc;
-    border: 2.5px solid #cbd5e1;
-    border-radius: 16px;
-    font-size: 1.12rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 1rem;
     font-weight: 700;
     color: #334155;
     transition: all 0.2s ease;
@@ -438,7 +446,7 @@
     background: #eff6ff;
     border-color: #2563eb;
     color: #1d4ed8;
-    box-shadow: 0 4px 0 #bfdbfe;
+    box-shadow: 0 3px 0 #bfdbfe;
   }
 
   .radio-option:hover .radio-box {
@@ -448,24 +456,24 @@
   /* 送出按鈕 */
   .submit-wrap {
     grid-column: 1 / -1;
-    margin-top: 10px;
+    margin-top: 6px;
     text-align: center;
   }
 
   .submit-btn {
     width: 100%;
-    max-width: 440px;
+    max-width: 360px;
     cursor: pointer;
     border: none;
     background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
     color: #ffffff;
     font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
-    font-size: 1.35rem;
+    font-size: 1.2rem;
     font-weight: 900;
-    letter-spacing: 0.06em;
-    padding: 17px 34px;
-    border-radius: 20px;
-    box-shadow: 0 6px 0 #1d4ed8, 0 12px 24px rgba(37, 99, 235, 0.25);
+    letter-spacing: 0.05em;
+    padding: 13px 28px;
+    border-radius: 16px;
+    box-shadow: 0 5px 0 #1d4ed8, 0 10px 20px rgba(37, 99, 235, 0.22);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
 
@@ -511,17 +519,18 @@
   /* Email 6 碼驗證碼區塊 */
   .otp-verify-box {
     background: #f0f9ff;
-    border: 2px solid #93c5fd;
-    border-radius: 20px;
-    padding: 20px 22px;
+    border: 1.5px solid #93c5fd;
+    border-radius: 16px;
+    padding: 14px 16px;
     display: grid;
-    grid-template-columns: 1.45fr 1fr;
-    gap: 18px 22px;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 12px 16px;
+    align-items: end;
   }
 
   .email-otp-row {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     align-items: stretch;
   }
 
@@ -537,10 +546,10 @@
     background: #2563eb;
     color: #ffffff;
     font-family: 'Noto Sans TC', sans-serif;
-    font-size: 1.02rem;
+    font-size: 0.94rem;
     font-weight: 800;
-    padding: 0 18px;
-    border-radius: 16px;
+    padding: 0 14px;
+    border-radius: 12px;
     white-space: nowrap;
     transition: all 0.2s ease;
   }
@@ -1002,13 +1011,15 @@
     .cards-grid { grid-template-columns: 1fr; gap: 20px; }
     .info-grid { grid-template-columns: 1fr; }
     .lottery-banner { flex-direction: column; text-align: center; }
-    .form-section { padding: 24px 18px 28px; }
+    .form-section { padding: 18px 14px 22px; }
     .form-header-bar { justify-content: center; text-align: center; }
-    .custom-form-grid { grid-template-columns: 1fr; }
+    .custom-form-grid { grid-template-columns: 1fr; gap: 12px; }
+    .form-group.col-2, .form-group.col-3, .form-group.full-width { grid-column: auto; }
     .radio-cards { grid-template-columns: 1fr; }
-    .otp-verify-box { grid-template-columns: 1fr; padding: 16px; }
+    .radio-cards.gender-radios { grid-template-columns: repeat(2, 1fr); }
+    .otp-verify-box { grid-template-columns: 1fr; padding: 14px; }
     .email-otp-row { flex-direction: column; }
-    .otp-send-btn { padding: 13px 16px; }
+    .otp-send-btn { padding: 11px 14px; }
   }
 </style>
 </head>
@@ -1090,22 +1101,19 @@
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
         </div>
 
-        <div class="form-group">
+        <div class="form-group col-2">
           <label class="form-label" for="studentName">學生姓名 <span class="req-star">*</span></label>
-          <span class="form-hint">請填寫學生中文全名</span>
-          <input type="text" id="studentName" class="form-input" placeholder="例如：王小明" maxlength="20" required>
+          <input type="text" id="studentName" class="form-input" placeholder="中文全名，如：王小明" maxlength="20" required>
         </div>
 
-        <div class="form-group">
+        <div class="form-group col-2">
           <label class="form-label" for="elementarySchool">就讀國小 <span class="req-star">*</span></label>
-          <span class="form-hint">請填寫目前就讀的國小名稱</span>
-          <input type="text" id="elementarySchool" class="form-input" placeholder="例如：福山國小、新莊國小" maxlength="30" required>
+          <input type="text" id="elementarySchool" class="form-input" placeholder="例如：福山國小" maxlength="30" required>
         </div>
 
-        <div class="form-group">
+        <div class="form-group col-2">
           <label class="form-label">學生性別 <span class="req-star">*</span></label>
-          <span class="form-hint">請點選學生性別</span>
-          <div class="radio-cards">
+          <div class="radio-cards gender-radios">
             <label class="radio-option">
               <input type="radio" name="gender" value="男" required>
               <div class="radio-box">👦 男</div>
@@ -1117,24 +1125,21 @@
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group col-3">
           <label class="form-label" for="parentName">家長姓名 <span class="req-star">*</span></label>
-          <span class="form-hint">請填寫主要聯絡家長姓名</span>
-          <input type="text" id="parentName" class="form-input" placeholder="請輸入家長姓名" maxlength="20" required>
+          <input type="text" id="parentName" class="form-input" placeholder="主要聯絡家長姓名" maxlength="20" required>
         </div>
 
-        <div class="form-group full-width">
-          <label class="form-label" for="phone">家長聯絡手機 <span class="req-star">*</span></label>
-          <span class="form-hint">營隊期間緊急聯繫使用（10 碼手機，同一位學生請勿重複報名）</span>
-          <input type="tel" id="phone" class="form-input" placeholder="例如：0912345678" pattern="^09\d{8}$" maxlength="10" required>
+        <div class="form-group col-3">
+          <label class="form-label" for="phone">家長聯絡手機 <span class="req-star">*</span> <span class="label-sub">（緊急聯繫用）</span></label>
+          <input type="tel" id="phone" class="form-input" placeholder="10 碼手機，如：0912345678" pattern="^09\d{8}$" maxlength="10" required>
         </div>
 
         <!-- Email 與 6 碼驗證碼區塊（防惡意灌水並確保能收到錄取通知） -->
         <div class="form-group full-width">
           <div class="otp-verify-box">
             <div class="form-group">
-              <label class="form-label" for="email">聯絡 Email <span class="req-star">*</span></label>
-              <span class="form-hint">填寫信箱後請點擊「寄送驗證碼」，確保能正常收到錄取通知</span>
+              <label class="form-label" for="email">聯絡 Email <span class="req-star">*</span> <span class="label-sub">（錄取通知信箱）</span></label>
               <div class="email-otp-row">
                 <input type="email" id="email" class="form-input" placeholder="例如：parent@example.com" maxlength="100" required>
                 <button type="button" class="otp-send-btn" id="sendOtpBtn" onclick="requestEmailOtp()">📩 寄送驗證碼</button>
@@ -1143,8 +1148,7 @@
 
             <div class="form-group">
               <label class="form-label" for="otpCode">Email 6 碼驗證碼 <span class="req-star">*</span></label>
-              <span class="form-hint">請輸入信箱收到的 6 位數字（10 分鐘內有效）</span>
-              <input type="text" id="otpCode" class="form-input otp-code-input" placeholder="000000" inputmode="numeric" pattern="^\d{6}$" maxlength="6" autocomplete="one-time-code" required>
+              <input type="text" id="otpCode" class="form-input otp-code-input" placeholder="6 位數字" inputmode="numeric" pattern="^\d{6}$" maxlength="6" autocomplete="one-time-code" required>
             </div>
 
             <div class="otp-feedback" id="otpFeedback"></div>
@@ -1153,7 +1157,6 @@
 
         <div class="form-group full-width">
           <label class="form-label">每日放學（12:00）接送方式 <span class="req-star">*</span></label>
-          <span class="form-hint">為確保學生放學安全，請選擇每日中午 12:00 下課後的返家方式</span>
           <div class="radio-cards">
             <label class="radio-option">
               <input type="radio" name="pickupMethod" value="家長親自接送" required>
@@ -1167,9 +1170,8 @@
         </div>
 
         <div class="form-group full-width">
-          <label class="form-label" for="notes">特殊需求或備註</label>
-          <span class="form-hint">若有過敏、特殊身體狀況或其他需協助事項請填寫於此（無則免填）</span>
-          <textarea id="notes" class="form-textarea" placeholder="無特殊需求可留白"></textarea>
+          <label class="form-label" for="notes">特殊需求或備註 <span class="label-sub">（過敏、身體狀況等，無則免填）</span></label>
+          <textarea id="notes" class="form-textarea" rows="2" placeholder="無特殊需求可留白"></textarea>
         </div>
 
         <div class="submit-wrap">
