@@ -1172,16 +1172,11 @@
       <div class="results-wrapper">
         <div class="results-hero-card">
           <h2>🎉 116 年寒假生活科技體驗營 抽籤錄取名單公告</h2>
-          <p id="resultsMetaText">已寄發錄取暨行前通知／備取通知信至報名 Email 信箱。若有正取同學不克參加，將依備取序號依序通知遞補。</p>
+          <p id="resultsMetaText">已寄發錄取暨行前通知／抽籤結果通知信至報名 Email 信箱。</p>
         </div>
 
-        <h3 class="results-group-title admitted">✅ 正取名單（共 <span id="admittedCountNum">0</span> 名）</h3>
+        <h3 class="results-group-title admitted">🎉 抽籤錄取名單（共 <span id="admittedCountNum">0</span> 名）</h3>
         <div class="results-grid" id="admittedListGrid"></div>
-
-        <div id="waitlistBlock" style="display: none;">
-          <h3 class="results-group-title waitlist">⏳ 備取名單（依遞補順序排列，共 <span id="waitlistCountNum">0</span> 名）</h3>
-          <div class="results-grid" id="waitlistListGrid"></div>
-        </div>
       </div>
     </div>
 
@@ -1192,7 +1187,7 @@
       <div class="lottery-icon">🎲</div>
       <div class="lottery-text">
         <h4>錄取方式公告：限額登記 30 人（至 1/7 止），1/8 隨機抽籤錄取 15 人！</h4>
-        <p>線上登記報名即日起至 <strong>116 年 1 月 7 日（四）</strong>止，開放上限 <span class="highlight-num">30 人</span>（額滿即自動關閉表單）。將於 <strong>116 年 1 月 8 日（五）</strong>由系統<strong>隨機抽籤錄取正取 <span class="highlight-num">15 人</span></strong>（其餘列為備取），錄取名單與行前通知將以 Email 通知，並同步公布於本網頁。</p>
+        <p>線上登記報名即日起至 <strong>116 年 1 月 7 日（四）</strong>止，開放上限 <span class="highlight-num">30 人</span>（額滿即自動關閉表單）。將於 <strong>116 年 1 月 8 日（五）</strong>由系統<strong>隨機抽籤錄取 <span class="highlight-num">15 人</span></strong>，錄取名單與行前通知將以 Email 通知，並同步公布於本網頁。</p>
       </div>
     </div>
 
@@ -1511,7 +1506,7 @@
           <div class="info-icon">🎲</div>
           <div>
             <div class="info-label">抽籤與結果通知</div>
-            <div class="info-value">116 年 1 月 8 日（五）抽籤正取 15 人，以 Email 通知並公布於本網頁</div>
+            <div class="info-value">116 年 1 月 8 日（五）抽籤錄取 15 人，以 Email 通知並公布於本網頁</div>
           </div>
         </div>
 
@@ -1608,7 +1603,7 @@
     const meta = document.getElementById('resultsMetaText');
     if (meta) {
       const timeNote = results.publishedAt ? `（公布時間：${escapeHtml(results.publishedAt)}）` : '';
-      meta.innerHTML = `已寄發正取暨行前通知／備取通知信至報名 Email 信箱 ${timeNote}<br>※ 為保護學生個資，姓名中間字以 ○ 遮蔽；若有正取不克參加將依備取序號遞補通知。`;
+      meta.innerHTML = `已寄發抽籤結果與行前通知信至報名 Email 信箱 ${timeNote}<br>※ 為保護學生個資，姓名中間字以 ○ 遮蔽；若錄取同學臨時不克參加，請電洽福山國中教務處 (07) 350-1581。`;
     }
 
     document.getElementById('admittedCountNum').textContent = results.admitted.length;
@@ -1618,27 +1613,9 @@
           <div class="result-student">${escapeHtml(item.maskedName)}</div>
           <div class="result-school">${escapeHtml(item.school)}</div>
         </div>
-        <span class="result-seq">${escapeHtml(item.seq)}</span>
+        <span class="result-seq">🎉 錄取</span>
       </div>
     `).join('');
-
-    const waitlist = Array.isArray(results.waitlist) ? results.waitlist : [];
-    const waitlistBlock = document.getElementById('waitlistBlock');
-    if (waitlist.length > 0) {
-      waitlistBlock.style.display = 'block';
-      document.getElementById('waitlistCountNum').textContent = waitlist.length;
-      document.getElementById('waitlistListGrid').innerHTML = waitlist.map(item => `
-        <div class="result-card waitlist">
-          <div>
-            <div class="result-student">${escapeHtml(item.maskedName)}</div>
-            <div class="result-school">${escapeHtml(item.school)}</div>
-          </div>
-          <span class="result-seq">${escapeHtml(item.seq)}</span>
-        </div>
-      `).join('');
-    } else {
-      waitlistBlock.style.display = 'none';
-    }
 
     syncInfoQuotaPill('🎉 抽籤錄取名單已公布', false);
 
@@ -1765,7 +1742,7 @@
     form.style.display = 'none';
     panel.className = 'status-panel full';
     title.textContent = '感謝大家的熱情支持！本營隊登記報名人數已達 30 人上限';
-    msg.innerHTML = '目前已停止受理線上登記報名。<br>將於 <strong>116 年 1 月 8 日（五）</strong>由 30 名登記者中<strong>隨機抽籤錄取正取 15 人</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581。';
+    msg.innerHTML = '目前已停止受理線上登記報名。<br>將於 <strong>116 年 1 月 8 日（五）</strong>由 30 名登記者中<strong>隨機抽籤錄取 15 人</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581。';
   }
 
   function showOtpFeedback(type, text) {
@@ -1890,7 +1867,7 @@
         form.style.display = 'none';
         panel.className = 'status-panel success';
         title.textContent = '📋 已完成登記報名！（尚待 1/8 抽籤通知）';
-        msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<br>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）</strong>止（上限 30 人），將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>「隨機抽籤」錄取正取 15 人</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581。`;
+        msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<br>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）</strong>止（上限 30 人），將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>「隨機抽籤」錄取 15 人</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581。`;
         panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else if (resData.status === 'full') {
         showFullState(resData.currentCount, resData.maxApplicants);
