@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-14 23:25 -->
+<!-- 修訂日期時間：2026-12-15 07:47 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -615,11 +615,72 @@
     background: #f0f9ff;
     border: 1.5px solid #93c5fd;
     border-radius: 16px;
-    padding: 14px 16px;
+    padding: 13px 16px 14px;
     display: grid;
     grid-template-columns: 1.8fr 1fr;
-    gap: 12px 16px;
+    gap: 10px 16px;
     align-items: end;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .otp-verify-box.verified {
+    background: #f0fdf4;
+    border-color: #4ade80;
+  }
+
+  .otp-step-bar {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px dashed #bfdbfe;
+  }
+
+  .otp-verify-box.verified .otp-step-bar {
+    border-bottom-color: #86efac;
+  }
+
+  .otp-step-title {
+    font-size: 0.94rem;
+    font-weight: 900;
+    color: #1e40af;
+    line-height: 1.4;
+  }
+
+  .otp-verify-box.verified .otp-step-title {
+    color: #166534;
+  }
+
+  .otp-status-pill {
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 2px 11px;
+    border-radius: 999px;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+
+  .otp-status-pill.pending {
+    background: #e2e8f0;
+    color: #475569;
+  }
+
+  .otp-status-pill.checking {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .otp-status-pill.verified {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .otp-status-pill.invalid {
+    background: #fee2e2;
+    color: #991b1b;
   }
 
   .email-otp-row {
@@ -661,12 +722,12 @@
 
   .otp-feedback {
     grid-column: 1 / -1;
-    font-size: 0.98rem;
+    font-size: 0.94rem;
     font-weight: 700;
-    padding: 10px 14px;
+    padding: 9px 13px;
     border-radius: 12px;
     display: none;
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
   .otp-feedback.info {
@@ -674,6 +735,13 @@
     background: #ecfdf5;
     border: 1.5px solid #6ee7b7;
     color: #065f46;
+  }
+
+  .otp-feedback.checking {
+    display: block;
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    color: #92400e;
   }
 
   .otp-feedback.error {
@@ -687,6 +755,12 @@
     letter-spacing: 0.35em;
     font-weight: 900;
     text-align: center;
+  }
+
+  .otp-verify-box.verified .otp-code-input {
+    border-color: #22c55e;
+    background: #ffffff;
+    color: #15803d;
   }
 
   /* 隱藏防機器人陷阱欄位（一般使用者不可見） */
@@ -1036,27 +1110,31 @@
   }
 
   /* 營隊資訊清單區 */
+  .info-heading {
+    margin-bottom: 14px;
+  }
+
   .info-panel {
     background: #ffffff;
-    border-radius: 26px;
+    border-radius: 20px;
     border: 2.5px solid #a7f3d0;
-    box-shadow: 0 8px 0 #d1fae5;
-    padding: 30px;
+    box-shadow: 0 6px 0 #d1fae5;
+    padding: 16px 18px;
   }
 
   .info-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    gap: 10px 12px;
   }
 
   .info-item {
     display: flex;
     align-items: flex-start;
-    gap: 15px;
+    gap: 10px;
     background: #f8fafc;
-    padding: 18px 20px;
-    border-radius: 18px;
+    padding: 10px 14px;
+    border-radius: 14px;
     border: 1.5px solid #e2e8f0;
     transition: border-color 0.2s ease, background 0.2s ease;
   }
@@ -1067,22 +1145,25 @@
   }
 
   .info-icon {
-    font-size: 1.7rem;
-    line-height: 1.3;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    flex-shrink: 0;
+    margin-top: 1px;
   }
 
   .info-label {
-    font-size: 0.98rem;
+    font-size: 0.86rem;
     font-weight: 700;
     color: #64748b;
-    margin-bottom: 4px;
+    line-height: 1.3;
+    margin-bottom: 2px;
   }
 
   .info-value {
-    font-size: 1.16rem;
+    font-size: 1rem;
     font-weight: 700;
     color: #0f172a;
-    line-height: 1.6;
+    line-height: 1.42;
   }
 
   /* 手機版自動調整 */
@@ -1103,7 +1184,9 @@
     .theme-stickers, .intro-cta-row { justify-content: center; }
     .section-heading { font-size: 1.48rem; }
     .cards-grid { grid-template-columns: 1fr; gap: 20px; }
-    .info-grid { grid-template-columns: 1fr; }
+    .info-panel { padding: 12px; }
+    .info-grid { grid-template-columns: 1fr; gap: 8px; }
+    .info-item { padding: 10px 12px; }
     .results-grid { grid-template-columns: 1fr; }
     .lottery-banner { flex-direction: column; text-align: center; }
     .form-section { padding: 18px 14px 22px; }
@@ -1212,6 +1295,31 @@
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
         </div>
 
+        <!-- 步驟 1：Email 與 6 碼即時驗證碼區塊（置於表單最上方，先確認信箱可驗證再填資料） -->
+        <div class="form-group full-width">
+          <div class="otp-verify-box" id="otpVerifyBox">
+            <div class="otp-step-bar">
+              <span class="otp-step-title">🔐 步驟 1：先驗證聯絡 Email（輸滿 6 碼自動即時驗證）</span>
+              <span class="otp-status-pill pending" id="otpStatusPill">尚未驗證</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">聯絡 Email <span class="req-star">*</span> <span class="label-sub">（錄取通知信箱）</span></label>
+              <div class="email-otp-row">
+                <input type="email" id="email" class="form-input" placeholder="例如：parent@example.com" maxlength="100" oninput="handleEmailInputChange()" required>
+                <button type="button" class="otp-send-btn" id="sendOtpBtn" onclick="requestEmailOtp()">📩 寄送驗證碼</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="otpCode">Email 6 碼驗證碼 <span class="req-star">*</span></label>
+              <input type="text" id="otpCode" class="form-input otp-code-input" placeholder="6 位數字" inputmode="numeric" pattern="^\d{6}$" maxlength="6" autocomplete="one-time-code" oninput="handleOtpCodeInput()" required>
+            </div>
+
+            <div class="otp-feedback" id="otpFeedback"></div>
+          </div>
+        </div>
+
         <div class="form-group col-2">
           <label class="form-label" for="studentName">學生姓名 <span class="req-star">*</span></label>
           <input type="text" id="studentName" class="form-input" placeholder="中文全名，如：王小明" maxlength="20" required>
@@ -1244,26 +1352,6 @@
         <div class="form-group col-3">
           <label class="form-label" for="phone">家長聯絡手機 <span class="req-star">*</span> <span class="label-sub">（緊急聯繫用）</span></label>
           <input type="tel" id="phone" class="form-input" placeholder="10 碼手機，如：0912345678" pattern="^09\d{8}$" maxlength="10" required>
-        </div>
-
-        <!-- Email 與 6 碼驗證碼區塊（防惡意灌水並確保能收到錄取通知） -->
-        <div class="form-group full-width">
-          <div class="otp-verify-box">
-            <div class="form-group">
-              <label class="form-label" for="email">聯絡 Email <span class="req-star">*</span> <span class="label-sub">（錄取通知信箱）</span></label>
-              <div class="email-otp-row">
-                <input type="email" id="email" class="form-input" placeholder="例如：parent@example.com" maxlength="100" required>
-                <button type="button" class="otp-send-btn" id="sendOtpBtn" onclick="requestEmailOtp()">📩 寄送驗證碼</button>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="otpCode">Email 6 碼驗證碼 <span class="req-star">*</span></label>
-              <input type="text" id="otpCode" class="form-input otp-code-input" placeholder="6 位數字" inputmode="numeric" pattern="^\d{6}$" maxlength="6" autocomplete="one-time-code" required>
-            </div>
-
-            <div class="otp-feedback" id="otpFeedback"></div>
-          </div>
         </div>
 
         <div class="form-group full-width">
@@ -1459,7 +1547,7 @@
     </div>
 
     <!-- 營隊基本資訊 -->
-    <h2 class="section-heading">📋 營隊資訊一覽表</h2>
+    <h2 class="section-heading info-heading">📋 營隊資訊一覽表</h2>
     <div class="info-panel">
       <div class="info-grid">
         <div class="info-item">
@@ -1528,7 +1616,7 @@
       </div>
     </div>
 
-    <div style="text-align: center; margin-top: 28px;">
+    <div style="text-align: center; margin-top: 20px;">
       <button type="button" class="submit-btn" onclick="switchTab('form', true)">📝 立即前往登記報名</button>
     </div>
     </div>
@@ -1541,6 +1629,10 @@
   const DEFAULT_REG_END_TIME = '2027-01-07T23:59:59+08:00';
   let otpCooldownTimer = null;
   let deadlineTimer = null;
+  let verifiedEmail = '';
+  let verifiedOtpCode = '';
+  let lastInvalidOtpPair = '';
+  let otpVerifySeq = 0;
 
   function escapeHtml(str) {
     return String(str || '')
@@ -1747,8 +1839,139 @@
 
   function showOtpFeedback(type, text) {
     const box = document.getElementById('otpFeedback');
+    if (!type || !text) {
+      box.className = 'otp-feedback';
+      box.textContent = '';
+      return;
+    }
     box.className = 'otp-feedback ' + type;
     box.textContent = text;
+  }
+
+  function setOtpStatusPill(state, text) {
+    const pill = document.getElementById('otpStatusPill');
+    const verifyBox = document.getElementById('otpVerifyBox');
+    if (pill) {
+      pill.className = 'otp-status-pill ' + state;
+      pill.textContent = text;
+    }
+    if (verifyBox) {
+      verifyBox.classList.toggle('verified', state === 'verified');
+    }
+  }
+
+  function resetOtpVerificationState(clearFeedback) {
+    otpVerifySeq++;
+    verifiedEmail = '';
+    verifiedOtpCode = '';
+    lastInvalidOtpPair = '';
+    setOtpStatusPill('pending', '尚未驗證');
+    if (clearFeedback) {
+      showOtpFeedback('', '');
+    }
+  }
+
+  function handleEmailInputChange() {
+    const currentEmail = document.getElementById('email').value.trim().toLowerCase();
+    if (verifiedEmail && currentEmail !== verifiedEmail) {
+      resetOtpVerificationState(false);
+      showOtpFeedback('error', '⚠️ 聯絡 Email 已變更，請重新點擊「寄送驗證碼」並驗證。');
+    } else if (lastInvalidOtpPair && !lastInvalidOtpPair.startsWith(currentEmail + '|')) {
+      lastInvalidOtpPair = '';
+    }
+  }
+
+  function handleOtpCodeInput() {
+    const otpInput = document.getElementById('otpCode');
+    const digitsOnly = otpInput.value.replace(/\D/g, '').slice(0, 6);
+    if (otpInput.value !== digitsOnly) {
+      otpInput.value = digitsOnly;
+    }
+
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    if (digitsOnly.length < 6) {
+      if (verifiedEmail || verifiedOtpCode || lastInvalidOtpPair) {
+        resetOtpVerificationState(false);
+      } else {
+        setOtpStatusPill('pending', '尚未驗證');
+      }
+      return;
+    }
+
+    if (email && email === verifiedEmail && digitsOnly === verifiedOtpCode) {
+      return;
+    }
+
+    verifyEmailOtp();
+  }
+
+  async function verifyEmailOtp() {
+    const emailInput = document.getElementById('email');
+    const otpInput = document.getElementById('otpCode');
+    const emailRaw = emailInput.value.trim();
+    const emailNorm = emailRaw.toLowerCase();
+    const code = otpInput.value.trim();
+
+    if (!/^\d{6}$/.test(code)) return;
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailRaw)) {
+      setOtpStatusPill('invalid', '❌ 請先填信箱');
+      showOtpFeedback('error', '⚠️ 請先輸入正確的 Email 信箱並點擊「寄送驗證碼」。');
+      emailInput.focus();
+      return;
+    }
+
+    const seq = ++otpVerifySeq;
+    verifiedEmail = '';
+    verifiedOtpCode = '';
+    lastInvalidOtpPair = '';
+    setOtpStatusPill('checking', '⏳ 驗證中…');
+    showOtpFeedback('checking', '⏳ 正在即時驗證 6 碼驗證碼，請稍候…');
+
+    try {
+      const response = await fetch(GAS_WEBAPP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'verifyOtp',
+          email: emailRaw,
+          otpCode: code,
+          website: document.getElementById('website').value
+        })
+      });
+
+      const resData = await response.json();
+      if (seq !== otpVerifySeq) return; // 忽略已被新輸入取代的舊回應
+
+      if (resData.status === 'otp_verified') {
+        verifiedEmail = emailNorm;
+        verifiedOtpCode = code;
+        lastInvalidOtpPair = '';
+        setOtpStatusPill('verified', '✅ 已驗證');
+        showOtpFeedback('info', '✅ ' + (resData.message || 'Email 驗證成功！請繼續填寫下方報名資料。'));
+        const studentNameEl = document.getElementById('studentName');
+        if (document.activeElement === otpInput && studentNameEl && !studentNameEl.value.trim()) {
+          studentNameEl.focus();
+        }
+      } else if (resData.status === 'otp_invalid') {
+        lastInvalidOtpPair = emailNorm + '|' + code;
+        setOtpStatusPill('invalid', '❌ 驗證失敗');
+        showOtpFeedback('error', '⚠️ ' + (resData.message || '驗證碼不正確，請重新確認信箱內容。'));
+      } else if (resData.status === 'closed') {
+        showClosedState(resData.message);
+      } else if (resData.status === 'error' && String(resData.message || '').includes('學生中文姓名')) {
+        // 相容尚未重新部署 GAS 的過渡狀態
+        setOtpStatusPill('pending', '待送出驗證');
+        showOtpFeedback('info', 'ℹ️ 已填妥 6 碼驗證碼，將於送出表單時一併完成驗證。');
+      } else {
+        setOtpStatusPill('invalid', '❌ 驗證異常');
+        showOtpFeedback('error', '⚠️ ' + (resData.message || '驗證失敗，請稍後再試。'));
+      }
+    } catch (err) {
+      if (seq !== otpVerifySeq) return;
+      setOtpStatusPill('pending', '待送出驗證');
+      showOtpFeedback('error', '⚠️ 即時驗證連線異常，您仍可繼續填寫並於送出表單時驗證。');
+    }
   }
 
   function startOtpCooldown(seconds) {
@@ -1781,9 +2004,12 @@
     }
 
     const btn = document.getElementById('sendOtpBtn');
+    const otpInput = document.getElementById('otpCode');
+    resetOtpVerificationState(false);
+    otpInput.value = '';
     btn.disabled = true;
     btn.textContent = '⏳ 寄送中…';
-    showOtpFeedback('info', '正在寄送 6 碼驗證碼至您的信箱，請稍候…');
+    showOtpFeedback('checking', '⏳ 正在寄送 6 碼驗證碼至您的信箱，請稍候…');
 
     try {
       const response = await fetch(GAS_WEBAPP_URL, {
@@ -1799,9 +2025,9 @@
       const resData = await response.json();
 
       if (resData.status === 'otp_sent') {
-        showOtpFeedback('info', `✅ 驗證碼已寄送至 ${email}（10 分鐘內有效），請至信箱查收並填入右側欄位（若沒看到請檢查垃圾信件匣）。`);
+        showOtpFeedback('info', `✅ 驗證碼已寄送至 ${email}（10 分鐘內有效），請至信箱查收並填入右側欄位，輸滿 6 碼將自動即時驗證（若沒看到請檢查垃圾信件匣）。`);
         startOtpCooldown(60);
-        document.getElementById('otpCode').focus();
+        otpInput.focus();
       } else if (resData.status === 'cooldown') {
         showOtpFeedback('error', '⏳ ' + resData.message);
         startOtpCooldown(60);
@@ -1829,6 +2055,15 @@
       return;
     }
 
+    const emailRaw = document.getElementById('email').value.trim();
+    const otpCodeVal = document.getElementById('otpCode').value.trim();
+    if (lastInvalidOtpPair && lastInvalidOtpPair === (emailRaw.toLowerCase() + '|' + otpCodeVal)) {
+      showOtpFeedback('error', '⚠️ 此驗證碼尚未通過驗證，請重新確認信箱中的 6 碼數字或重新寄送驗證碼。');
+      document.getElementById('otpCode').focus();
+      document.getElementById('otpVerifyBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
     const submitBtn = document.getElementById('submitBtn');
     submitBtn.disabled = true;
     submitBtn.textContent = '⏳ 資料驗證與傳送中，請稍候…';
@@ -1840,8 +2075,8 @@
       gender: document.querySelector('input[name="gender"]:checked').value,
       parentName: document.getElementById('parentName').value.trim(),
       phone: document.getElementById('phone').value.trim(),
-      email: document.getElementById('email').value.trim(),
-      otpCode: document.getElementById('otpCode').value.trim(),
+      email: emailRaw,
+      otpCode: otpCodeVal,
       pickupMethod: document.querySelector('input[name="pickupMethod"]:checked').value,
       notes: document.getElementById('notes').value.trim(),
       website: document.getElementById('website').value
@@ -1874,9 +2109,14 @@
       } else if (resData.status === 'closed') {
         showClosedState(resData.message);
       } else if (resData.status === 'otp_invalid') {
+        verifiedEmail = '';
+        verifiedOtpCode = '';
+        lastInvalidOtpPair = payload.email.toLowerCase() + '|' + payload.otpCode;
+        setOtpStatusPill('invalid', '❌ 驗證失敗');
         showOtpFeedback('error', '⚠️ ' + resData.message);
         alert(resData.message);
         document.getElementById('otpCode').focus();
+        document.getElementById('otpVerifyBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
         submitBtn.disabled = false;
         submitBtn.textContent = '✨ 確認送出登記報名 ✨';
       } else if (resData.status === 'duplicate') {
