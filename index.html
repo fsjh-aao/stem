@@ -792,16 +792,16 @@
     <div class="lottery-banner">
       <div class="lottery-icon">🎲</div>
       <div class="lottery-text">
-        <h4>錄取方式公告：限額報名 30 人，隨機抽籤錄取 15 人！</h4>
-        <p>線上報名開放上限 <span class="highlight-num">30 人</span>（系統額滿即自動關閉表單），報名截止後將由系統<strong>隨機抽籤錄取正取 <span class="highlight-num">15 人</span></strong>（其餘列為備取），錄取名單與行前通知將以 Email 及簡訊通知。</p>
+        <h4>錄取方式公告：限額登記 30 人（至 1/7 止），1/8 隨機抽籤錄取 15 人！</h4>
+        <p>線上登記報名即日起至 <strong>116 年 1 月 7 日（四）</strong>止，開放上限 <span class="highlight-num">30 人</span>（額滿即自動關閉表單）。將於 <strong>116 年 1 月 8 日（五）</strong>由系統<strong>隨機抽籤錄取正取 <span class="highlight-num">15 人</span></strong>（其餘列為備取），錄取名單與行前通知將以 Email 及簡訊通知。</p>
       </div>
     </div>
 
-    <!-- 線上報名表單（置於標題正下方，家長開啟網頁即可直接填寫） -->
+    <!-- 線上登記報名表單（置於標題正下方，家長開啟網頁即可直接填寫） -->
     <div class="form-section" id="registrationSection">
       <div class="form-header-bar">
-        <div class="form-header-title">📝 線上報名表單填寫區</div>
-        <div class="quota-badge" id="quotaBadge">⏳ 正在確認目前報名名額…</div>
+        <div class="form-header-title">📝 線上登記報名填寫區</div>
+        <div class="quota-badge" id="quotaBadge">⏳ 正在確認目前登記名額…</div>
       </div>
 
       <!-- 狀態提示面板（已額滿 或 報名成功 時顯示） -->
@@ -901,7 +901,7 @@
         </div>
 
         <div class="submit-wrap">
-          <button type="submit" class="submit-btn" id="submitBtn">✨ 確認送出線上報名 ✨</button>
+          <button type="submit" class="submit-btn" id="submitBtn">✨ 確認送出登記報名 ✨</button>
         </div>
       </form>
     </div>
@@ -1012,6 +1012,22 @@
         </div>
 
         <div class="info-item">
+          <div class="info-icon">🗓️</div>
+          <div>
+            <div class="info-label">登記報名截止</div>
+            <div class="info-value">116 年 1 月 7 日（四）止（上限 30 人，額滿即止）</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🎲</div>
+          <div>
+            <div class="info-label">抽籤與結果通知</div>
+            <div class="info-value">116 年 1 月 8 日（五）隨機抽籤正取 15 人並通知</div>
+          </div>
+        </div>
+
+        <div class="info-item">
           <div class="info-icon">📞</div>
           <div>
             <div class="info-label">洽詢窗口</div>
@@ -1050,7 +1066,7 @@
   async function checkQuotaStatus() {
     const badge = document.getElementById('quotaBadge');
     if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes('請在這裡貼上')) {
-      badge.textContent = '📌 限額 30 名（抽籤錄取 15 名）';
+      badge.textContent = '📌 限額登記 30 名（1/8 抽籤錄取 15 名）';
       return;
     }
 
@@ -1062,10 +1078,10 @@
       } else if (data.isFull) {
         showFullState(data.currentCount, data.maxApplicants);
       } else {
-        badge.textContent = `🔥 目前已報名 ${data.currentCount} / ${data.maxApplicants} 人（尚有名額）`;
+        badge.textContent = `🔥 目前已登記 ${data.currentCount} / ${data.maxApplicants} 人（尚有名額）`;
       }
     } catch (e) {
-      badge.textContent = '📌 限額 30 名（抽籤錄取 15 名）';
+      badge.textContent = '📌 限額登記 30 名（1/8 抽籤錄取 15 名）';
     }
   }
 
@@ -1077,11 +1093,11 @@
     const msg = document.getElementById('statusMessage');
 
     badge.classList.add('full');
-    badge.textContent = '⏰ 目前非報名開放時間';
+    badge.textContent = '⏰ 目前非登記報名開放時間';
     form.style.display = 'none';
     panel.className = 'status-panel closed';
-    title.textContent = '線上報名目前暫未開放';
-    msg.textContent = message || '請於報名開放時間內再重新整理網頁進行報名，如有疑問請洽福山國中教務處 (07) 350-1581。';
+    title.textContent = '線上登記報名目前暫未開放／已截止';
+    msg.textContent = message || '線上登記報名時間已截止，將於 116 年 1 月 8 日（五）進行抽籤並通知結果，如有疑問請洽福山國中教務處 (07) 350-1581。';
   }
 
   function showFullState(current, max) {
@@ -1092,11 +1108,11 @@
     const msg = document.getElementById('statusMessage');
 
     badge.classList.add('full');
-    badge.textContent = `🚫 報名已額滿（${current} / ${max} 人）`;
+    badge.textContent = `🚫 登記報名已額滿（${current} / ${max} 人）`;
     form.style.display = 'none';
     panel.className = 'status-panel full';
-    title.textContent = '感謝大家的熱情支持！本營隊報名人數已達 30 人上限';
-    msg.innerHTML = '目前已停止受理線上報名。<br>後續將由 30 名報名者中<strong>隨機抽籤錄取正取 15 人</strong>，錄取結果將另行以 Email 與簡訊通知。<br>如有疑問請洽福山國中教務處 (07) 350-1581。';
+    title.textContent = '感謝大家的熱情支持！本營隊登記報名人數已達 30 人上限';
+    msg.innerHTML = '目前已停止受理線上登記報名。<br>將於 <strong>116 年 1 月 8 日（五）</strong>由 30 名登記者中<strong>隨機抽籤錄取正取 15 人</strong>，抽籤結果將以 Email 與簡訊通知。<br>如有疑問請洽福山國中教務處 (07) 350-1581。';
   }
 
   function showOtpFeedback(type, text) {
@@ -1217,11 +1233,11 @@
         const title = document.getElementById('statusTitle');
         const msg = document.getElementById('statusMessage');
 
-        badge.textContent = `✅ 已完成登記（目前 ${resData.currentCount} / ${resData.maxApplicants} 人）`;
+        badge.textContent = `✅ 已完成登記報名（目前 ${resData.currentCount} / ${resData.maxApplicants} 人）`;
         form.style.display = 'none';
         panel.className = 'status-panel success';
-        title.textContent = '🎉 報名資料已成功送出！';
-        msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的報名資料。<br>本營隊開放報名上限 30 人，將於報名截止後進行<strong>「隨機抽籤」錄取正取 15 人</strong>，錄取名單與行前通知將寄送至 <strong>${escapeHtml(payload.email)}</strong>。<br>如有疑問請洽福山國中教務處 (07) 350-1581。`;
+        title.textContent = '📋 已完成登記報名！（尚待 1/8 抽籤通知）';
+        msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<br>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）</strong>止（上限 30 人），將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>「隨機抽籤」錄取正取 15 人</strong>並寄發抽籤結果通知。<br>如有疑問請洽福山國中教務處 (07) 350-1581。`;
         panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else if (resData.status === 'full') {
         showFullState(resData.currentCount, resData.maxApplicants);
@@ -1232,20 +1248,20 @@
         alert(resData.message);
         document.getElementById('otpCode').focus();
         submitBtn.disabled = false;
-        submitBtn.textContent = '✨ 確認送出線上報名 ✨';
+        submitBtn.textContent = '✨ 確認送出登記報名 ✨';
       } else if (resData.status === 'duplicate') {
         alert(resData.message);
         submitBtn.disabled = false;
-        submitBtn.textContent = '✨ 確認送出線上報名 ✨';
+        submitBtn.textContent = '✨ 確認送出登記報名 ✨';
       } else {
         alert(resData.message || '送出失敗，請稍後再試！');
         submitBtn.disabled = false;
-        submitBtn.textContent = '✨ 確認送出線上報名 ✨';
+        submitBtn.textContent = '✨ 確認送出登記報名 ✨';
       }
     } catch (err) {
       alert('網路連線異常，請確認網路狀態後再試一次！');
       submitBtn.disabled = false;
-      submitBtn.textContent = '✨ 確認送出線上報名 ✨';
+      submitBtn.textContent = '✨ 確認送出登記報名 ✨';
     }
   }
 
