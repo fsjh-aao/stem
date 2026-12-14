@@ -414,11 +414,99 @@
     color: #166534;
   }
 
-  .status-panel.full {
+  .status-panel.full, .status-panel.closed {
     display: block;
     background: #fef2f2;
     border: 3px solid #f87171;
     color: #991b1b;
+  }
+
+  /* Email 6 碼驗證碼區塊 */
+  .otp-verify-box {
+    background: #f0f9ff;
+    border: 2px solid #93c5fd;
+    border-radius: 20px;
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px 22px;
+  }
+
+  .email-otp-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .email-otp-row .form-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .otp-send-btn {
+    flex-shrink: 0;
+    cursor: pointer;
+    border: 2px solid #2563eb;
+    background: #2563eb;
+    color: #ffffff;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    padding: 0 18px;
+    border-radius: 16px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .otp-send-btn:hover:not(:disabled) {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+  }
+
+  .otp-send-btn:disabled {
+    background: #94a3b8;
+    border-color: #94a3b8;
+    cursor: not-allowed;
+  }
+
+  .otp-feedback {
+    grid-column: 1 / -1;
+    font-size: 0.98rem;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 12px;
+    display: none;
+    line-height: 1.6;
+  }
+
+  .otp-feedback.info {
+    display: block;
+    background: #ecfdf5;
+    border: 1.5px solid #6ee7b7;
+    color: #065f46;
+  }
+
+  .otp-feedback.error {
+    display: block;
+    background: #fef2f2;
+    border: 1.5px solid #fca5a5;
+    color: #991b1b;
+  }
+
+  .otp-code-input {
+    letter-spacing: 0.35em;
+    font-weight: 900;
+    text-align: center;
+  }
+
+  /* 隱藏防機器人陷阱欄位（一般使用者不可見） */
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .status-panel h3 {
@@ -675,6 +763,9 @@
     .form-header-bar { justify-content: center; text-align: center; }
     .custom-form-grid { grid-template-columns: 1fr; }
     .radio-cards { grid-template-columns: 1fr; }
+    .otp-verify-box { grid-template-columns: 1fr; padding: 16px; }
+    .email-otp-row { flex-direction: column; }
+    .otp-send-btn { padding: 13px 16px; }
   }
 </style>
 </head>
@@ -721,16 +812,22 @@
 
       <!-- 大字體表單本體 -->
       <form id="campRegForm" class="custom-form-grid" onsubmit="submitCampForm(event)">
+        <!-- 防機器人隱藏陷阱欄位 -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">請勿填寫此欄</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
         <div class="form-group">
           <label class="form-label" for="studentName">學生姓名 <span class="req-star">*</span></label>
           <span class="form-hint">請填寫學生中文全名</span>
-          <input type="text" id="studentName" class="form-input" placeholder="例如：王小明" required>
+          <input type="text" id="studentName" class="form-input" placeholder="例如：王小明" maxlength="20" required>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="elementarySchool">就讀國小 <span class="req-star">*</span></label>
           <span class="form-hint">請填寫目前就讀的國小名稱</span>
-          <input type="text" id="elementarySchool" class="form-input" placeholder="例如：福山國小、新莊國小" required>
+          <input type="text" id="elementarySchool" class="form-input" placeholder="例如：福山國小、新莊國小" maxlength="30" required>
         </div>
 
         <div class="form-group">
@@ -751,19 +848,35 @@
         <div class="form-group">
           <label class="form-label" for="parentName">家長姓名 <span class="req-star">*</span></label>
           <span class="form-hint">請填寫主要聯絡家長姓名</span>
-          <input type="text" id="parentName" class="form-input" placeholder="請輸入家長姓名" required>
+          <input type="text" id="parentName" class="form-input" placeholder="請輸入家長姓名" maxlength="20" required>
         </div>
 
-        <div class="form-group">
+        <div class="form-group full-width">
           <label class="form-label" for="phone">家長聯絡手機 <span class="req-star">*</span></label>
-          <span class="form-hint">用於接收錄取與行前通知簡訊（10 碼手機）</span>
+          <span class="form-hint">用於接收錄取與行前通知簡訊（10 碼手機，同一位學生請勿重複報名）</span>
           <input type="tel" id="phone" class="form-input" placeholder="例如：0912345678" pattern="^09\d{8}$" maxlength="10" required>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="email">聯絡 Email <span class="req-star">*</span></label>
-          <span class="form-hint">錄取通知與行前提醒將寄送至此信箱</span>
-          <input type="email" id="email" class="form-input" placeholder="例如：parent@example.com" required>
+        <!-- Email 與 6 碼驗證碼區塊（防惡意灌水並確保能收到錄取通知） -->
+        <div class="form-group full-width">
+          <div class="otp-verify-box">
+            <div class="form-group">
+              <label class="form-label" for="email">聯絡 Email <span class="req-star">*</span></label>
+              <span class="form-hint">填寫信箱後請點擊「寄送驗證碼」，確保能正常收到錄取通知</span>
+              <div class="email-otp-row">
+                <input type="email" id="email" class="form-input" placeholder="例如：parent@example.com" maxlength="100" required>
+                <button type="button" class="otp-send-btn" id="sendOtpBtn" onclick="requestEmailOtp()">📩 寄送驗證碼</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="otpCode">Email 6 碼驗證碼 <span class="req-star">*</span></label>
+              <span class="form-hint">請輸入信箱收到的 6 位數字（10 分鐘內有效）</span>
+              <input type="text" id="otpCode" class="form-input otp-code-input" placeholder="000000" inputmode="numeric" pattern="^\d{6}$" maxlength="6" autocomplete="one-time-code" required>
+            </div>
+
+            <div class="otp-feedback" id="otpFeedback"></div>
+          </div>
         </div>
 
         <div class="form-group full-width">
@@ -920,8 +1033,18 @@
 
 <script>
   const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyJAy7iW3Uca5ga8yKtkT_zrT4ux2sVVzPMHPDBFH4oKohjB2r08h37hA5xsEqzpdGD/exec';
+  let otpCooldownTimer = null;
 
-  // 頁面載入時向 GAS 查詢目前報名人數與是否額滿
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // 頁面載入時向 GAS 查詢目前報名人數與是否額滿／開放
   window.addEventListener('DOMContentLoaded', checkQuotaStatus);
 
   async function checkQuotaStatus() {
@@ -934,7 +1057,9 @@
     try {
       const resp = await fetch(GAS_WEBAPP_URL);
       const data = await resp.json();
-      if (data.isFull) {
+      if (data.isOpen === false) {
+        showClosedState(data.notOpenMessage);
+      } else if (data.isFull) {
         showFullState(data.currentCount, data.maxApplicants);
       } else {
         badge.textContent = `🔥 目前已報名 ${data.currentCount} / ${data.maxApplicants} 人（尚有名額）`;
@@ -942,6 +1067,21 @@
     } catch (e) {
       badge.textContent = '📌 限額 30 名（抽籤錄取 15 名）';
     }
+  }
+
+  function showClosedState(message) {
+    const badge = document.getElementById('quotaBadge');
+    const form = document.getElementById('campRegForm');
+    const panel = document.getElementById('statusPanel');
+    const title = document.getElementById('statusTitle');
+    const msg = document.getElementById('statusMessage');
+
+    badge.classList.add('full');
+    badge.textContent = '⏰ 目前非報名開放時間';
+    form.style.display = 'none';
+    panel.className = 'status-panel closed';
+    title.textContent = '線上報名目前暫未開放';
+    msg.textContent = message || '請於報名開放時間內再重新整理網頁進行報名，如有疑問請洽福山國中教務處 (07) 350-1581。';
   }
 
   function showFullState(current, max) {
@@ -959,6 +1099,82 @@
     msg.innerHTML = '目前已停止受理線上報名。<br>後續將由 30 名報名者中<strong>隨機抽籤錄取正取 15 人</strong>，錄取結果將另行以 Email 與簡訊通知。<br>如有疑問請洽福山國中教務處 (07) 350-1581。';
   }
 
+  function showOtpFeedback(type, text) {
+    const box = document.getElementById('otpFeedback');
+    box.className = 'otp-feedback ' + type;
+    box.textContent = text;
+  }
+
+  function startOtpCooldown(seconds) {
+    const btn = document.getElementById('sendOtpBtn');
+    let remain = seconds;
+    btn.disabled = true;
+    btn.textContent = `已寄出 (${remain}s)`;
+    if (otpCooldownTimer) clearInterval(otpCooldownTimer);
+    otpCooldownTimer = setInterval(() => {
+      remain--;
+      if (remain <= 0) {
+        clearInterval(otpCooldownTimer);
+        otpCooldownTimer = null;
+        btn.disabled = false;
+        btn.textContent = '📩 重新寄送驗證碼';
+      } else {
+        btn.textContent = `已寄出 (${remain}s)`;
+      }
+    }, 1000);
+  }
+
+  async function requestEmailOtp() {
+    const emailInput = document.getElementById('email');
+    const email = emailInput.value.trim();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showOtpFeedback('error', '⚠️ 請先輸入正確的 Email 信箱格式，再點擊寄送驗證碼。');
+      emailInput.focus();
+      return;
+    }
+
+    const btn = document.getElementById('sendOtpBtn');
+    btn.disabled = true;
+    btn.textContent = '⏳ 寄送中…';
+    showOtpFeedback('info', '正在寄送 6 碼驗證碼至您的信箱，請稍候…');
+
+    try {
+      const response = await fetch(GAS_WEBAPP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'sendOtp',
+          email: email,
+          website: document.getElementById('website').value
+        })
+      });
+
+      const resData = await response.json();
+
+      if (resData.status === 'otp_sent') {
+        showOtpFeedback('info', `✅ 驗證碼已寄送至 ${email}（10 分鐘內有效），請至信箱查收並填入右側欄位（若沒看到請檢查垃圾信件匣）。`);
+        startOtpCooldown(60);
+        document.getElementById('otpCode').focus();
+      } else if (resData.status === 'cooldown') {
+        showOtpFeedback('error', '⏳ ' + resData.message);
+        startOtpCooldown(60);
+      } else if (resData.status === 'full') {
+        showFullState(resData.currentCount, resData.maxApplicants);
+      } else if (resData.status === 'closed') {
+        showClosedState(resData.message);
+      } else {
+        showOtpFeedback('error', '⚠️ ' + (resData.message || '驗證碼寄送失敗，請稍後再試。'));
+        btn.disabled = false;
+        btn.textContent = '📩 寄送驗證碼';
+      }
+    } catch (err) {
+      showOtpFeedback('error', '⚠️ 網路連線異常，無法寄送驗證碼，請確認網路狀態或稍後再試。');
+      btn.disabled = false;
+      btn.textContent = '📩 寄送驗證碼';
+    }
+  }
+
   async function submitCampForm(event) {
     event.preventDefault();
 
@@ -969,17 +1185,20 @@
 
     const submitBtn = document.getElementById('submitBtn');
     submitBtn.disabled = true;
-    submitBtn.textContent = '⏳ 資料傳送中，請稍候…';
+    submitBtn.textContent = '⏳ 資料驗證與傳送中，請稍候…';
 
     const payload = {
+      action: 'register',
       studentName: document.getElementById('studentName').value.trim(),
       elementarySchool: document.getElementById('elementarySchool').value.trim(),
       gender: document.querySelector('input[name="gender"]:checked').value,
       parentName: document.getElementById('parentName').value.trim(),
       phone: document.getElementById('phone').value.trim(),
       email: document.getElementById('email').value.trim(),
+      otpCode: document.getElementById('otpCode').value.trim(),
       pickupMethod: document.querySelector('input[name="pickupMethod"]:checked').value,
-      notes: document.getElementById('notes').value.trim()
+      notes: document.getElementById('notes').value.trim(),
+      website: document.getElementById('website').value
     };
 
     try {
@@ -1002,10 +1221,22 @@
         form.style.display = 'none';
         panel.className = 'status-panel success';
         title.textContent = '🎉 報名資料已成功送出！';
-        msg.innerHTML = `我們已收到 <strong>${payload.studentName}</strong> 同學的報名資料。<br>本營隊開放報名上限 30 人，將於報名截止後進行<strong>「隨機抽籤」錄取正取 15 人</strong>，錄取名單與行前通知將寄送至 <strong>${payload.email}</strong>。<br>如有疑問請洽福山國中教務處 (07) 350-1581。`;
+        msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的報名資料。<br>本營隊開放報名上限 30 人，將於報名截止後進行<strong>「隨機抽籤」錄取正取 15 人</strong>，錄取名單與行前通知將寄送至 <strong>${escapeHtml(payload.email)}</strong>。<br>如有疑問請洽福山國中教務處 (07) 350-1581。`;
         panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else if (resData.status === 'full') {
         showFullState(resData.currentCount, resData.maxApplicants);
+      } else if (resData.status === 'closed') {
+        showClosedState(resData.message);
+      } else if (resData.status === 'otp_invalid') {
+        showOtpFeedback('error', '⚠️ ' + resData.message);
+        alert(resData.message);
+        document.getElementById('otpCode').focus();
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✨ 確認送出線上報名 ✨';
+      } else if (resData.status === 'duplicate') {
+        alert(resData.message);
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✨ 確認送出線上報名 ✨';
       } else {
         alert(resData.message || '送出失敗，請稍後再試！');
         submitBtn.disabled = false;
