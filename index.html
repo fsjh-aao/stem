@@ -864,7 +864,7 @@
       <div class="lottery-icon">🎲</div>
       <div class="lottery-text">
         <h4>錄取方式公告：限額登記 30 人（至 1/7 止），1/8 隨機抽籤錄取 15 人！</h4>
-        <p>線上登記報名即日起至 <strong>116 年 1 月 7 日（四）</strong>止，開放上限 <span class="highlight-num">30 人</span>（額滿即自動關閉表單）。將於 <strong>116 年 1 月 8 日（五）</strong>由系統<strong>隨機抽籤錄取正取 <span class="highlight-num">15 人</span></strong>（其餘列為備取），錄取名單與行前通知將以 Email 及簡訊通知。</p>
+        <p>線上登記報名即日起至 <strong>116 年 1 月 7 日（四）</strong>止，開放上限 <span class="highlight-num">30 人</span>（額滿即自動關閉表單）。將於 <strong>116 年 1 月 8 日（五）</strong>由系統<strong>隨機抽籤錄取正取 <span class="highlight-num">15 人</span></strong>（其餘列為備取），錄取名單與行前通知將以 Email 通知，並同步公布於本網頁。</p>
       </div>
     </div>
 
@@ -924,7 +924,7 @@
 
         <div class="form-group full-width">
           <label class="form-label" for="phone">家長聯絡手機 <span class="req-star">*</span></label>
-          <span class="form-hint">用於接收錄取與行前通知簡訊（10 碼手機，同一位學生請勿重複報名）</span>
+          <span class="form-hint">營隊期間緊急聯繫使用（10 碼手機，同一位學生請勿重複報名）</span>
           <input type="tel" id="phone" class="form-input" placeholder="例如：0912345678" pattern="^09\d{8}$" maxlength="10" required>
         </div>
 
@@ -1095,7 +1095,7 @@
           <div class="info-icon">🎲</div>
           <div>
             <div class="info-label">抽籤與結果通知</div>
-            <div class="info-value">116 年 1 月 8 日（五）隨機抽籤正取 15 人並通知</div>
+            <div class="info-value">116 年 1 月 8 日（五）抽籤正取 15 人，以 Email 通知並公布於本網頁</div>
           </div>
         </div>
 
@@ -1197,7 +1197,7 @@
     form.style.display = 'none';
     panel.className = 'status-panel closed';
     title.textContent = '線上登記報名目前暫未開放／已截止';
-    msg.textContent = message || '線上登記報名時間已截止，將於 116 年 1 月 8 日（五）進行抽籤並通知結果，如有疑問請洽福山國中教務處 (07) 350-1581。';
+    msg.textContent = message || '線上登記報名時間已截止，將於 116 年 1 月 8 日（五）進行抽籤，錄取名單將以 Email 通知並公布於本網頁，如有疑問請洽福山國中教務處 (07) 350-1581。';
   }
 
   function showFullState(current, max) {
@@ -1212,7 +1212,7 @@
     form.style.display = 'none';
     panel.className = 'status-panel full';
     title.textContent = '感謝大家的熱情支持！本營隊登記報名人數已達 30 人上限';
-    msg.innerHTML = '目前已停止受理線上登記報名。<br>將於 <strong>116 年 1 月 8 日（五）</strong>由 30 名登記者中<strong>隨機抽籤錄取正取 15 人</strong>，抽籤結果將以 Email 與簡訊通知。<br>如有疑問請洽福山國中教務處 (07) 350-1581。';
+    msg.innerHTML = '目前已停止受理線上登記報名。<br>將於 <strong>116 年 1 月 8 日（五）</strong>由 30 名登記者中<strong>隨機抽籤錄取正取 15 人</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581。';
   }
 
   function showOtpFeedback(type, text) {
@@ -1337,7 +1337,7 @@
         form.style.display = 'none';
         panel.className = 'status-panel success';
         title.textContent = '📋 已完成登記報名！（尚待 1/8 抽籤通知）';
-        msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<br>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）</strong>止（上限 30 人），將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>「隨機抽籤」錄取正取 15 人</strong>並寄發抽籤結果通知。<br>如有疑問請洽福山國中教務處 (07) 350-1581。`;
+        msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<br>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）</strong>止（上限 30 人），將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>「隨機抽籤」錄取正取 15 人</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581。`;
         panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else if (resData.status === 'full') {
         showFullState(resData.currentCount, resData.maxApplicants);
