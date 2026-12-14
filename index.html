@@ -1126,7 +1126,10 @@
 
 <script>
   const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyJAy7iW3Uca5ga8yKtkT_zrT4ux2sVVzPMHPDBFH4oKohjB2r08h37hA5xsEqzpdGD/exec';
+  // 前端預設截止時間（與 GAS 的 REG_END_TIME 同步；實際仍以後端回傳與 Google 伺服器時間為準）
+  const DEFAULT_REG_END_TIME = '2027-01-07T23:59:59+08:00';
   let otpCooldownTimer = null;
+  let deadlineTimer = null;
 
   function escapeHtml(str) {
     return String(str || '')
@@ -1167,25 +1170,83 @@
     const badge = document.getElementById('quotaBadge');
     if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes('請在這裡貼上')) {
       badge.textContent = '📌 限額登記 30 名（1/8 抽籤錄取 15 名）';
+      startDeadlineWatcher(null, '', DEFAULT_REG_END_TIME);
       return;
     }
 
     try {
       const resp = await fetch(GAS_WEBAPP_URL);
       const data = await resp.json();
+      const effectiveEnd = typeof data.regEndTime === 'string' ? data.regEndTime : DEFAULT_REG_END_TIME;
+      const effectiveStart = typeof data.regStartTime === 'string' ? data.regStartTime : '';
+
       if (data.isOpen === false) {
-        showClosedState(data.notOpenMessage);
+        showClosedState(data.notOpenMessage, data.notOpenReason);
+        if (data.notOpenReason === 'not_started') {
+          startDeadlineWatcher(data.serverNow, effectiveStart, effectiveEnd);
+        }
       } else if (data.isFull) {
         showFullState(data.currentCount, data.maxApplicants);
       } else {
+        badge.classList.remove('full');
+        document.getElementById('campRegForm').style.display = '';
+        document.getElementById('statusPanel').className = 'status-panel';
         badge.textContent = `🔥 目前已登記 ${data.currentCount} / ${data.maxApplicants} 人（尚有名額）`;
+        startDeadlineWatcher(data.serverNow, effectiveStart, effectiveEnd);
       }
     } catch (e) {
       badge.textContent = '📌 限額登記 30 名（1/8 抽籤錄取 15 名）';
+      startDeadlineWatcher(null, '', DEFAULT_REG_END_TIME);
     }
   }
 
-  function showClosedState(message) {
+  // 自動計時監控：校準伺服器時間，時間一到免重新整理立刻停止報名（若設開放時間亦會準時開啟）
+  function startDeadlineWatcher(serverNowIso, startIso, endIso) {
+    if (deadlineTimer) {
+      clearInterval(deadlineTimer);
+      deadlineTimer = null;
+    }
+
+    const serverNowMs = serverNowIso ? Date.parse(serverNowIso) : NaN;
+    const clockOffset = isNaN(serverNowMs) ? 0 : (serverNowMs - Date.now());
+    const startMs = startIso ? Date.parse(startIso) : NaN;
+    const endMs = endIso ? Date.parse(endIso) : NaN;
+
+    if (isNaN(startMs) && isNaN(endMs)) return;
+
+    const tick = () => {
+      const now = Date.now() + clockOffset;
+      if (!isNaN(endMs) && now >= endMs) {
+        if (deadlineTimer) {
+          clearInterval(deadlineTimer);
+          deadlineTimer = null;
+        }
+        showClosedState(
+          '線上登記報名已於 116 年 1 月 7 日（四）截止，將於 1 月 8 日（五）進行抽籤，錄取名單將以 Email 通知並公布於本網頁，感謝您的關注！',
+          'ended'
+        );
+        return true;
+      }
+      if (!isNaN(startMs) && now >= startMs) {
+        const panel = document.getElementById('statusPanel');
+        if (panel.classList.contains('closed')) {
+          if (deadlineTimer) {
+            clearInterval(deadlineTimer);
+            deadlineTimer = null;
+          }
+          checkQuotaStatus();
+          return true;
+        }
+      }
+      return false;
+    };
+
+    if (!tick()) {
+      deadlineTimer = setInterval(tick, 1000);
+    }
+  }
+
+  function showClosedState(message, reason) {
     const badge = document.getElementById('quotaBadge');
     const form = document.getElementById('campRegForm');
     const panel = document.getElementById('statusPanel');
@@ -1193,10 +1254,10 @@
     const msg = document.getElementById('statusMessage');
 
     badge.classList.add('full');
-    badge.textContent = '⏰ 目前非登記報名開放時間';
+    badge.textContent = reason === 'not_started' ? '⏰ 尚未開放登記報名' : '⏰ 登記報名時間已截止';
     form.style.display = 'none';
     panel.className = 'status-panel closed';
-    title.textContent = '線上登記報名目前暫未開放／已截止';
+    title.textContent = reason === 'not_started' ? '線上登記報名尚未開放' : '線上登記報名時間已截止';
     msg.textContent = message || '線上登記報名時間已截止，將於 116 年 1 月 8 日（五）進行抽籤，錄取名單將以 Email 通知並公布於本網頁，如有疑問請洽福山國中教務處 (07) 350-1581。';
   }
 
