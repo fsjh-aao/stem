@@ -220,6 +220,100 @@
     animation: fadeIn 0.22s ease;
   }
 
+  /* 抽籤錄取名單公告區 */
+  .results-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .results-hero-card {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2.5px solid #34d399;
+    border-radius: 22px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 0 #d1fae5;
+  }
+
+  .results-hero-card h2 {
+    font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #065f46;
+    margin-bottom: 6px;
+  }
+
+  .results-hero-card p {
+    font-size: 1rem;
+    color: #334155;
+    line-height: 1.7;
+  }
+
+  .results-group-title {
+    font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+    font-size: 1.32rem;
+    font-weight: 900;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .results-group-title.admitted { color: #047857; }
+  .results-group-title.waitlist { color: #b45309; margin-top: 28px; }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .result-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 2px solid #a7f3d0;
+    box-shadow: 0 4px 0 #d1fae5;
+  }
+
+  .result-card.waitlist {
+    border-color: #fde68a;
+    box-shadow: 0 4px 0 #fef3c7;
+  }
+
+  .result-seq {
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    white-space: nowrap;
+  }
+
+  .result-card.waitlist .result-seq {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .result-student {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.3;
+  }
+
+  .result-school {
+    font-size: 0.88rem;
+    color: #64748b;
+    font-weight: 600;
+  }
+
   .glow-bulb {
     display: inline-block;
     animation: floatGlow 2.4s ease-in-out infinite;
@@ -1010,6 +1104,7 @@
     .section-heading { font-size: 1.48rem; }
     .cards-grid { grid-template-columns: 1fr; gap: 20px; }
     .info-grid { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
     .lottery-banner { flex-direction: column; text-align: center; }
     .form-section { padding: 18px 14px 22px; }
     .form-header-bar { justify-content: center; text-align: center; }
@@ -1055,9 +1150,12 @@
     <h1 class="hero-title"><span class="glow-bulb">✨</span> AI 魔法光影師：打造你的專屬夢幻燈光畫</h1>
     <div class="hero-subtitle">結合生成式 AI 詠唱 × 空間透視 × LED 木工手作</div>
 
-    <!-- 快速切換分頁：先活動說明，再報名表單 -->
+    <!-- 快速切換分頁：先活動說明，再報名表單（抽籤公布後自動顯示錄取名單） -->
     <div>
       <div class="hero-tabs" role="tablist" aria-label="頁面快速切換">
+        <button type="button" class="hero-tab-btn" id="tabBtnResults" role="tab" aria-selected="false" aria-controls="tabResults" onclick="switchTab('results')" style="display: none;">
+          🎉 錄取名單
+        </button>
         <button type="button" class="hero-tab-btn active" id="tabBtnInfo" role="tab" aria-selected="true" aria-controls="tabInfo" onclick="switchTab('info')">
           📖 活動說明
         </button>
@@ -1069,6 +1167,24 @@
   </div>
 
   <div class="content-body">
+    <!-- 分頁零：抽籤錄取名單公告（管理員公布後自動顯示） -->
+    <div id="tabResults" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnResults">
+      <div class="results-wrapper">
+        <div class="results-hero-card">
+          <h2>🎉 116 年寒假生活科技體驗營 抽籤錄取名單公告</h2>
+          <p id="resultsMetaText">已寄發錄取暨行前通知／備取通知信至報名 Email 信箱。若有正取同學不克參加，將依備取序號依序通知遞補。</p>
+        </div>
+
+        <h3 class="results-group-title admitted">✅ 正取名單（共 <span id="admittedCountNum">0</span> 名）</h3>
+        <div class="results-grid" id="admittedListGrid"></div>
+
+        <div id="waitlistBlock" style="display: none;">
+          <h3 class="results-group-title waitlist">⏳ 備取名單（依遞補順序排列，共 <span id="waitlistCountNum">0</span> 名）</h3>
+          <div class="results-grid" id="waitlistListGrid"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- 分頁二：報名表單 -->
     <div id="tabForm" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnForm">
     <!-- 抽籤錄取規則公告 -->
@@ -1457,21 +1573,78 @@
     pill.classList.toggle('full', Boolean(isFullOrClosed));
   }
 
-  // 快速分頁切換：報名表單 / 活動說明
+  // 快速分頁切換：錄取名單 / 活動說明 / 報名表單
   function switchTab(tabName, scrollToTop) {
-    const isInfo = tabName === 'info';
-    document.getElementById('tabForm').classList.toggle('active', !isInfo);
-    document.getElementById('tabInfo').classList.toggle('active', isInfo);
+    const panels = {
+      results: { panel: 'tabResults', btn: 'tabBtnResults' },
+      info: { panel: 'tabInfo', btn: 'tabBtnInfo' },
+      form: { panel: 'tabForm', btn: 'tabBtnForm' }
+    };
 
-    const btnForm = document.getElementById('tabBtnForm');
-    const btnInfo = document.getElementById('tabBtnInfo');
-    btnForm.classList.toggle('active', !isInfo);
-    btnInfo.classList.toggle('active', isInfo);
-    btnForm.setAttribute('aria-selected', String(!isInfo));
-    btnInfo.setAttribute('aria-selected', String(isInfo));
+    Object.keys(panels).forEach(key => {
+      const isActive = key === tabName;
+      const pEl = document.getElementById(panels[key].panel);
+      const bEl = document.getElementById(panels[key].btn);
+      if (pEl) pEl.classList.toggle('active', isActive);
+      if (bEl) {
+        bEl.classList.toggle('active', isActive);
+        bEl.setAttribute('aria-selected', String(isActive));
+      }
+    });
 
     if (scrollToTop) {
       document.getElementById('campWrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function renderPublishedResults(results) {
+    if (!results || !Array.isArray(results.admitted) || results.admitted.length === 0) {
+      return;
+    }
+
+    const tabBtn = document.getElementById('tabBtnResults');
+    if (tabBtn) tabBtn.style.display = 'inline-flex';
+
+    const meta = document.getElementById('resultsMetaText');
+    if (meta) {
+      const timeNote = results.publishedAt ? `（公布時間：${escapeHtml(results.publishedAt)}）` : '';
+      meta.innerHTML = `已寄發正取暨行前通知／備取通知信至報名 Email 信箱 ${timeNote}<br>※ 為保護學生個資，姓名中間字以 ○ 遮蔽；若有正取不克參加將依備取序號遞補通知。`;
+    }
+
+    document.getElementById('admittedCountNum').textContent = results.admitted.length;
+    document.getElementById('admittedListGrid').innerHTML = results.admitted.map(item => `
+      <div class="result-card">
+        <div>
+          <div class="result-student">${escapeHtml(item.maskedName)}</div>
+          <div class="result-school">${escapeHtml(item.school)}</div>
+        </div>
+        <span class="result-seq">${escapeHtml(item.seq)}</span>
+      </div>
+    `).join('');
+
+    const waitlist = Array.isArray(results.waitlist) ? results.waitlist : [];
+    const waitlistBlock = document.getElementById('waitlistBlock');
+    if (waitlist.length > 0) {
+      waitlistBlock.style.display = 'block';
+      document.getElementById('waitlistCountNum').textContent = waitlist.length;
+      document.getElementById('waitlistListGrid').innerHTML = waitlist.map(item => `
+        <div class="result-card waitlist">
+          <div>
+            <div class="result-student">${escapeHtml(item.maskedName)}</div>
+            <div class="result-school">${escapeHtml(item.school)}</div>
+          </div>
+          <span class="result-seq">${escapeHtml(item.seq)}</span>
+        </div>
+      `).join('');
+    } else {
+      waitlistBlock.style.display = 'none';
+    }
+
+    syncInfoQuotaPill('🎉 抽籤錄取名單已公布', false);
+
+    // 若使用者沒有指定 #info 或 #form，自動切換顯示「🎉 錄取名單」
+    if (window.location.hash !== '#info' && window.location.hash !== '#form') {
+      switchTab('results');
     }
   }
 
@@ -1504,6 +1677,10 @@
         badge.textContent = statusText;
         syncInfoQuotaPill(statusText, false);
         startDeadlineWatcher(data.serverNow, effectiveStart, effectiveEnd);
+      }
+
+      if (data.publishedResults) {
+        renderPublishedResults(data.publishedResults);
       }
     } catch (e) {
       badge.textContent = '📌 限額登記 30 名（1/8 抽籤錄取 15 名）';
