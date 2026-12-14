@@ -1,0 +1,1051 @@
+<!-- 修訂日期時間：2026-12-14 22:09 -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 魔法光影師：打造你的專屬夢幻燈光畫｜福山國中 116 年寒假生活科技體驗營</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
+    background-color: transparent;
+    color: #334155;
+    line-height: 1.9;
+    letter-spacing: 0.03em;
+    font-size: 18px;
+    padding: 16px;
+  }
+
+  /* 適中聚焦寬度（1080px 置中），避免過寬失焦 */
+  .camp-wrapper {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #fffdf9 0%, #f4faff 100%);
+    border-radius: 28px;
+    border: 3px solid #fde68a;
+    box-shadow: 0 14px 36px rgba(251, 191, 36, 0.16);
+    overflow: hidden;
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+
+  /* 模擬「點亮魔法燈光畫」互動模式：暖陽金光暈效果（維持明亮質感） */
+  .camp-wrapper.magic-lit {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 6px rgba(253, 224, 71, 0.45), 0 18px 45px rgba(245, 158, 11, 0.35);
+    background: linear-gradient(180deg, #fffbeb 0%, #fef9c3 40%, #f0f9ff 100%);
+  }
+
+  /* 頂部活潑橫幅 */
+  .hero-banner {
+    background: linear-gradient(135deg, #ff9a44 0%, #fc6076 50%, #6a82fb 100%);
+    padding: 44px 32px 38px;
+    text-align: center;
+    color: #ffffff;
+    position: relative;
+  }
+
+  .school-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+  }
+
+  .hero-title {
+    font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+    font-size: 2.35rem;
+    font-weight: 900;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+    margin-bottom: 16px;
+  }
+
+  .hero-subtitle {
+    font-size: 1.24rem;
+    background: #fffbeb;
+    color: #b45309;
+    display: inline-block;
+    padding: 9px 26px;
+    border-radius: 18px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 22px;
+  }
+
+  /* 互動點燈按鈕 */
+  .magic-switch-wrap {
+    margin-top: 4px;
+  }
+
+  .magic-btn {
+    cursor: pointer;
+    border: 2.5px solid #ffffff;
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 800;
+    padding: 11px 26px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    user-select: none;
+  }
+
+  .magic-btn:hover {
+    transform: scale(1.06);
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .magic-btn:active {
+    transform: scale(0.96);
+  }
+
+  .magic-btn.active {
+    background: #fef08a;
+    color: #92400e;
+    border-color: #f59e0b;
+    box-shadow: 0 0 20px #fef08a;
+  }
+
+  .glow-bulb {
+    display: inline-block;
+    animation: floatGlow 2.4s ease-in-out infinite;
+  }
+
+  @keyframes floatGlow {
+    0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 2px #fff); }
+    50% { transform: translateY(-4px) scale(1.12); filter: drop-shadow(0 0 10px #fef08a); }
+  }
+
+  /* 內容主區塊 */
+  .content-body {
+    padding: 36px 36px 44px;
+  }
+
+  /* 抽籤規則醒目提示框（置於表單上方讓家長填表前一眼看清規則） */
+  .lottery-banner {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 2.5px solid #f59e0b;
+    border-radius: 22px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .lottery-icon {
+    font-size: 2.9rem;
+    flex-shrink: 0;
+    animation: wobbleDice 3s ease-in-out infinite;
+  }
+
+  @keyframes wobbleDice {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+  }
+
+  .lottery-text h4 {
+    font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: #92400e;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+
+  .lottery-text p {
+    font-size: 1.1rem;
+    color: #78350f;
+    font-weight: 500;
+    line-height: 1.8;
+  }
+
+  .highlight-num {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 2px 11px;
+    border-radius: 8px;
+    font-weight: 900;
+    margin: 0 3px;
+  }
+
+  /* 自訂大字體線上報名表單容器（移至頁面最上方核心區） */
+  .form-section {
+    background: #ffffff;
+    border-radius: 26px;
+    border: 3px solid #93c5fd;
+    box-shadow: 0 10px 0 #dbeafe;
+    padding: 32px 32px 38px;
+    margin-bottom: 44px;
+  }
+
+  .form-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 20px;
+    border-bottom: 2.5px dashed #cbd5e1;
+    margin-bottom: 26px;
+  }
+
+  .form-header-title {
+    font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #1d4ed8;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* 即時名額徽章 */
+  .quota-badge {
+    background: #eff6ff;
+    border: 2px solid #60a5fa;
+    color: #1e40af;
+    font-size: 1.08rem;
+    font-weight: 900;
+    padding: 8px 18px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .quota-badge.full {
+    background: #fef2f2;
+    border-color: #f87171;
+    color: #b91c1c;
+  }
+
+  /* 表單網格排版（寬螢幕雙欄、手機單欄） */
+  .custom-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 26px;
+    text-align: left;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .form-label {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .req-star {
+    color: #e11d48;
+    font-size: 1.22rem;
+  }
+
+  .form-hint {
+    font-size: 0.94rem;
+    color: #64748b;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .form-input, .form-textarea {
+    width: 100%;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 1.15rem;
+    color: #0f172a;
+    background: #f8fafc;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 14px 18px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+  }
+
+  .form-textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  /* 大按鈕式單選卡片 */
+  .radio-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 2px;
+  }
+
+  .radio-option {
+    cursor: pointer;
+    position: relative;
+  }
+
+  .radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .radio-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 16px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #334155;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+
+  .radio-option input[type="radio"]:checked + .radio-box {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+    box-shadow: 0 4px 0 #bfdbfe;
+  }
+
+  .radio-option:hover .radio-box {
+    border-color: #93c5fd;
+  }
+
+  /* 送出按鈕 */
+  .submit-wrap {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .submit-btn {
+    width: 100%;
+    max-width: 440px;
+    cursor: pointer;
+    border: none;
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: #ffffff;
+    font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    padding: 17px 34px;
+    border-radius: 20px;
+    box-shadow: 0 6px 0 #1d4ed8, 0 12px 24px rgba(37, 99, 235, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #1d4ed8, 0 16px 28px rgba(37, 99, 235, 0.32);
+  }
+
+  .submit-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #1d4ed8;
+  }
+
+  .submit-btn:disabled {
+    background: #94a3b8;
+    box-shadow: 0 5px 0 #64748b;
+    cursor: not-allowed;
+  }
+
+  /* 狀態提示橫幅（額滿或報名成功） */
+  .status-panel {
+    display: none;
+    padding: 32px 24px;
+    border-radius: 22px;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .status-panel.success {
+    display: block;
+    background: #f0fdf4;
+    border: 3px solid #4ade80;
+    color: #166534;
+  }
+
+  .status-panel.full {
+    display: block;
+    background: #fef2f2;
+    border: 3px solid #f87171;
+    color: #991b1b;
+  }
+
+  .status-panel h3 {
+    font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .status-panel p {
+    font-size: 1.15rem;
+    line-height: 1.85;
+  }
+
+  /* 下方詳細介紹分隔線 */
+  .details-divider {
+    border: none;
+    border-top: 2.5px dashed #cbd5e1;
+    margin: 10px 0 38px;
+  }
+
+  .intro-box {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 28px 30px;
+    text-align: center;
+    font-size: 1.22rem;
+    line-height: 1.95;
+    color: #334155;
+    border: 2.5px dashed #93c5fd;
+    margin-bottom: 38px;
+    box-shadow: 0 4px 14px rgba(147, 197, 253, 0.15);
+  }
+
+  .intro-box strong {
+    color: #1d4ed8;
+    background: linear-gradient(transparent 60%, #dbeafe 60%);
+    padding: 0 6px;
+  }
+
+  /* 區塊大標題 */
+  .section-heading {
+    font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+    text-align: center;
+    font-size: 1.72rem;
+    font-weight: 900;
+    color: #1e293b;
+    margin-bottom: 26px;
+    letter-spacing: 0.05em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* 三大課程卡片區 */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 42px;
+  }
+
+  .feature-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 26px 22px;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-7px);
+  }
+
+  .feature-card.popped {
+    transform: scale(1.03) translateY(-5px);
+  }
+
+  /* 卡片 1：粉橘創意風 */
+  .card-ai {
+    border: 2.5px solid #fda4af;
+    box-shadow: 0 8px 0 #fecdd3;
+  }
+  .card-ai.popped { box-shadow: 0 10px 24px rgba(244, 63, 94, 0.28); }
+  .card-ai .icon-circle { background: #ffe4e6; color: #e11d48; }
+  .card-ai .card-tag { background: #fff1f2; color: #be123c; }
+
+  /* 卡片 2：晴空藍透視風 */
+  .card-perspective {
+    border: 2.5px solid #7dd3fc;
+    box-shadow: 0 8px 0 #bae6fd;
+  }
+  .card-perspective.popped { box-shadow: 0 10px 24px rgba(14, 165, 233, 0.28); }
+  .card-perspective .icon-circle { background: #e0f2fe; color: #0284c7; }
+  .card-perspective .card-tag { background: #f0f9ff; color: #0369a1; }
+
+  /* 卡片 3：暖陽黃燈光風 */
+  .card-led {
+    border: 2.5px solid #fcd34d;
+    box-shadow: 0 8px 0 #fde68a;
+  }
+  .card-led.popped { box-shadow: 0 10px 24px rgba(245, 158, 11, 0.32); }
+  .card-led .icon-circle { background: #fef3c7; color: #d97706; }
+  .card-led .card-tag { background: #fffbeb; color: #b45309; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .icon-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.85rem;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .feature-card:hover .icon-circle {
+    transform: rotate(-8deg) scale(1.1);
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    letter-spacing: 0.04em;
+  }
+
+  .card-title {
+    font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #1e293b;
+    line-height: 1.35;
+  }
+
+  .card-desc {
+    font-size: 1.1rem;
+    color: #475569;
+    line-height: 1.85;
+    margin-bottom: 16px;
+  }
+
+  .card-secret {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1.5px dashed #e2e8f0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .secret-detail {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-radius: 14px;
+    font-size: 1.02rem;
+    color: #1e293b;
+    line-height: 1.75;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .feature-card.popped .secret-detail {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 營隊資訊清單區 */
+  .info-panel {
+    background: #ffffff;
+    border-radius: 26px;
+    border: 2.5px solid #a7f3d0;
+    box-shadow: 0 8px 0 #d1fae5;
+    padding: 30px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: #f8fafc;
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 1.5px solid #e2e8f0;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .info-item:hover {
+    background: #f0fdf4;
+    border-color: #86efac;
+  }
+
+  .info-icon {
+    font-size: 1.7rem;
+    line-height: 1.3;
+  }
+
+  .info-label {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+
+  .info-value {
+    font-size: 1.16rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.6;
+  }
+
+  /* 手機版自動調整 */
+  @media (max-width: 768px) {
+    body { font-size: 17px; padding: 8px; }
+    .content-body { padding: 26px 18px 32px; }
+    .hero-title { font-size: 1.8rem; }
+    .hero-subtitle { font-size: 1.08rem; }
+    .section-heading { font-size: 1.48rem; }
+    .cards-grid { grid-template-columns: 1fr; gap: 20px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .lottery-banner { flex-direction: column; text-align: center; }
+    .form-section { padding: 24px 18px 28px; }
+    .form-header-bar { justify-content: center; text-align: center; }
+    .custom-form-grid { grid-template-columns: 1fr; }
+    .radio-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="camp-wrapper" id="campWrapper">
+  <!-- 頂部主視覺標題 -->
+  <div class="hero-banner">
+    <div class="school-badge">🏫 高雄市立福山國民中學 ｜ 116 年寒假生活科技體驗營</div>
+    <h1 class="hero-title"><span class="glow-bulb">✨</span> AI 魔法光影師：打造你的專屬夢幻燈光畫</h1>
+    <div class="hero-subtitle">結合生成式 AI 詠唱 × 空間透視 × LED 木工手作</div>
+
+    <!-- 互動點燈開關 -->
+    <div class="magic-switch-wrap">
+      <button type="button" class="magic-btn" id="magicSwitchBtn" onclick="toggleMagicLight()">
+        <span id="switchIcon">💡</span>
+        <span id="switchLabel">點我體驗「點亮魔法燈光畫」效果！</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="content-body">
+    <!-- 抽籤錄取規則公告 -->
+    <div class="lottery-banner">
+      <div class="lottery-icon">🎲</div>
+      <div class="lottery-text">
+        <h4>錄取方式公告：限額報名 30 人，隨機抽籤錄取 15 人！</h4>
+        <p>線上報名開放上限 <span class="highlight-num">30 人</span>（系統額滿即自動關閉表單），報名截止後將由系統<strong>隨機抽籤錄取正取 <span class="highlight-num">15 人</span></strong>（其餘列為備取），錄取名單與行前通知將以 Email 及簡訊通知。</p>
+      </div>
+    </div>
+
+    <!-- 線上報名表單（置於標題正下方，家長開啟網頁即可直接填寫） -->
+    <div class="form-section" id="registrationSection">
+      <div class="form-header-bar">
+        <div class="form-header-title">📝 線上報名表單填寫區</div>
+        <div class="quota-badge" id="quotaBadge">⏳ 正在確認目前報名名額…</div>
+      </div>
+
+      <!-- 狀態提示面板（已額滿 或 報名成功 時顯示） -->
+      <div class="status-panel" id="statusPanel">
+        <h3 id="statusTitle"></h3>
+        <p id="statusMessage"></p>
+      </div>
+
+      <!-- 大字體表單本體 -->
+      <form id="campRegForm" class="custom-form-grid" onsubmit="submitCampForm(event)">
+        <div class="form-group">
+          <label class="form-label" for="studentName">學生姓名 <span class="req-star">*</span></label>
+          <span class="form-hint">請填寫學生中文全名</span>
+          <input type="text" id="studentName" class="form-input" placeholder="例如：王小明" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="elementarySchool">就讀國小 <span class="req-star">*</span></label>
+          <span class="form-hint">請填寫目前就讀的國小名稱</span>
+          <input type="text" id="elementarySchool" class="form-input" placeholder="例如：福山國小、新莊國小" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">學生性別 <span class="req-star">*</span></label>
+          <span class="form-hint">請點選學生性別</span>
+          <div class="radio-cards">
+            <label class="radio-option">
+              <input type="radio" name="gender" value="男" required>
+              <div class="radio-box">👦 男</div>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="gender" value="女" required>
+              <div class="radio-box">👧 女</div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="parentName">家長姓名 <span class="req-star">*</span></label>
+          <span class="form-hint">請填寫主要聯絡家長姓名</span>
+          <input type="text" id="parentName" class="form-input" placeholder="請輸入家長姓名" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">家長聯絡手機 <span class="req-star">*</span></label>
+          <span class="form-hint">用於接收錄取與行前通知簡訊（10 碼手機）</span>
+          <input type="tel" id="phone" class="form-input" placeholder="例如：0912345678" pattern="^09\d{8}$" maxlength="10" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">聯絡 Email <span class="req-star">*</span></label>
+          <span class="form-hint">錄取通知與行前提醒將寄送至此信箱</span>
+          <input type="email" id="email" class="form-input" placeholder="例如：parent@example.com" required>
+        </div>
+
+        <div class="form-group full-width">
+          <label class="form-label">每日放學（12:00）接送方式 <span class="req-star">*</span></label>
+          <span class="form-hint">為確保學生放學安全，請選擇每日中午 12:00 下課後的返家方式</span>
+          <div class="radio-cards">
+            <label class="radio-option">
+              <input type="radio" name="pickupMethod" value="家長親自接送" required>
+              <div class="radio-box">🚗 家長親自接送</div>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="pickupMethod" value="學生自行步行或騎車返家" required>
+              <div class="radio-box">🚲 學生自行步行或騎車返家</div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label class="form-label" for="notes">特殊需求或備註</label>
+          <span class="form-hint">若有過敏、特殊身體狀況或其他需協助事項請填寫於此（無則免填）</span>
+          <textarea id="notes" class="form-textarea" placeholder="無特殊需求可留白"></textarea>
+        </div>
+
+        <div class="submit-wrap">
+          <button type="submit" class="submit-btn" id="submitBtn">✨ 確認送出線上報名 ✨</button>
+        </div>
+      </form>
+    </div>
+
+    <hr class="details-divider">
+
+    <!-- 下方詳細營隊介紹 -->
+    <div class="intro-box">
+      想親手做出<strong>關燈後會發光的立體魔法畫</strong>嗎？<br>
+      結合最新生成式 AI 技術與生活科技工藝，帶你三天打造獨一無二的科技藝術品！
+    </div>
+
+    <!-- 三大課程亮點（可點擊展開小彩蛋） -->
+    <h2 class="section-heading">🚀 三天營隊三大魔法任務 <span style="font-size:1.05rem; font-weight:700; color:#64748b;">（點擊卡片看更多）</span></h2>
+    <div class="cards-grid">
+      <!-- 任務一 -->
+      <div class="feature-card card-ai" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="icon-circle">🎨</div>
+          <div>
+            <span class="card-tag">DAY 1 ｜ 數位設計</span>
+            <div class="card-title">AI 創意詠唱術</div>
+          </div>
+        </div>
+        <p class="card-desc">學習使用 <strong>Google Gemini</strong> 生成式 AI，將腦海中的奇幻想法轉化為專屬線稿與光影設計圖。</p>
+        <div class="card-secret">
+          <span>✨ 學習亮點</span>
+          <span class="toggle-hint">點開看細節 ▾</span>
+        </div>
+        <div class="secret-detail">
+          不需要美術底子！老師會教你如何下精準的「提示詞（Prompt）」，讓 AI 幫你把夢幻城堡、星空森林變成可裁切的圖層線稿。
+        </div>
+      </div>
+
+      <!-- 任務二 -->
+      <div class="feature-card card-perspective" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="icon-circle">📐</div>
+          <div>
+            <span class="card-tag">DAY 2 ｜ 空間工藝</span>
+            <div class="card-title">光影結構與透視</div>
+          </div>
+        </div>
+        <p class="card-desc">結合空間透視原理與多層次剪裁摺疊技巧，層層堆疊營造出令人驚豔的<strong>立體景深效果</strong>。</p>
+        <div class="card-secret">
+          <span>✨ 學習亮點</span>
+          <span class="toggle-hint">點開看細節 ▾</span>
+        </div>
+        <div class="secret-detail">
+          透過前景、中景、遠景的層次配置與紙藝剪裁，讓平面的圖畫瞬間擁有深邃的 3D 魔法空間感！
+        </div>
+      </div>
+
+      <!-- 任務三 -->
+      <div class="feature-card card-led" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="icon-circle">💡</div>
+          <div>
+            <span class="card-tag">DAY 3 ｜ 機電整合</span>
+            <div class="card-title">生科實作組裝</div>
+          </div>
+        </div>
+        <p class="card-desc">認識 <strong>LED 燈條電路配置</strong>與質感木框組裝，親手接線點亮屬於你的夢幻燈光畫！</p>
+        <div class="card-secret">
+          <span>✨ 學習亮點</span>
+          <span class="toggle-hint">點開看細節 ▾</span>
+        </div>
+        <div class="secret-detail">
+          動手組裝專屬木質外框、安裝暖光 LED 燈條與開關，完成後可直接把會發光的作品帶回家當小夜燈！
+        </div>
+      </div>
+    </div>
+
+    <!-- 營隊基本資訊 -->
+    <h2 class="section-heading">📋 營隊資訊一覽表</h2>
+    <div class="info-panel">
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-icon">🎯</div>
+          <div>
+            <div class="info-label">招生對象</div>
+            <div class="info-value">國小六年級應屆畢業生</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📅</div>
+          <div>
+            <div class="info-label">活動日期</div>
+            <div class="info-value">116 年 1 月 25 日（一）至 1 月 27 日（三），共三天</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">⏰</div>
+          <div>
+            <div class="info-label">活動時間</div>
+            <div class="info-value">每日上午 09:00 － 12:00</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">活動地點</div>
+            <div class="info-value">高雄市立福山國民中學 4F 電腦教室</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">洽詢窗口</div>
+            <div class="info-value">福山國中教務處 (07) 350-1581</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🎁</div>
+          <div>
+            <div class="info-label">課程成果</div>
+            <div class="info-value">完成之專屬 LED 燈光畫可帶回家紀念</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyJAy7iW3Uca5ga8yKtkT_zrT4ux2sVVzPMHPDBFH4oKohjB2r08h37hA5xsEqzpdGD/exec';
+
+  // 頁面載入時向 GAS 查詢目前報名人數與是否額滿
+  window.addEventListener('DOMContentLoaded', checkQuotaStatus);
+
+  async function checkQuotaStatus() {
+    const badge = document.getElementById('quotaBadge');
+    if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes('請在這裡貼上')) {
+      badge.textContent = '📌 限額 30 名（抽籤錄取 15 名）';
+      return;
+    }
+
+    try {
+      const resp = await fetch(GAS_WEBAPP_URL);
+      const data = await resp.json();
+      if (data.isFull) {
+        showFullState(data.currentCount, data.maxApplicants);
+      } else {
+        badge.textContent = `🔥 目前已報名 ${data.currentCount} / ${data.maxApplicants} 人（尚有名額）`;
+      }
+    } catch (e) {
+      badge.textContent = '📌 限額 30 名（抽籤錄取 15 名）';
+    }
+  }
+
+  function showFullState(current, max) {
+    const badge = document.getElementById('quotaBadge');
+    const form = document.getElementById('campRegForm');
+    const panel = document.getElementById('statusPanel');
+    const title = document.getElementById('statusTitle');
+    const msg = document.getElementById('statusMessage');
+
+    badge.classList.add('full');
+    badge.textContent = `🚫 報名已額滿（${current} / ${max} 人）`;
+    form.style.display = 'none';
+    panel.className = 'status-panel full';
+    title.textContent = '感謝大家的熱情支持！本營隊報名人數已達 30 人上限';
+    msg.innerHTML = '目前已停止受理線上報名。<br>後續將由 30 名報名者中<strong>隨機抽籤錄取正取 15 人</strong>，錄取結果將另行以 Email 與簡訊通知。<br>如有疑問請洽福山國中教務處 (07) 350-1581。';
+  }
+
+  async function submitCampForm(event) {
+    event.preventDefault();
+
+    if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes('請在這裡貼上')) {
+      alert('請先在程式碼中填入部署好的 GAS 網頁應用程式網址！');
+      return;
+    }
+
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = '⏳ 資料傳送中，請稍候…';
+
+    const payload = {
+      studentName: document.getElementById('studentName').value.trim(),
+      elementarySchool: document.getElementById('elementarySchool').value.trim(),
+      gender: document.querySelector('input[name="gender"]:checked').value,
+      parentName: document.getElementById('parentName').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      pickupMethod: document.querySelector('input[name="pickupMethod"]:checked').value,
+      notes: document.getElementById('notes').value.trim()
+    };
+
+    try {
+      const response = await fetch(GAS_WEBAPP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      const resData = await response.json();
+
+      if (resData.status === 'success') {
+        const badge = document.getElementById('quotaBadge');
+        const form = document.getElementById('campRegForm');
+        const panel = document.getElementById('statusPanel');
+        const title = document.getElementById('statusTitle');
+        const msg = document.getElementById('statusMessage');
+
+        badge.textContent = `✅ 已完成登記（目前 ${resData.currentCount} / ${resData.maxApplicants} 人）`;
+        form.style.display = 'none';
+        panel.className = 'status-panel success';
+        title.textContent = '🎉 報名資料已成功送出！';
+        msg.innerHTML = `我們已收到 <strong>${payload.studentName}</strong> 同學的報名資料。<br>本營隊開放報名上限 30 人，將於報名截止後進行<strong>「隨機抽籤」錄取正取 15 人</strong>，錄取名單與行前通知將寄送至 <strong>${payload.email}</strong>。<br>如有疑問請洽福山國中教務處 (07) 350-1581。`;
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (resData.status === 'full') {
+        showFullState(resData.currentCount, resData.maxApplicants);
+      } else {
+        alert(resData.message || '送出失敗，請稍後再試！');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✨ 確認送出線上報名 ✨';
+      }
+    } catch (err) {
+      alert('網路連線異常，請確認網路狀態後再試一次！');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '✨ 確認送出線上報名 ✨';
+    }
+  }
+
+  // 互動功能 1：模擬點亮 LED 魔法燈光畫效果
+  function toggleMagicLight() {
+    const wrapper = document.getElementById('campWrapper');
+    const btn = document.getElementById('magicSwitchBtn');
+    const icon = document.getElementById('switchIcon');
+    const label = document.getElementById('switchLabel');
+
+    const isLit = wrapper.classList.toggle('magic-lit');
+    btn.classList.toggle('active', isLit);
+
+    if (isLit) {
+      icon.textContent = '🌟';
+      label.textContent = '魔法燈光畫已點亮！（再點一下切換）';
+    } else {
+      icon.textContent = '💡';
+      label.textContent = '點我體驗「點亮魔法燈光畫」效果！';
+    }
+  }
+
+  // 互動功能 2：點擊三天任務卡片展開課程小彩蛋
+  function toggleCard(card) {
+    const isOpen = card.classList.toggle('popped');
+    const hint = card.querySelector('.toggle-hint');
+    if (hint) {
+      hint.textContent = isOpen ? '收合細節 ▴' : '點開看細節 ▾';
+    }
+  }
+</script>
+
+</body>
+</html>
