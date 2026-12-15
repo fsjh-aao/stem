@@ -2012,9 +2012,8 @@
         <div class="lottery-banner">
           <div class="lottery-icon">🎲</div>
           <div class="lottery-text">
-            <h4>四大梯次全程免費！開放登記至 1/7 止，1/8 各梯次隨機抽籤錄取！</h4>
-            <p>線上登記報名即日起至 <strong>116 年 1 月 7 日（四）23:59</strong> 止，不設登記上限，同一位學生可自由複選多個不同梯次。將於
-              <strong>116 年 1 月 8 日（五）</strong>依各梯次名額<strong>隨機抽籤錄取</strong>（AI 燈光畫 <span class="highlight-num">15 人</span>、1/25 <span class="highlight-num">40 人</span>、1/26 <span class="highlight-num">30 人</span>、1/27 <span class="highlight-num">30 人</span>；皆以國小六年級優先，尚有餘額再開放其他年級），結果以 Email 通知並公布於本網頁。</p>
+            <h4>四大梯次全程免費！開放登記至 1/7 止，1/8 抽籤錄取（每人最多錄取 1 梯次）！</h4>
+            <p>線上登記報名即日起至 <strong>116 年 1 月 7 日（四）23:59</strong> 止，不設登記上限，同一位學生可自由複選多個梯次以增加中籤機會；<strong>為讓更多同學參與，每位學生最多僅會錄取 <span class="highlight-num">1 個梯次</span></strong>。將於 <strong>116 年 1 月 8 日（五）</strong>隨機抽籤（AI 燈光畫 15 人、1/25 40 人、1/26 30 人、1/27 30 人；國小六年級優先，尚有餘額再開放其他年級），結果以 Email 通知並公布於本網頁。</p>
           </div>
         </div>
 
@@ -2133,7 +2132,7 @@
                   </label>
                 </div>
 
-                <div class="camp-select-note">💡 同一位學生可同時登記多個不同梯次以增加體驗機會；若抽籤結果同時錄取同日衝堂活動，屆時再擇一參加並通知教務處即可。</div>
+                <div class="camp-select-note">⚠️ <strong>重要抽籤規則</strong>：同一位學生可自由複選多個梯次以增加中籤機會，但為讓更多同學都有機會參加，<strong>系統抽籤時每位學生最多只會錄取 1 個梯次</strong>！</div>
               </div>
             </div>
 
@@ -2429,7 +2428,7 @@
               <div class="info-icon">🎲</div>
               <div>
                 <div class="info-label">登記截止與抽籤</div>
-                <div class="info-value">1/7（四）23:59 止・1/8（五）抽籤錄取 15 名（Email 通知並公布網頁）</div>
+                <div class="info-value">1/7（四）23:59 止・1/8（五）抽籤錄取 15 名（每人最多錄取 1 梯次，Email 通知並公布網頁）</div>
               </div>
             </div>
 
@@ -2606,7 +2605,7 @@
               <div class="info-icon">🎲</div>
               <div>
                 <div class="info-label">登記截止與抽籤</div>
-                <div class="info-value">1/7（四）23:59 止・1/8（五）各梯次獨立抽籤（40／30／30 名），Email 通知並公布網頁</div>
+                <div class="info-value">1/7（四）23:59 止・1/8（五）抽籤錄取（40／30／30 名；每人最多僅錄取 1 梯次，Email 通知並公布網頁）</div>
               </div>
             </div>
 
@@ -2630,7 +2629,7 @@
               <div class="info-icon">💰</div>
               <div>
                 <div class="info-label">活動費用</div>
-                <div class="info-value">全程免費（含實作課程、午餐與下午校外參訪交通；同一位學生可自由複選多個梯次）</div>
+                <div class="info-value">全程免費（含實作課程、午餐與下午校外參訪交通；可複選多個梯次登記，每人最多錄取 1 梯次）</div>
               </div>
             </div>
           </div>
@@ -3226,7 +3225,7 @@
           form.style.display = 'none';
           panel.className = 'status-panel success';
           title.textContent = '📋 已完成登記報名！（尚待 1/8 抽籤通知）';
-          msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<div style="background:#ffffff; border:1.5px solid #86efac; border-radius:14px; padding:12px 16px; margin:12px auto; max-width:560px; text-align:left;">${registeredHtml}${skippedHtml}</div>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）23:59</strong> 止，將於 <strong>116 年 1 月 8 日（五）</strong>依各梯次名額進行<strong>隨機抽籤</strong>（國小六年級優先，尚有餘額再開放其他年級），抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581 分機 16。`;
+          msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<div style="background:#ffffff; border:1.5px solid #86efac; border-radius:14px; padding:12px 16px; margin:12px auto; max-width:560px; text-align:left;">${registeredHtml}${skippedHtml}</div>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）23:59</strong> 止，將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>隨機抽籤</strong>（國小六年級優先，<strong>每位學生最多僅會錄取 1 個梯次</strong>），抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581 分機 16。`;
           panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else if (resData.status === 'full') {
           showFullState(resData.currentCount, resData.maxApplicants);
