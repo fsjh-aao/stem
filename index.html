@@ -1,11 +1,11 @@
-<!-- 修訂日期時間：2026-12-15 11:22 -->
+<!-- 修訂日期時間：2026-12-15 23:40 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI 魔法光影師：打造你的專屬夢幻燈光畫｜福山國中 116 年寒假科技體驗營</title>
+  <title>116 年寒假科技體驗營（AI 燈光畫 × 自走車 × 足球無人機）｜高雄市立福山國中</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
     rel="stylesheet">
@@ -273,6 +273,15 @@
 
     .results-group-title.admitted {
       color: #047857;
+    }
+
+    .results-camp-section {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 18px 20px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 0 #e2e8f0;
     }
 
     .results-group-title.waitlist {
@@ -855,6 +864,398 @@
       color: #15803d;
     }
 
+    /* 步驟 2：四大營隊／梯次多選卡片區 */
+    .camp-select-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .camp-select-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .camp-select-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #1e293b;
+    }
+
+    .camp-select-tip {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .camp-checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .camp-check-option {
+      cursor: pointer;
+      position: relative;
+      display: block;
+    }
+
+    .camp-check-option input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .camp-check-card {
+      height: 100%;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 11px 13px;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .camp-check-option:hover .camp-check-card {
+      border-color: #93c5fd;
+    }
+
+    .camp-check-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid #94a3b8;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: transparent;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.18s ease;
+    }
+
+    .camp-check-option input[type="checkbox"]:checked + .camp-check-card {
+      background: #eff6ff;
+      border-color: #2563eb;
+      box-shadow: 0 3px 0 #bfdbfe;
+    }
+
+    .camp-check-option input[type="checkbox"]:checked + .camp-check-card .camp-check-mark {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .camp-check-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .camp-check-name {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+
+    .camp-check-meta {
+      font-size: 0.82rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .camp-check-count {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .camp-select-note {
+      margin-top: 9px;
+      font-size: 0.83rem;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 6px 11px;
+      line-height: 1.5;
+    }
+
+    /* 四大營隊／梯次總覽卡片區（活動說明最上方） */
+    .camp-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .camp-overview-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .camp-overview-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .overview-ai {
+      border: 2.5px solid #fcd34d;
+      box-shadow: 0 7px 0 #fef3c7;
+    }
+
+    .overview-day1 {
+      border: 2.5px solid #7dd3fc;
+      box-shadow: 0 7px 0 #e0f2fe;
+    }
+
+    .overview-day2 {
+      border: 2.5px solid #fdba74;
+      box-shadow: 0 7px 0 #ffedd5;
+    }
+
+    .overview-day3 {
+      border: 2.5px solid #a5b4fc;
+      box-shadow: 0 7px 0 #e0e7ff;
+    }
+
+    .overview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .overview-badge {
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .overview-ai .overview-badge { background: #fef3c7; color: #b45309; }
+    .overview-day1 .overview-badge { background: #e0f2fe; color: #0369a1; }
+    .overview-day2 .overview-badge { background: #ffedd5; color: #c2410c; }
+    .overview-day3 .overview-badge { background: #e0e7ff; color: #4338ca; }
+
+    .overview-quota {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .overview-title {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .overview-detail {
+      font-size: 0.94rem;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .overview-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1.5px dashed #e2e8f0;
+    }
+
+    .overview-count-pill {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #1e40af;
+      background: #eff6ff;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .overview-pick-btn {
+      cursor: pointer;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .overview-pick-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    /* 主題二：M-Bot 自走車 × 足球無人機 × 產業參訪區塊 */
+    .tech-showcase {
+      background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 55%, #eef2ff 100%);
+      border-radius: 26px;
+      padding: 24px 26px;
+      border: 2.5px solid #93c5fd;
+      box-shadow: 0 8px 0 #dbeafe;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .tech-illus-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tech-illus-svg {
+      width: 218px;
+      height: 170px;
+      filter: drop-shadow(0 8px 14px rgba(37, 99, 235, 0.14));
+    }
+
+    .tech-collab-tag {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1.5px solid #7dd3fc;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .day-schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0 6px;
+    }
+
+    .schedule-step {
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .schedule-time {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #2563eb;
+      margin-bottom: 2px;
+    }
+
+    .schedule-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .schedule-place {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .trip-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .trip-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      border: 2px solid #bfdbfe;
+      box-shadow: 0 6px 0 #dbeafe;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .trip-card.trip-2 {
+      border-color: #fdba74;
+      box-shadow: 0 6px 0 #ffedd5;
+    }
+
+    .trip-card.trip-3 {
+      border-color: #a5b4fc;
+      box-shadow: 0 6px 0 #e0e7ff;
+    }
+
+    .trip-date {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #1d4ed8;
+    }
+
+    .trip-card.trip-2 .trip-date { color: #c2410c; }
+    .trip-card.trip-3 .trip-date { color: #4338ca; }
+
+    .trip-title {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .trip-desc {
+      font-size: 0.92rem;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .instructor-note {
+      font-size: 0.86rem;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
     /* 隱藏防機器人陷阱欄位（一般使用者不可見） */
     .hp-field {
       position: absolute;
@@ -1408,6 +1809,23 @@
         gap: 20px;
       }
 
+      .camp-overview-grid,
+      .camp-checkbox-grid,
+      .trip-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tech-showcase {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 18px 14px;
+        gap: 16px;
+      }
+
+      .day-schedule-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
       .info-panel {
         padding: 12px;
       }
@@ -1499,15 +1917,15 @@
       </svg>
 
       <div class="hero-top-row">
-        <div class="school-badge">🏫 高雄市立福山國民中學 ｜ 116 年寒假科技體驗營</div>
+        <div class="school-badge">🏫 高雄市立福山國民中學 ｜ 116 年寒假科技體驗營（四大梯次）</div>
         <button type="button" class="magic-btn" id="magicSwitchBtn" onclick="toggleMagicLight()">
           <span id="switchIcon">💡</span>
           <span id="switchLabel">點亮魔法燈光畫</span>
         </button>
       </div>
 
-      <h1 class="hero-title"><span class="glow-bulb">✨</span> AI 魔法光影師：打造你的專屬夢幻燈光畫</h1>
-      <div class="hero-subtitle">結合生成式 AI 詠唱 × 空間透視 × LED 木工手作</div>
+      <h1 class="hero-title"><span class="glow-bulb">✨</span> 116 年寒假科技體驗營：AI 光影畫 × 自走車 × 足球無人機</h1>
+      <div class="hero-subtitle">全程免費！四大精彩梯次・開放登記至 1/7 止・1/8 抽籤錄取</div>
 
       <!-- 快速切換分頁：先活動說明，再報名表單（抽籤公布後自動顯示錄取名單） -->
       <div>
@@ -1537,8 +1955,7 @@
             <p id="resultsMetaText">已寄發錄取暨行前通知／抽籤結果通知信至報名 Email 信箱。</p>
           </div>
 
-          <h3 class="results-group-title admitted">🎉 抽籤錄取名單（共 <span id="admittedCountNum">0</span> 名）</h3>
-          <div class="results-grid" id="admittedListGrid"></div>
+          <div id="resultsCampsContainer"></div>
         </div>
       </div>
 
@@ -1548,24 +1965,23 @@
         <div class="lottery-banner">
           <div class="lottery-icon">🎲</div>
           <div class="lottery-text">
-            <h4>活動全程免費！即日起至 1/7 開放線上登記，1/8 隨機抽籤錄取 15 人！</h4>
-            <p>線上登記報名即日起至 <strong>116 年 1 月 7 日（四）</strong>止，不設登記人數上限。將於
-              <strong>116 年 1 月 8 日（五）</strong>由系統<strong>隨機抽籤錄取 <span class="highlight-num">15
-                  人</span></strong>（以國小六年級優先錄取，若尚有餘額再往下開放其他年級），錄取名單與行前通知將以 Email 通知，並同步公布於本網頁。</p>
+            <h4>四大梯次全程免費！開放登記至 1/7 止，1/8 各梯次隨機抽籤錄取！</h4>
+            <p>線上登記報名即日起至 <strong>116 年 1 月 7 日（四）23:59</strong> 止，不設登記上限，同一位學生可自由複選多個不同梯次。將於
+              <strong>116 年 1 月 8 日（五）</strong>依各梯次名額<strong>隨機抽籤錄取</strong>（AI 燈光畫 <span class="highlight-num">15 人</span>、1/25 <span class="highlight-num">40 人</span>、1/26 <span class="highlight-num">30 人</span>、1/27 <span class="highlight-num">30 人</span>；皆以國小六年級優先，尚有餘額再開放其他年級），結果以 Email 通知並公布於本網頁。</p>
           </div>
         </div>
 
-        <!-- 線上登記報名表單（置於標題正下方，家長開啟網頁即可直接填寫） -->
+        <!-- 線上登記報名表單 -->
         <div class="form-section" id="registrationSection">
           <div class="form-header-bar">
             <div class="form-header-title">📝 線上登記報名填寫區</div>
-            <div class="quota-badge" id="quotaBadge">⏳ 正在確認目前登記名額…</div>
+            <div class="quota-badge" id="quotaBadge">⏳ 正在確認各梯次登記人數…</div>
           </div>
 
           <div class="form-schedule-strip">
-            <span>📅 活動日期：116 年 1 月 25 日（一）～ 1 月 27 日（三）</span>
-            <span>⏰ 每日上午 09:00 － 12:00</span>
-            <span>📍 福山國中 4F 電腦教室</span>
+            <span>📅 活動期間：116 年 1 月 25 日（一）～ 1 月 27 日（三）</span>
+            <span>🆓 全程免費參加</span>
+            <span>📍 高雄市立福山國民中學</span>
           </div>
 
           <!-- 狀態提示面板（已額滿 或 報名成功 時顯示） -->
@@ -1609,6 +2025,68 @@
                 </div>
 
                 <div class="otp-feedback" id="otpFeedback"></div>
+              </div>
+            </div>
+
+            <!-- 步驟 2：勾選欲登記的營隊／梯次（可複選，至少選 1 項） -->
+            <div class="form-group full-width">
+              <div class="camp-select-box" id="campSelectBox">
+                <div class="camp-select-header">
+                  <span class="camp-select-title">🎯 步驟 2：勾選欲登記的營隊／梯次 <span class="req-star">*</span></span>
+                  <span class="camp-select-tip">（可自由複選多個不同梯次，至少勾選 1 項）</span>
+                </div>
+
+                <div class="camp-checkbox-grid">
+                  <label class="camp-check-option">
+                    <input type="checkbox" name="selectedCamps" value="ai_lightbox">
+                    <div class="camp-check-card">
+                      <span class="camp-check-mark">✓</span>
+                      <div class="camp-check-body">
+                        <div class="camp-check-name">✨ AI 魔法光影師：夢幻燈光畫</div>
+                        <div class="camp-check-meta">1/25（一）～1/27（三）連續三天上午 09:00–12:00・錄取 15 名</div>
+                        <span class="camp-check-count" id="formCount_ai_lightbox">目前登記：載入中…</span>
+                      </div>
+                    </div>
+                  </label>
+
+                  <label class="camp-check-option">
+                    <input type="checkbox" name="selectedCamps" value="tech_0125">
+                    <div class="camp-check-card">
+                      <span class="camp-check-mark">✓</span>
+                      <div class="camp-check-body">
+                        <div class="camp-check-name">🤖 梯次一：自走車＆足球無人機＋袋寶觀光工場</div>
+                        <div class="camp-check-meta">1/25（一）單日全天 08:00–16:00（含午餐）・錄取 40 名</div>
+                        <span class="camp-check-count" id="formCount_tech_0125">目前登記：載入中…</span>
+                      </div>
+                    </div>
+                  </label>
+
+                  <label class="camp-check-option">
+                    <input type="checkbox" name="selectedCamps" value="tech_0126">
+                    <div class="camp-check-card">
+                      <span class="camp-check-mark">✓</span>
+                      <div class="camp-check-body">
+                        <div class="camp-check-name">🧱 梯次二：自走車＆足球無人機＋大樹三和瓦窯</div>
+                        <div class="camp-check-meta">1/26（二）單日全天 08:00–16:00（含午餐）・錄取 30 名</div>
+                        <span class="camp-check-count" id="formCount_tech_0126">目前登記：載入中…</span>
+                      </div>
+                    </div>
+                  </label>
+
+                  <label class="camp-check-option">
+                    <input type="checkbox" name="selectedCamps" value="tech_0127">
+                    <div class="camp-check-card">
+                      <span class="camp-check-mark">✓</span>
+                      <div class="camp-check-body">
+                        <div class="camp-check-name">✈️ 梯次三：自走車＆足球無人機＋岡山空軍教育展示館</div>
+                        <div class="camp-check-meta">1/27（三）單日全天 08:00–16:00（含午餐）・錄取 30 名</div>
+                        <span class="camp-check-count" id="formCount_tech_0127">目前登記：載入中…</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="camp-select-note">💡 同一位學生可同時登記多個不同梯次以增加體驗機會；若抽籤結果同時錄取同日衝堂活動，屆時再擇一參加並通知教務處即可。</div>
               </div>
             </div>
 
@@ -1667,7 +2145,7 @@
             </div>
 
             <div class="form-group full-width">
-              <label class="form-label">每日放學（12:00）接送方式 <span class="req-star">*</span></label>
+              <label class="form-label">放學接送方式 <span class="req-star">*</span> <span class="label-sub">（AI 燈光畫 12:00 放學 ／ 單日三梯次 16:00 放學）</span></label>
               <div class="radio-cards">
                 <label class="radio-option">
                   <input type="radio" name="pickupMethod" value="家長親自接送" required>
@@ -1694,6 +2172,76 @@
 
       <!-- 分頁一：活動說明（預設顯示） -->
       <div id="tabInfo" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnInfo">
+        <!-- 四大營隊／梯次總覽卡片（一眼看清並一鍵選梯次報名） -->
+        <h2 class="section-heading info-heading">🎯 116 年寒假四大營隊／梯次一覽 <span style="font-size:1rem; font-weight:700; color:#15803d;">（全程免費・可複選登記）</span></h2>
+        <div class="camp-overview-grid">
+          <div class="camp-overview-card overview-ai">
+            <div class="overview-top">
+              <span class="overview-badge">✨ 三天上午連貫營隊</span>
+              <span class="overview-quota">🎲 抽籤錄取 15 名</span>
+            </div>
+            <div class="overview-title">AI 魔法光影師：專屬夢幻燈光畫</div>
+            <div class="overview-detail">
+              📅 <strong>1/25（一）～ 1/27（三）</strong>每日上午 09:00–12:00<br>
+              📍 福山國中 4F 電腦教室｜生成式 AI 詠唱 × 紙雕透視 × LED 木框（作品帶回家）
+            </div>
+            <div class="overview-footer">
+              <span class="overview-count-pill" id="infoCount_ai_lightbox">📌 開放登記中</span>
+              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('ai_lightbox')">📝 選此營隊報名 →</button>
+            </div>
+          </div>
+
+          <div class="camp-overview-card overview-day1">
+            <div class="overview-top">
+              <span class="overview-badge">🤖 梯次一・單日全天（含午餐）</span>
+              <span class="overview-quota">🎲 抽籤錄取 40 名</span>
+            </div>
+            <div class="overview-title">M-Bot 自走車＆足球無人機＋袋寶觀光工場</div>
+            <div class="overview-detail">
+              📅 <strong>1/25（一）</strong>08:00–16:00（高雄高工合作辦理）<br>
+              🚌 上午雙科技實作體驗 ＋ 下午<strong>袋寶觀光工場「參訪導覽＋體驗」</strong>
+            </div>
+            <div class="overview-footer">
+              <span class="overview-count-pill" id="infoCount_tech_0125">📌 開放登記中</span>
+              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0125')">📝 選此梯次報名 →</button>
+            </div>
+          </div>
+
+          <div class="camp-overview-card overview-day2">
+            <div class="overview-top">
+              <span class="overview-badge">🧱 梯次二・單日全天（含午餐）</span>
+              <span class="overview-quota">🎲 抽籤錄取 30 名</span>
+            </div>
+            <div class="overview-title">M-Bot 自走車＆足球無人機＋大樹三和瓦窯</div>
+            <div class="overview-detail">
+              📅 <strong>1/26（二）</strong>08:00–16:00（高雄高工合作辦理）<br>
+              🚌 上午雙科技實作體驗 ＋ 下午<strong>大樹三和瓦窯「參訪導覽」</strong>
+            </div>
+            <div class="overview-footer">
+              <span class="overview-count-pill" id="infoCount_tech_0126">📌 開放登記中</span>
+              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0126')">📝 選此梯次報名 →</button>
+            </div>
+          </div>
+
+          <div class="camp-overview-card overview-day3">
+            <div class="overview-top">
+              <span class="overview-badge">✈️ 梯次三・單日全天（含午餐）</span>
+              <span class="overview-quota">🎲 抽籤錄取 30 名</span>
+            </div>
+            <div class="overview-title">M-Bot 自走車＆足球無人機＋岡山空軍教育展示館</div>
+            <div class="overview-detail">
+              📅 <strong>1/27（三）</strong>08:00–16:00（高雄高工合作辦理）<br>
+              🚌 上午雙科技實作體驗 ＋ 下午<strong>岡山空軍教育展示館「參訪導覽」</strong>
+            </div>
+            <div class="overview-footer">
+              <span class="overview-count-pill" id="infoCount_tech_0127">📌 開放登記中</span>
+              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0127')">📝 選此梯次報名 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 主題一介紹：AI 魔法光影師（1/25–1/27 三天上午） -->
+        <h2 class="section-heading info-heading">✨ 主題一：AI 魔法光影師（1/25–1/27 三天上午・錄取 15 名）</h2>
         <!-- 互動立體魔法燈光畫預覽＋簡介 -->
         <div class="intro-showcase">
           <div class="lightbox-preview-wrap" onclick="toggleMagicLight()" title="點擊體驗開燈發光效果">
@@ -1773,8 +2321,8 @@
               <span class="sticker-pill sticker-green">🎁 專屬作品帶回家</span>
             </div>
             <div class="intro-cta-row">
-              <button type="button" class="quick-reg-btn" onclick="switchTab('form', true)">📝 立即前往登記報名 →</button>
-              <span class="info-quota-pill" id="infoQuotaPill">📌 開放登記至 1/7 止（1/8 抽籤錄取 15 名）</span>
+              <button type="button" class="quick-reg-btn" onclick="selectCampAndGoForm('ai_lightbox')">📝 登記 AI 魔法光影師 →</button>
+              <span class="info-quota-pill" id="infoQuotaPill">📌 開放登記至 1/7 止（1/8 統一抽籤）</span>
             </div>
           </div>
         </div>
@@ -1872,23 +2420,119 @@
           </div>
         </div>
 
+        <!-- 主題二介紹：M-Bot 自走車 × 足球無人機 × 產業參訪（三日單日梯次） -->
+        <h2 class="section-heading info-heading">🤖 主題二：M-Bot 自走車＆足球無人機＋產業參訪（單日全天三梯次）</h2>
+        <div class="tech-showcase">
+          <div class="tech-illus-wrap" aria-hidden="true">
+            <!-- 專屬活潑插畫：M-Bot 自走車 × 球型足球無人機 -->
+            <svg class="tech-illus-svg" viewBox="0 0 240 184" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="M-Bot 自走車與足球無人機插畫">
+              <!-- 背景科技光暈 -->
+              <circle cx="72" cy="116" r="52" fill="#DBEAFE" fill-opacity="0.7"/>
+              <circle cx="174" cy="64" r="46" fill="#E0E7FF" fill-opacity="0.8"/>
+              <!-- 足球無人機（右上） -->
+              <g transform="translate(122, 16)">
+                <circle cx="52" cy="48" r="36" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3.5"/>
+                <ellipse cx="52" cy="48" rx="36" ry="15" stroke="#818CF8" stroke-width="2.2"/>
+                <ellipse cx="52" cy="48" rx="15" ry="36" stroke="#818CF8" stroke-width="2.2"/>
+                <!-- 旋翼與核心 -->
+                <rect x="33" y="42" width="38" height="12" rx="6" fill="#4338CA"/>
+                <circle cx="52" cy="48" r="5" fill="#FDE047"/>
+                <ellipse cx="32" cy="34" rx="11" ry="3.5" fill="#38BDF8"/>
+                <ellipse cx="72" cy="34" rx="11" ry="3.5" fill="#38BDF8"/>
+                <!-- 飛行軌跡星光 -->
+                <path d="M92 22L94 27L99 29L94 31L92 36L90 31L85 29L90 27L92 22Z" fill="#F59E0B"/>
+              </g>
+              <!-- M-Bot 自走車（左下） -->
+              <g transform="translate(18, 76)">
+                <!-- 車身 -->
+                <rect x="16" y="24" width="84" height="44" rx="14" fill="#0284C7" stroke="#0369A1" stroke-width="3"/>
+                <rect x="26" y="32" width="64" height="22" rx="8" fill="#E0F2FE"/>
+                <!-- 超音波雙眼感測器 -->
+                <circle cx="44" cy="43" r="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
+                <circle cx="46" cy="41" r="2.5" fill="#FFFFFF"/>
+                <circle cx="72" cy="43" r="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
+                <circle cx="74" cy="41" r="2.5" fill="#FFFFFF"/>
+                <!-- 可愛天線 -->
+                <path d="M58 24V12" stroke="#0369A1" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="58" cy="10" r="4.5" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+                <!-- 雙輪 -->
+                <rect x="12" y="60" width="22" height="24" rx="7" fill="#1E293B"/>
+                <rect x="82" y="60" width="22" height="24" rx="7" fill="#1E293B"/>
+                <!-- 地面裝飾線 -->
+                <path d="M4 88H116" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="intro-text-col">
+            <span class="tech-collab-tag">🤝 高雄市立高級工業職業學校 × 福山國中 產業參訪與職業試探計畫</span>
+            <p class="intro-lead" style="margin-bottom: 8px;">
+              上午雙重科技實作一次滿足！採 <strong>A、B 分組輪流體驗</strong>，每位同學都能同時操作 <strong>M-Bot 自走車程式控制</strong>與<strong>足球無人機飛行競技</strong>，中午視聽教室用餐後，下午出發精彩校外產業參訪！
+            </p>
+            <div class="day-schedule-grid">
+              <div class="schedule-step">
+                <div class="schedule-time">08:00–08:50</div>
+                <div class="schedule-name">🏫 報到集合</div>
+                <div class="schedule-place">福山國中視聽教室</div>
+              </div>
+              <div class="schedule-step">
+                <div class="schedule-time">09:00–12:00</div>
+                <div class="schedule-name">🤖 自走車＆無人機</div>
+                <div class="schedule-place">電腦教室（AB 分組實作）</div>
+              </div>
+              <div class="schedule-step">
+                <div class="schedule-time">12:00–12:50</div>
+                <div class="schedule-name">🍱 午餐休息</div>
+                <div class="schedule-place">視聽教室用餐</div>
+              </div>
+              <div class="schedule-step">
+                <div class="schedule-time">13:00–16:00</div>
+                <div class="schedule-name">🚌 產業參訪導覽</div>
+                <div class="schedule-place">每日不同特色景點</div>
+              </div>
+            </div>
+            <div class="instructor-note">
+              👨‍🏫 <strong>專業師資團隊</strong>：M-Bot 自走車（A 組曾維雄老師、B 組蕭玟聖老師）｜足球無人機（A 組安索斯科技葉國松講師、B 組曾子醴老師）｜下午參訪帶隊（曾維雄老師、蕭玟聖老師）
+            </div>
+          </div>
+        </div>
+
+        <!-- 三個單日梯次的下午產業參訪特色 -->
+        <div class="trip-cards-grid">
+          <div class="trip-card">
+            <div class="trip-date">📅 梯次一｜116 年 1 月 25 日（一）</div>
+            <div class="trip-title">👜 袋寶觀光工場「參訪導覽＋體驗」</div>
+            <div class="trip-desc">名額 <strong>40 人</strong>（AB 組各 20 人）。下午前往袋寶觀光工場探索袋包工藝美學，體驗特色導覽與實作樂趣！</div>
+          </div>
+          <div class="trip-card trip-2">
+            <div class="trip-date">📅 梯次二｜116 年 1 月 26 日（二）</div>
+            <div class="trip-title">🧱 大樹三和瓦窯「參訪導覽」</div>
+            <div class="trip-desc">名額 <strong>30 人</strong>（AB 組各 15 人）。下午走訪百年傳統磚瓦工藝文化「大樹三和瓦窯」，認識在地產業職人精神！</div>
+          </div>
+          <div class="trip-card trip-3">
+            <div class="trip-date">📅 梯次三｜116 年 1 月 27 日（三）</div>
+            <div class="trip-title">✈️ 岡山空軍教育展示館「參訪導覽」</div>
+            <div class="trip-desc">名額 <strong>30 人</strong>（AB 組各 15 人）。下午參訪岡山航空教育展示館，近距離觀賞經典戰機與航太科技奧秘！</div>
+          </div>
+        </div>
+
         <!-- 營隊基本資訊 -->
-        <h2 class="section-heading info-heading">📋 營隊資訊一覽表</h2>
+        <h2 class="section-heading info-heading">📋 營隊共同資訊一覽表</h2>
         <div class="info-panel">
           <div class="info-grid">
             <div class="info-item">
               <div class="info-icon">🎯</div>
               <div>
-                <div class="info-label">招生對象</div>
-                <div class="info-value">國小六年級應屆畢業生</div>
+                <div class="info-label">招生對象（六年級優先）</div>
+                <div class="info-value">福山國中學區國小（福山、文府、新上、獅湖等國小）六年級優先，尚有餘額再開放其他年級</div>
               </div>
             </div>
 
             <div class="info-item">
               <div class="info-icon">📅</div>
               <div>
-                <div class="info-label">活動日期</div>
-                <div class="info-value">116 年 1 月 25 日（一）至 1 月 27 日（三），共三天</div>
+                <div class="info-label">活動日期與梯次</div>
+                <div class="info-value">116 年 1 月 25 日（一）～ 1 月 27 日（三），共四大梯次（同一位學生可自由複選登記多個梯次）</div>
               </div>
             </div>
 
@@ -1896,15 +2540,15 @@
               <div class="info-icon">⏰</div>
               <div>
                 <div class="info-label">活動時間</div>
-                <div class="info-value">每日上午 09:00 － 12:00</div>
+                <div class="info-value">AI 魔法光影師：每日 09:00–12:00（三天）<br>自走車＆足球無人機三梯次：08:00–16:00（單日含午餐）</div>
               </div>
             </div>
 
             <div class="info-item">
               <div class="info-icon">📍</div>
               <div>
-                <div class="info-label">活動地點</div>
-                <div class="info-value">高雄市立福山國民中學 4F 電腦教室</div>
+                <div class="info-label">報到與上課地點</div>
+                <div class="info-value">高雄市立福山國民中學（AI 營隊：4F 電腦教室；單日三梯次：視聽教室報到／電腦教室實作＋下午校外參訪）</div>
               </div>
             </div>
 
@@ -1912,7 +2556,7 @@
               <div class="info-icon">🗓️</div>
               <div>
                 <div class="info-label">登記報名截止</div>
-                <div class="info-value">116 年 1 月 7 日（四）23:59 止</div>
+                <div class="info-value">116 年 1 月 7 日（四）23:59 止（不設登記上限）</div>
               </div>
             </div>
 
@@ -1920,7 +2564,7 @@
               <div class="info-icon">🎲</div>
               <div>
                 <div class="info-label">抽籤與結果通知</div>
-                <div class="info-value">116 年 1 月 8 日（五）抽籤錄取 15 人，以 Email 通知並公布於本網頁</div>
+                <div class="info-value">116 年 1 月 8 日（五）各梯次隨機抽籤錄取（15／40／30／30 人），以 Email 通知並公布於本網頁</div>
               </div>
             </div>
 
@@ -1935,8 +2579,8 @@
             <div class="info-item">
               <div class="info-icon">🎁</div>
               <div>
-                <div class="info-label">課程成果</div>
-                <div class="info-value">完成之專屬 LED 燈光畫可帶回家紀念</div>
+                <div class="info-label">特色收穫</div>
+                <div class="info-value">AI 燈光畫成品帶回家；單日梯次雙科技實作＋校外產業深度體驗</div>
               </div>
             </div>
 
@@ -1944,7 +2588,7 @@
               <div class="info-icon">💰</div>
               <div>
                 <div class="info-label">活動費用</div>
-                <div class="info-value">全程免費（免報名費與材料費，課程創作材料由學校免費提供）</div>
+                <div class="info-value">四大梯次全程免費（免報名費與材料費，單日梯次亦提供午餐與校外參訪交通）</div>
               </div>
             </div>
           </div>
@@ -2018,10 +2662,38 @@
       }
     }
 
+    function selectCampAndGoForm(campId) {
+      const cb = document.querySelector(`input[name="selectedCamps"][value="${campId}"]`);
+      if (cb) cb.checked = true;
+      switchTab('form', true);
+    }
+
+    function updateCampCountsUI(campCounts) {
+      if (!campCounts || typeof campCounts !== 'object') return;
+      const quotas = { ai_lightbox: 15, tech_0125: 40, tech_0126: 30, tech_0127: 30 };
+      Object.keys(quotas).forEach(id => {
+        const cnt = Number(campCounts[id] || 0);
+        const infoEl = document.getElementById('infoCount_' + id);
+        if (infoEl) infoEl.textContent = `🔥 目前已登記 ${cnt} 人`;
+        const formEl = document.getElementById('formCount_' + id);
+        if (formEl) formEl.textContent = `目前已登記 ${cnt} 人（錄取 ${quotas[id]} 名）`;
+      });
+    }
+
     function renderPublishedResults(results) {
-      if (!results || !Array.isArray(results.admitted) || results.admitted.length === 0) {
-        return;
+      if (!results) return;
+
+      // 同時相容新版（多梯次 results.camps）與舊版（單梯次 results.admitted）
+      let campList = [];
+      if (Array.isArray(results.camps) && results.camps.length > 0) {
+        campList = results.camps;
+      } else if (Array.isArray(results.admitted) && results.admitted.length > 0) {
+        campList = [{
+          label: 'AI 魔法光影師（1/25–1/27 三天上午）',
+          admitted: results.admitted
+        }];
       }
+      if (campList.length === 0) return;
 
       const tabBtn = document.getElementById('tabBtnResults');
       if (tabBtn) tabBtn.style.display = 'inline-flex';
@@ -2032,18 +2704,27 @@
         meta.innerHTML = `已寄發抽籤結果與行前通知信至報名 Email 信箱 ${timeNote}<br>※ 為保護學生個資，姓名中間字以 ○ 遮蔽；若錄取同學臨時不克參加，請電洽福山國中教務處 (07) 350-1581 分機 16。`;
       }
 
-      document.getElementById('admittedCountNum').textContent = results.admitted.length;
-      document.getElementById('admittedListGrid').innerHTML = results.admitted.map(item => `
-      <div class="result-card">
-        <div>
-          <div class="result-student">${escapeHtml(item.maskedName)}</div>
-          <div class="result-school">${escapeHtml(item.school)}</div>
-        </div>
-        <span class="result-seq">🎉 錄取</span>
-      </div>
-    `).join('');
+      const container = document.getElementById('resultsCampsContainer');
+      if (container) {
+        container.innerHTML = campList.map(camp => `
+          <div class="results-camp-section">
+            <h3 class="results-group-title admitted">🎉 ${escapeHtml(camp.label || camp.shortName)}（錄取 ${camp.admitted.length} 名）</h3>
+            <div class="results-grid">
+              ${camp.admitted.map(item => `
+                <div class="result-card">
+                  <div>
+                    <div class="result-student">${escapeHtml(item.maskedName)}</div>
+                    <div class="result-school">${escapeHtml(item.school)}</div>
+                  </div>
+                  <span class="result-seq">🎉 錄取</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
 
-      syncInfoQuotaPill('🎉 抽籤錄取名單已公布', false);
+      syncInfoQuotaPill('🎉 四大梯次錄取名單已公布', false);
 
       // 若使用者沒有指定 #info 或 #form，自動切換顯示「🎉 錄取名單」
       if (window.location.hash !== '#info' && window.location.hash !== '#form') {
@@ -2054,7 +2735,7 @@
     async function checkQuotaStatus() {
       const badge = document.getElementById('quotaBadge');
       if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes('請在這裡貼上')) {
-        badge.textContent = '📌 開放登記至 1/7 止（1/8 抽籤錄取 15 名）';
+        badge.textContent = '📌 開放登記至 1/7 止（1/8 統一抽籤）';
         startDeadlineWatcher(null, '', DEFAULT_REG_END_TIME);
         return;
       }
@@ -2064,6 +2745,10 @@
         const data = await resp.json();
         const effectiveEnd = typeof data.regEndTime === 'string' ? data.regEndTime : DEFAULT_REG_END_TIME;
         const effectiveStart = typeof data.regStartTime === 'string' ? data.regStartTime : '';
+
+        if (data.campCounts) {
+          updateCampCountsUI(data.campCounts);
+        }
 
         if (data.isOpen === false) {
           showClosedState(data.notOpenMessage, data.notOpenReason);
@@ -2076,7 +2761,7 @@
           badge.classList.remove('full');
           document.getElementById('campRegForm').style.display = '';
           document.getElementById('statusPanel').className = 'status-panel';
-          const statusText = `🔥 目前已登記 ${data.currentCount} 人（1/7 截止・抽籤錄取 15 名）`;
+          const statusText = `🔥 四梯次累計已登記 ${data.currentCount} 人次（1/7 截止・1/8 抽籤）`;
           badge.textContent = statusText;
           syncInfoQuotaPill(statusText, false);
           startDeadlineWatcher(data.serverNow, effectiveStart, effectiveEnd);
@@ -2086,7 +2771,7 @@
           renderPublishedResults(data.publishedResults);
         }
       } catch (e) {
-        badge.textContent = '📌 開放登記至 1/7 止（1/8 抽籤錄取 15 名）';
+        badge.textContent = '📌 開放登記至 1/7 止（1/8 統一抽籤）';
         startDeadlineWatcher(null, '', DEFAULT_REG_END_TIME);
       }
     }
@@ -2414,6 +3099,14 @@
         return;
       }
 
+      const selectedCampEls = Array.from(document.querySelectorAll('input[name="selectedCamps"]:checked'));
+      if (selectedCampEls.length === 0) {
+        alert('請先勾選至少 1 個欲登記的營隊或梯次！');
+        const box = document.getElementById('campSelectBox');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
       const submitBtn = document.getElementById('submitBtn');
       submitBtn.disabled = true;
       submitBtn.textContent = '⏳ 資料驗證與傳送中，請稍候…';
@@ -2426,6 +3119,7 @@
 
       const payload = {
         action: 'register',
+        selectedCamps: selectedCampEls.map(el => el.value),
         studentName: document.getElementById('studentName').value.trim(),
         elementarySchool: document.getElementById('elementarySchool').value.trim(),
         grade: gradeValue,
@@ -2455,11 +3149,25 @@
           const title = document.getElementById('statusTitle');
           const msg = document.getElementById('statusMessage');
 
-          badge.textContent = `✅ 已完成登記報名（目前共 ${resData.currentCount} 人登記）`;
+          if (resData.campCounts) {
+            updateCampCountsUI(resData.campCounts);
+          }
+
+          const registeredList = Array.isArray(resData.registeredCamps) && resData.registeredCamps.length > 0
+            ? resData.registeredCamps
+            : selectedCampEls.map(el => el.parentElement.querySelector('.camp-check-name').textContent.trim());
+          const skippedList = Array.isArray(resData.skippedDuplicates) ? resData.skippedDuplicates : [];
+
+          const registeredHtml = registeredList.map(c => `<div style="margin:3px 0;">✅ <strong>${escapeHtml(c)}</strong></div>`).join('');
+          const skippedHtml = skippedList.length > 0
+            ? `<div style="margin-top:8px; font-size:0.96rem; color:#92400e;">（已自動略過先前已登記之梯次：${skippedList.map(c => escapeHtml(c)).join('、')}）</div>`
+            : '';
+
+          badge.textContent = `✅ 已完成登記報名（四梯次累計 ${resData.currentCount} 人次）`;
           form.style.display = 'none';
           panel.className = 'status-panel success';
           title.textContent = '📋 已完成登記報名！（尚待 1/8 抽籤通知）';
-          msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<br>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）</strong>止，將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>「隨機抽籤」錄取 15 人</strong>（國小六年級優先，尚有餘額再往下開放其他年級），抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581 分機 16。`;
+          msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<div style="background:#ffffff; border:1.5px solid #86efac; border-radius:14px; padding:12px 16px; margin:12px auto; max-width:560px; text-align:left;">${registeredHtml}${skippedHtml}</div>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）23:59</strong> 止，將於 <strong>116 年 1 月 8 日（五）</strong>依各梯次名額進行<strong>隨機抽籤</strong>（國小六年級優先，尚有餘額再開放其他年級），抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581 分機 16。`;
           panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else if (resData.status === 'full') {
           showFullState(resData.currentCount, resData.maxApplicants);
