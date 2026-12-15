@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-15 10:34 -->
+<!-- 修訂日期時間：2026-12-15 11:22 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
@@ -1548,10 +1548,10 @@
         <div class="lottery-banner">
           <div class="lottery-icon">🎲</div>
           <div class="lottery-text">
-            <h4>活動全程免費！限額登記 30 人（至 1/7 止），1/8 隨機抽籤錄取 15 人！</h4>
-            <p>線上登記報名即日起至 <strong>116 年 1 月 7 日（四）</strong>止，開放上限 <span class="highlight-num">30 人</span>（額滿即自動關閉表單）。將於
+            <h4>活動全程免費！即日起至 1/7 開放線上登記，1/8 隨機抽籤錄取 15 人！</h4>
+            <p>線上登記報名即日起至 <strong>116 年 1 月 7 日（四）</strong>止，不設登記人數上限。將於
               <strong>116 年 1 月 8 日（五）</strong>由系統<strong>隨機抽籤錄取 <span class="highlight-num">15
-                  人</span></strong>，錄取名單與行前通知將以 Email 通知，並同步公布於本網頁。</p>
+                  人</span></strong>（以國小六年級優先錄取，若尚有餘額再往下開放其他年級），錄取名單與行前通知將以 Email 通知，並同步公布於本網頁。</p>
           </div>
         </div>
 
@@ -1774,7 +1774,7 @@
             </div>
             <div class="intro-cta-row">
               <button type="button" class="quick-reg-btn" onclick="switchTab('form', true)">📝 立即前往登記報名 →</button>
-              <span class="info-quota-pill" id="infoQuotaPill">📌 限額登記 30 名（1/7 止・1/8 抽籤）</span>
+              <span class="info-quota-pill" id="infoQuotaPill">📌 開放登記至 1/7 止（1/8 抽籤錄取 15 名）</span>
             </div>
           </div>
         </div>
@@ -1912,7 +1912,7 @@
               <div class="info-icon">🗓️</div>
               <div>
                 <div class="info-label">登記報名截止</div>
-                <div class="info-value">116 年 1 月 7 日（四）止（上限 30 人，額滿即止）</div>
+                <div class="info-value">116 年 1 月 7 日（四）23:59 止</div>
               </div>
             </div>
 
@@ -2054,7 +2054,7 @@
     async function checkQuotaStatus() {
       const badge = document.getElementById('quotaBadge');
       if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes('請在這裡貼上')) {
-        badge.textContent = '📌 限額登記 30 名（1/8 抽籤錄取 15 名）';
+        badge.textContent = '📌 開放登記至 1/7 止（1/8 抽籤錄取 15 名）';
         startDeadlineWatcher(null, '', DEFAULT_REG_END_TIME);
         return;
       }
@@ -2070,13 +2070,13 @@
           if (data.notOpenReason === 'not_started') {
             startDeadlineWatcher(data.serverNow, effectiveStart, effectiveEnd);
           }
-        } else if (data.isFull) {
+        } else if (data.maxApplicants > 0 && data.isFull) {
           showFullState(data.currentCount, data.maxApplicants);
         } else {
           badge.classList.remove('full');
           document.getElementById('campRegForm').style.display = '';
           document.getElementById('statusPanel').className = 'status-panel';
-          const statusText = `🔥 目前已登記 ${data.currentCount} / ${data.maxApplicants} 人（尚有名額）`;
+          const statusText = `🔥 目前已登記 ${data.currentCount} 人（1/7 截止・抽籤錄取 15 名）`;
           badge.textContent = statusText;
           syncInfoQuotaPill(statusText, false);
           startDeadlineWatcher(data.serverNow, effectiveStart, effectiveEnd);
@@ -2086,7 +2086,7 @@
           renderPublishedResults(data.publishedResults);
         }
       } catch (e) {
-        badge.textContent = '📌 限額登記 30 名（1/8 抽籤錄取 15 名）';
+        badge.textContent = '📌 開放登記至 1/7 止（1/8 抽籤錄取 15 名）';
         startDeadlineWatcher(null, '', DEFAULT_REG_END_TIME);
       }
     }
@@ -2167,8 +2167,8 @@
       syncInfoQuotaPill(fullText, true);
       form.style.display = 'none';
       panel.className = 'status-panel full';
-      title.textContent = '感謝大家的熱情支持！本營隊登記報名人數已達 30 人上限';
-      msg.innerHTML = '目前已停止受理線上登記報名。<br>將於 <strong>116 年 1 月 8 日（五）</strong>由 30 名登記者中<strong>隨機抽籤錄取 15 人</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581 分機 16。';
+      title.textContent = `感謝大家的熱情支持！本營隊登記報名人數已達 ${max} 人上限`;
+      msg.innerHTML = `目前已停止受理線上登記報名。<br>將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>隨機抽籤錄取 15 人</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581 分機 16。`;
     }
 
     function showOtpFeedback(type, text) {
@@ -2455,11 +2455,11 @@
           const title = document.getElementById('statusTitle');
           const msg = document.getElementById('statusMessage');
 
-          badge.textContent = `✅ 已完成登記報名（目前 ${resData.currentCount} / ${resData.maxApplicants} 人）`;
+          badge.textContent = `✅ 已完成登記報名（目前共 ${resData.currentCount} 人登記）`;
           form.style.display = 'none';
           panel.className = 'status-panel success';
           title.textContent = '📋 已完成登記報名！（尚待 1/8 抽籤通知）';
-          msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<br>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）</strong>止（上限 30 人），將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>「隨機抽籤」錄取 15 人</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581 分機 16。`;
+          msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<br>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）</strong>止，將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>「隨機抽籤」錄取 15 人</strong>（國小六年級優先，尚有餘額再往下開放其他年級），抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581 分機 16。`;
           panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else if (resData.status === 'full') {
           showFullState(resData.currentCount, resData.maxApplicants);
