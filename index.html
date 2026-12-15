@@ -2850,7 +2850,7 @@
               <div class="info-icon">📞</div>
               <div>
                 <div class="info-label">洽詢窗口</div>
-                <div class="info-value">福山國中教務處 (07) 350-1581 分機 16</div>
+                <div class="info-value">福山國中教務處 (07) 350-1581 分機 11</div>
               </div>
             </div>
 
@@ -2980,7 +2980,7 @@
       const meta = document.getElementById('resultsMetaText');
       if (meta) {
         const timeNote = results.publishedAt ? `（公布時間：${escapeHtml(results.publishedAt)}）` : '';
-        meta.innerHTML = `已寄發抽籤結果與行前通知信至報名 Email 信箱 ${timeNote}<br>※ 為保護學生個資，姓名中間字以 ○ 遮蔽；若錄取同學臨時不克參加，請電洽福山國中教務處 (07) 350-1581 分機 16。`;
+        meta.innerHTML = `已寄發抽籤結果與行前通知信至報名 Email 信箱 ${timeNote}<br>※ 為保護學生個資，姓名中間字以 ○ 遮蔽；若錄取同學臨時不克參加，請電洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。`;
       }
 
       const container = document.getElementById('resultsCampsContainer');
@@ -3115,7 +3115,7 @@
       form.style.display = 'none';
       panel.className = 'status-panel closed';
       title.textContent = reason === 'not_started' ? '線上登記報名尚未開放' : '線上登記報名時間已截止';
-      msg.textContent = message || '線上登記報名時間已截止，將於 116 年 1 月 8 日（五）進行抽籤，錄取名單將以 Email 通知並公布於本網頁，如有疑問請洽福山國中教務處 (07) 350-1581 分機 16。';
+      msg.textContent = message || '線上登記報名時間已截止，將於 116 年 1 月 8 日（五）進行抽籤，錄取名單將以 Email 通知並公布於本網頁，如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。';
     }
 
     function showFullState(current, max) {
@@ -3132,7 +3132,7 @@
       form.style.display = 'none';
       panel.className = 'status-panel full';
       title.textContent = `感謝大家的熱情支持！本營隊登記報名人數已達 ${max} 人上限`;
-      msg.innerHTML = `目前已停止受理線上登記報名。<br>將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>隨機抽籤錄取 15 人</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581 分機 16。`;
+      msg.innerHTML = `目前已停止受理線上登記報名。<br>將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>隨機抽籤錄取</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。`;
     }
 
     function showOtpFeedback(type, text) {
@@ -3454,7 +3454,7 @@
           form.style.display = 'none';
           panel.className = 'status-panel success';
           title.textContent = '📋 已完成登記報名！（尚待 1/8 抽籤通知）';
-          msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<div style="background:#ffffff; border:1.5px solid #86efac; border-radius:14px; padding:12px 16px; margin:12px auto; max-width:560px; text-align:left;">${registeredHtml}${skippedHtml}</div>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）23:59</strong> 止，將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>隨機抽籤</strong>（國小六年級優先，<strong>每位學生最多僅會錄取 1 個梯次</strong>），抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581 分機 16。`;
+          msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<div style="background:#ffffff; border:1.5px solid #86efac; border-radius:14px; padding:12px 16px; margin:12px auto; max-width:560px; text-align:left;">${registeredHtml}${skippedHtml}</div>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）23:59</strong> 止，將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>隨機抽籤</strong>（國小六年級優先，<strong>每位學生最多僅會錄取 1 個梯次</strong>），抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。`;
           panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else if (resData.status === 'full') {
           showFullState(resData.currentCount, resData.maxApplicants);
