@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-15 10:16 -->
+<!-- 修訂日期時間：2026-12-15 10:28 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
@@ -615,6 +615,15 @@
 
     .radio-option:hover .radio-box {
       border-color: #93c5fd;
+    }
+
+    .grade-other-wrap {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .grade-other-wrap.show {
+      display: block;
     }
 
     /* 送出按鈕 */
@@ -1591,17 +1600,34 @@
               </div>
             </div>
 
-            <div class="form-group col-2">
+            <div class="form-group col-3">
               <label class="form-label" for="studentName">學生姓名 <span class="req-star">*</span></label>
               <input type="text" id="studentName" class="form-input" placeholder="中文全名，如：王小明" maxlength="20" required>
             </div>
 
-            <div class="form-group col-2">
+            <div class="form-group col-3">
               <label class="form-label" for="elementarySchool">就讀國小 <span class="req-star">*</span></label>
               <input type="text" id="elementarySchool" class="form-input" placeholder="例如：福山國小" maxlength="30" required>
             </div>
 
-            <div class="form-group col-2">
+            <div class="form-group col-3">
+              <label class="form-label">學生年級 <span class="req-star">*</span></label>
+              <div class="radio-cards gender-radios">
+                <label class="radio-option">
+                  <input type="radio" name="grade" value="六年級" onchange="handleGradeChange()" required>
+                  <div class="radio-box">🎓 六年級</div>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="grade" value="其他" onchange="handleGradeChange()" required>
+                  <div class="radio-box">🌱 其他</div>
+                </label>
+              </div>
+              <div class="grade-other-wrap" id="gradeOtherWrap">
+                <input type="text" id="gradeOther" class="form-input" placeholder="請註明年級（如：五年級）" maxlength="20">
+              </div>
+            </div>
+
+            <div class="form-group col-3">
               <label class="form-label">學生性別 <span class="req-star">*</span></label>
               <div class="radio-cards gender-radios">
                 <label class="radio-option">
@@ -2342,6 +2368,22 @@
       }
     }
 
+    function handleGradeChange() {
+      const checked = document.querySelector('input[name="grade"]:checked');
+      const wrap = document.getElementById('gradeOtherWrap');
+      const otherInput = document.getElementById('gradeOther');
+      const isOther = Boolean(checked && checked.value === '其他');
+      if (wrap) wrap.classList.toggle('show', isOther);
+      if (otherInput) {
+        otherInput.required = isOther;
+        if (isOther) {
+          otherInput.focus();
+        } else {
+          otherInput.value = '';
+        }
+      }
+    }
+
     async function submitCampForm(event) {
       event.preventDefault();
 
@@ -2363,10 +2405,17 @@
       submitBtn.disabled = true;
       submitBtn.textContent = '⏳ 資料驗證與傳送中，請稍候…';
 
+      const gradeChoice = document.querySelector('input[name="grade"]:checked').value;
+      const gradeOtherVal = document.getElementById('gradeOther').value.trim();
+      const gradeValue = gradeChoice === '其他'
+        ? (gradeOtherVal ? `其他（${gradeOtherVal}）` : '其他')
+        : gradeChoice;
+
       const payload = {
         action: 'register',
         studentName: document.getElementById('studentName').value.trim(),
         elementarySchool: document.getElementById('elementarySchool').value.trim(),
+        grade: gradeValue,
         gender: document.querySelector('input[name="gender"]:checked').value,
         parentName: document.getElementById('parentName').value.trim(),
         phone: document.getElementById('phone').value.trim(),
