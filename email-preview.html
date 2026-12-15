@@ -1,0 +1,514 @@
+<!-- 修訂日期時間：2026-12-16 00:00 -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email 通知信預覽｜福山國中 116 年寒假科技體驗營</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans TC', "Microsoft JhengHei", -apple-system, sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      color: #1e293b;
+      min-height: 100vh;
+      padding: 18px 14px 40px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .top-panel {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .top-title {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .top-desc {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .back-link:hover {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      cursor: pointer;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 12px;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover:not(.active) {
+      border-color: #93c5fd;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      border-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+    }
+
+    .sub-bar {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #e2e8f0;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .sub-bar.show {
+      display: flex;
+    }
+
+    .sub-label {
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .sub-btn {
+      cursor: pointer;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
+    }
+
+    .sub-btn.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .mail-window {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .mail-meta {
+      background: #f8fafc;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.9rem;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meta-key {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #64748b;
+      width: 62px;
+      flex-shrink: 0;
+    }
+
+    .meta-subject {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .meta-trigger {
+      display: inline-block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #1e40af;
+      background: #dbeafe;
+      padding: 2px 10px;
+      border-radius: 8px;
+    }
+
+    .mail-canvas {
+      padding: 24px 18px 30px;
+      background: #ffffff;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 640px) {
+      .top-panel { padding: 15px 14px; }
+      .mail-meta { padding: 14px; }
+      .mail-canvas { padding: 14px 10px 22px; }
+      .tab-btn { font-size: 0.84rem; padding: 7px 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-panel">
+      <div class="top-header">
+        <div>
+          <h1 class="top-title">📧 福山國中 116 年寒假科技體驗營｜系統寄信通知預覽</h1>
+          <p class="top-desc">本頁完整呈現 5 種自動寄發之 Email 樣式（含光影分機 16／自走車＆無人機分機 11 自動切換），供審閱確認。</p>
+        </div>
+        <a class="back-link" href="./index.html">← 前往活動報名網頁</a>
+      </div>
+
+      <div class="tab-strip" id="emailTabs"></div>
+      <div class="sub-bar" id="subOptionsBar"></div>
+    </div>
+
+    <div class="mail-window">
+      <div class="mail-meta">
+        <div class="meta-row">
+          <span class="meta-key">信件主旨</span>
+          <span class="meta-subject" id="mailSubject"></span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">寄件名稱</span>
+          <span>福山國中寒假科技體驗營（收件範例：王大明家長 parent@example.com）</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">觸發時機</span>
+          <span class="meta-trigger" id="mailTrigger"></span>
+        </div>
+      </div>
+
+      <div class="mail-canvas" id="mailHtmlCanvas"></div>
+    </div>
+  </div>
+
+  <script>
+    const CAMPS = {
+      ai_lightbox: {
+        id: 'ai_lightbox',
+        label: 'AI 魔法光影師（1/25–1/27 三天上午）',
+        shortName: 'AI 魔法光影師',
+        admittedCount: 15,
+        contactExt: '分機 16',
+        dateText: '116 年 1 月 25 日（一）至 1 月 27 日（三），共三天',
+        timeText: '每日上午 09:00 － 12:00（建議 08:45－09:00 報到）',
+        locationText: '高雄市立福山國民中學 4F 電腦教室',
+        mealAndTripText: '無（中午 12:00 放學；完成之專屬 LED 燈光畫可帶回家紀念）',
+        bringText: '請自備環保水壺與文具用品，燈光畫手作材料由學校免費提供。'
+      },
+      tech_0125: {
+        id: 'tech_0125',
+        label: '梯次一｜1/25（一）自走車＆足球無人機＋袋寶觀光工場',
+        shortName: '1/25 自走車＆無人機（袋寶觀光工場）',
+        admittedCount: 40,
+        contactExt: '分機 11',
+        dateText: '116 年 1 月 25 日（一）單日全天',
+        timeText: '08:00－08:50 報到、09:00－16:00 課程與參訪（16:00 放學）',
+        locationText: '報到／用餐：福山國中視聽教室；上午實作：電腦教室；下午參訪：袋寶觀光工場',
+        mealAndTripText: '12:00－12:50 視聽教室用餐；13:00－16:00 袋寶觀光工場「參訪導覽＋體驗」',
+        bringText: '請自備環保水壺、環保餐具與輕便背包，並穿著輕便服裝及運動鞋（下午外出參訪）。'
+      },
+      tech_0126: {
+        id: 'tech_0126',
+        label: '梯次二｜1/26（二）自走車＆足球無人機＋大樹三和瓦窯',
+        shortName: '1/26 自走車＆無人機（大樹三和瓦窯）',
+        admittedCount: 30,
+        contactExt: '分機 11',
+        dateText: '116 年 1 月 26 日（二）單日全天',
+        timeText: '08:00－08:50 報到、09:00－16:00 課程與參訪（16:00 放學）',
+        locationText: '報到／用餐：福山國中視聽教室；上午實作：電腦教室；下午參訪：大樹三和瓦窯',
+        mealAndTripText: '12:00－12:50 視聽教室用餐；13:00－16:00 高雄「參訪導覽」大樹三和瓦窯',
+        bringText: '請自備環保水壺、環保餐具與輕便背包，並穿著輕便服裝及運動鞋（下午外出參訪）。'
+      },
+      tech_0127: {
+        id: 'tech_0127',
+        label: '梯次三｜1/27（三）自走車＆足球無人機＋岡山空軍教育展示館',
+        shortName: '1/27 自走車＆無人機（岡山空軍教育展示館）',
+        admittedCount: 30,
+        contactExt: '分機 11',
+        dateText: '116 年 1 月 27 日（三）單日全天',
+        timeText: '08:00－08:50 報到、09:00－16:00 課程與參訪（16:00 放學）',
+        locationText: '報到／用餐：福山國中視聽教室；上午實作：電腦教室；下午參訪：岡山空軍教育展示館',
+        mealAndTripText: '12:00－12:50 視聽教室用餐；13:00－16:00 高雄「參訪導覽」岡山空軍教育展示館',
+        bringText: '請自備環保水壺、環保餐具與輕便背包，並穿著輕便服裝及運動鞋（下午外出參訪）。'
+      }
+    };
+
+    const TABS = [
+      { id: 'otp', label: '1. 🔐 6 碼驗證碼信' },
+      { id: 'confirm', label: '2. 📋 登記報名通知信' },
+      { id: 'admitted_ai', label: '3. 🎉 錄取信（AI 光影）' },
+      { id: 'admitted_tech', label: '4. 🎉 錄取信（自走車＆無人機）' },
+      { id: 'not_admitted', label: '5. 📩 未錄取感謝信' }
+    ];
+
+    let activeTab = 'otp';
+    let confirmMode = 'both';
+    let techAdmittedCamp = 'tech_0125';
+    let notAdmittedCamp = 'ai_lightbox';
+
+    function renderConfirmHtml(camps) {
+      const uniqueExts = Array.from(new Set(camps.map(c => c.contactExt)));
+      const contactText = uniqueExts.length === 1
+        ? `(07) 350-1581 ${uniqueExts[0]}`
+        : '(07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）';
+
+      const campItemsHtml = camps.map(c => `
+        <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; margin: 8px 0;">
+          <p style="margin: 0 0 4px; font-weight: bold; color: #1d4ed8;">📌 ${c.label}（抽籤錄取 ${c.admittedCount} 名）</p>
+          <p style="margin: 2px 0; font-size: 13.5px;">📅 ${c.dateText}｜⏰ ${c.timeText}</p>
+          <p style="margin: 2px 0; font-size: 13.5px;">📍 ${c.locationText}</p>
+        </div>
+      `).join('');
+
+      return `
+        <div style="font-family: 'Microsoft JhengHei', sans-serif; max-width: 620px; margin: 0 auto; border: 2px solid #fde68a; border-radius: 16px; overflow: hidden; color: #334155;">
+          <div style="background: linear-gradient(135deg, #ff9a44 0%, #fc6076 50%, #6a82fb 100%); padding: 22px; text-align: center; color: #ffffff;">
+            <h2 style="margin: 0; font-size: 20px;">✨ 高雄市立福山國民中學 116 年寒假科技體驗營</h2>
+            <p style="margin: 6px 0 0; font-size: 14px;">線上登記報名確認通知（全程免費）</p>
+          </div>
+          <div style="padding: 24px; background-color: #fffdf9; line-height: 1.8;">
+            <p style="font-size: 16px; margin-bottom: 8px;"><strong>王大明</strong> 家長您好：</p>
+            <p style="margin-bottom: 12px;">感謝您為 <strong>王小明</strong> 同學登記報名本活動！我們已收到您的線上登記資料（<strong style="color: #b45309;">本通知僅代表已完成登記，尚未代表正式錄取</strong>），明細如下：</p>
+
+            <div style="background: #ffffff; border: 1.5px solid #93c5fd; border-radius: 12px; padding: 16px; margin: 16px 0;">
+              <p style="margin: 4px 0;"><strong>🎓 學生資料：</strong>王小明（福山國小・六年級／男）</p>
+              <p style="margin: 4px 0;"><strong>📞 聯絡手機：</strong>0912345678</p>
+              <p style="margin: 4px 0;"><strong>🚗 放學接送方式：</strong>家長親自接送</p>
+              <p style="margin: 4px 0;"><strong>📝 特殊需求或備註：</strong>無</p>
+              <p style="margin: 10px 0 4px;"><strong>🎯 本次登記梯次（共 ${camps.length} 項）：</strong></p>
+              ${campItemsHtml}
+            </div>
+
+            <div style="background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 15px; margin: 16px 0; font-size: 14px; color: #92400e;">
+              <h4 style="margin: 0 0 6px; color: #92400e;">🎲 登記截止與抽籤通知說明</h4>
+              <p style="margin: 4px 0;"><strong>🗓️ 登記報名截止：</strong>116 年 1 月 7 日（四）23:59 止</p>
+              <p style="margin: 4px 0;"><strong>📢 抽籤錄取規則：</strong>將於 <strong>116 年 1 月 8 日（五）</strong>依各梯次名額進行「隨機抽籤」（國小六年級優先，尚有餘額再開放其他年級）。<strong>可複選多個梯次增加中籤機會，但為讓更多同學參與，每位學生最多僅會錄取 1 個梯次</strong>；結果將以 Email 通知並同步公布於活動報名網頁。</p>
+              <p style="margin: 4px 0;"><strong>💰 活動費用：</strong><span style="color: #15803d; font-weight: bold;">全程免費</span>（免報名費與材料費）</p>
+            </div>
+
+            <p style="margin-top: 20px; font-size: 14px; color: #64748b;">
+              如有任何疑問，歡迎電洽福山國中教務處：${contactText}。<br>
+              高雄市立福山國民中學 敬上
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdmittedHtml(camp) {
+      return `
+        <div style="font-family: 'Microsoft JhengHei', sans-serif; max-width: 620px; margin: 0 auto; border: 2px solid #86efac; border-radius: 16px; overflow: hidden; color: #334155;">
+          <div style="background: linear-gradient(135deg, #10b981 0%, #2563eb 100%); padding: 24px; text-align: center; color: #ffffff;">
+            <h2 style="margin: 0; font-size: 21px;">🎉 恭喜抽籤錄取！營隊行前通知</h2>
+            <p style="margin: 6px 0 0; font-size: 14px;">福山國中 116 年寒假科技體驗營</p>
+          </div>
+          <div style="padding: 24px; background-color: #ffffff; line-height: 1.85;">
+            <p style="font-size: 16px; margin-bottom: 8px;"><strong>王大明</strong> 家長您好：</p>
+            <p>恭喜 <strong>王小明</strong> 同學（福山國小）經公開隨機抽籤 <span style="background: #dcfce7; color: #166534; font-weight: 900; padding: 2px 10px; border-radius: 8px;">🎉 錄取</span> 以下梯次：</p>
+            <p style="font-size: 16px; font-weight: bold; color: #1d4ed8; background: #eff6ff; padding: 10px 14px; border-radius: 10px; margin: 10px 0 16px;">📌 ${camp.label}</p>
+
+            <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 12px; padding: 16px; margin: 16px 0;">
+              <h4 style="margin: 0 0 8px; color: #166534;">📋 行前與報到資訊</h4>
+              <p style="margin: 4px 0;"><strong>📅 活動日期：</strong>${camp.dateText}</p>
+              <p style="margin: 4px 0;"><strong>⏰ 活動時間：</strong>${camp.timeText}</p>
+              <p style="margin: 4px 0;"><strong>📍 活動地點：</strong>${camp.locationText}</p>
+              <p style="margin: 4px 0;"><strong>🍱 用餐／行程：</strong>${camp.mealAndTripText}</p>
+              <p style="margin: 4px 0;"><strong>💰 活動費用：</strong><span style="color: #15803d; font-weight: bold;">全程免費</span>（免報名費與材料費）</p>
+              <p style="margin: 4px 0;"><strong>🚗 登記放學方式：</strong>家長親自接送</p>
+              <p style="margin: 4px 0;"><strong>🎒 攜帶物品：</strong>${camp.bringText}</p>
+            </div>
+
+            <div style="background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px; padding: 14px; font-size: 14px; color: #92400e;">
+              <strong>⚠️ 貼心提醒：</strong>若臨時有事不克參加，請提前電洽福山國中教務處 <strong>(07) 350-1581 ${camp.contactExt}</strong> 告知，謝謝您的配合！
+            </div>
+
+            <p style="margin-top: 20px; font-size: 14px; color: #64748b;">
+              期待在福山國中與同學相見！<br>
+              高雄市立福山國民中學 敬上
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNotAdmittedHtml(camp) {
+      return `
+        <div style="font-family: 'Microsoft JhengHei', sans-serif; max-width: 600px; margin: 0 auto; border: 2px solid #cbd5e1; border-radius: 16px; overflow: hidden; color: #334155;">
+          <div style="background: linear-gradient(135deg, #64748b 0%, #6366f1 100%); padding: 22px; text-align: center; color: #ffffff;">
+            <h2 style="margin: 0; font-size: 20px;">📋 營隊抽籤結果通知</h2>
+            <p style="margin: 6px 0 0; font-size: 14px;">福山國中 116 年寒假科技體驗營</p>
+          </div>
+          <div style="padding: 24px; background-color: #ffffff; line-height: 1.85;">
+            <p style="font-size: 16px; margin-bottom: 8px;"><strong>王大明</strong> 家長您好：</p>
+            <p style="margin-bottom: 8px;">感謝您為 <strong>王小明</strong> 同學（福山國小）登記報名「<strong>${camp.label}</strong>」！</p>
+            <p>因本梯次實作名額有限（抽籤錄取 ${camp.admittedCount} 名），經公開隨機抽籤後，本次未獲錄取，深感遺憾。</p>
+            <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; margin: 16px 0; font-size: 14px; color: #475569;">
+              各梯次完整去識別化錄取名單已同步公布於活動報名網頁。再次感謝您的支持與參與，期待未來營隊活動再相見！
+            </div>
+            <p style="margin-top: 18px; font-size: 14px; color: #64748b;">
+              如有任何疑問，歡迎電洽福山國中教務處：(07) 350-1581 ${camp.contactExt}。<br>
+              高雄市立福山國民中學 敬上
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const tabsEl = document.getElementById('emailTabs');
+      tabsEl.innerHTML = TABS.map(t =>
+        `<button type="button" onclick="setTab('${t.id}')" class="tab-btn ${t.id === activeTab ? 'active' : ''}">${t.label}</button>`
+      ).join('');
+
+      const subBar = document.getElementById('subOptionsBar');
+      const subjectEl = document.getElementById('mailSubject');
+      const triggerEl = document.getElementById('mailTrigger');
+      const canvasEl = document.getElementById('mailHtmlCanvas');
+
+      if (activeTab === 'otp') {
+        subBar.className = 'sub-bar';
+        subjectEl.textContent = '【登記報名驗證碼：482916】福山國中 116 年寒假科技體驗營';
+        triggerEl.textContent = '家長在表單步驟 1 點擊「📩 寄送驗證碼」時即時寄出';
+        canvasEl.innerHTML = `
+          <div style="font-family: 'Microsoft JhengHei', sans-serif; max-width: 520px; margin: 0 auto; border: 2px solid #93c5fd; border-radius: 16px; overflow: hidden; color: #334155;">
+            <div style="background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); padding: 20px; text-align: center; color: #ffffff;">
+              <h2 style="margin: 0; font-size: 19px;">🔐 線上登記報名 Email 驗證碼</h2>
+              <p style="margin: 6px 0 0; font-size: 13px;">福山國中 116 年寒假科技體驗營</p>
+            </div>
+            <div style="padding: 24px; background: #ffffff; text-align: center; line-height: 1.8;">
+              <p style="font-size: 15px; margin-bottom: 14px;">請於 <strong>10 分鐘內</strong> 回到登記報名網頁輸入以下 6 碼驗證碼：</p>
+              <div style="display: inline-block; background: #eff6ff; border: 2px dashed #2563eb; border-radius: 14px; padding: 14px 32px; font-size: 32px; font-weight: 900; letter-spacing: 8px; color: #1d4ed8;">
+                482916
+              </div>
+              <p style="font-size: 13px; color: #64748b; margin-top: 18px;">若非您本人申請，請直接忽略本信件。</p>
+            </div>
+          </div>
+        `;
+      } else if (activeTab === 'confirm') {
+        subBar.className = 'sub-bar show';
+        const modes = [
+          { id: 'both', label: '情境 A：跨主題複選（顯示雙分機 16／11）' },
+          { id: 'ai', label: '情境 B：僅報 AI 光影（顯示分機 16）' },
+          { id: 'tech', label: '情境 C：僅報自走車梯次（顯示分機 11）' }
+        ];
+        subBar.innerHTML = '<span class="sub-label">切換模擬情境：</span>' + modes.map(m =>
+          `<button type="button" onclick="confirmMode='${m.id}';render();" class="sub-btn ${confirmMode === m.id ? 'active' : ''}">${m.label}</button>`
+        ).join('');
+
+        const selected = confirmMode === 'ai'
+          ? [CAMPS.ai_lightbox]
+          : confirmMode === 'tech'
+            ? [CAMPS.tech_0125, CAMPS.tech_0126]
+            : [CAMPS.ai_lightbox, CAMPS.tech_0125];
+
+        subjectEl.textContent = '【登記報名通知】福山國中 116 年寒假科技體驗營';
+        triggerEl.textContent = '家長送出登記表單後立即自動寄出（註明尚未正式錄取）';
+        canvasEl.innerHTML = renderConfirmHtml(selected);
+      } else if (activeTab === 'admitted_ai') {
+        subBar.className = 'sub-bar';
+        const camp = CAMPS.ai_lightbox;
+        subjectEl.textContent = `【🎉 錄取暨行前通知】福山國中寒假科技體驗營《${camp.shortName}》`;
+        triggerEl.textContent = '1/8 抽籤後由老師在試算表一鍵寄發（自動帶入 AI 光影行程與分機 16）';
+        canvasEl.innerHTML = renderAdmittedHtml(camp);
+      } else if (activeTab === 'admitted_tech') {
+        subBar.className = 'sub-bar show';
+        const techList = [
+          { id: 'tech_0125', label: '梯次一：1/25 袋寶觀光工場' },
+          { id: 'tech_0126', label: '梯次二：1/26 大樹三和瓦窯' },
+          { id: 'tech_0127', label: '梯次三：1/27 岡山空軍展示館' }
+        ];
+        subBar.innerHTML = '<span class="sub-label">切換單日梯次：</span>' + techList.map(t =>
+          `<button type="button" onclick="techAdmittedCamp='${t.id}';render();" class="sub-btn ${techAdmittedCamp === t.id ? 'active' : ''}">${t.label}</button>`
+        ).join('');
+
+        const camp = CAMPS[techAdmittedCamp];
+        subjectEl.textContent = `【🎉 錄取暨行前通知】福山國中寒假科技體驗營《${camp.shortName}》`;
+        triggerEl.textContent = '1/8 抽籤後由老師在試算表一鍵寄發（自動帶入該日參訪行程與分機 11）';
+        canvasEl.innerHTML = renderAdmittedHtml(camp);
+      } else if (activeTab === 'not_admitted') {
+        subBar.className = 'sub-bar show';
+        const opts = [
+          { id: 'ai_lightbox', label: 'AI 魔法光影師（分機 16）' },
+          { id: 'tech_0125', label: '1/25 自走車＆無人機（分機 11）' }
+        ];
+        subBar.innerHTML = '<span class="sub-label">切換梯次：</span>' + opts.map(o =>
+          `<button type="button" onclick="notAdmittedCamp='${o.id}';render();" class="sub-btn ${notAdmittedCamp === o.id ? 'active' : ''}">${o.label}</button>`
+        ).join('');
+
+        const camp = CAMPS[notAdmittedCamp];
+        subjectEl.textContent = `【抽籤結果通知】福山國中寒假科技體驗營《${camp.shortName}》`;
+        triggerEl.textContent = '1/8 抽籤後僅寄給「所有梯次皆未錄取」者（已錄取他梯者自動略過不重複寄）';
+        canvasEl.innerHTML = renderNotAdmittedHtml(camp);
+      }
+    }
+
+    function setTab(id) {
+      activeTab = id;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
