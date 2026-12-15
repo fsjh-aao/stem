@@ -3185,13 +3185,21 @@
       };
 
       try {
-        const response = await fetch(GAS_WEBAPP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-
-        const resData = await response.json();
+        let resData = null;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const response = await fetch(GAS_WEBAPP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          resData = await response.json();
+          if (resData.status === 'busy' && attempt === 0) {
+            submitBtn.textContent = '⏳ 報名人數較多，自動重試送出中…';
+            await new Promise(resolve => setTimeout(resolve, 2200));
+            continue;
+          }
+          break;
+        }
 
         if (resData.status === 'success') {
           const badge = document.getElementById('quotaBadge');
