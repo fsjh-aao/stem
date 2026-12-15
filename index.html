@@ -187,6 +187,8 @@
       margin-top: 14px;
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 6px;
       background: rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(6px);
@@ -201,13 +203,13 @@
       background: transparent;
       color: #ffffff;
       font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
-      font-size: 1.06rem;
+      font-size: 1rem;
       font-weight: 900;
-      padding: 8px 26px;
+      padding: 8px 20px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       transition: all 0.2s ease;
       user-select: none;
     }
@@ -1245,6 +1247,45 @@
       line-height: 1.6;
     }
 
+    .trip-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1.5px dashed #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .secondary-switch-btn {
+      cursor: pointer;
+      border: 2px solid #93c5fd;
+      background: #ffffff;
+      color: #1d4ed8;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      font-size: 1.04rem;
+      font-weight: 900;
+      padding: 12px 22px;
+      border-radius: 16px;
+      transition: all 0.18s ease;
+    }
+
+    .secondary-switch-btn:hover {
+      background: #eff6ff;
+      border-color: #2563eb;
+      transform: translateY(-2px);
+    }
+
     .instructor-note {
       font-size: 0.86rem;
       color: #475569;
@@ -1770,14 +1811,16 @@
 
       .hero-tabs {
         width: 100%;
-        max-width: 340px;
+        max-width: 100%;
+        border-radius: 20px;
+        gap: 4px;
       }
 
       .hero-tab-btn {
-        flex: 1;
+        flex: 1 1 auto;
         justify-content: center;
-        padding: 8px 12px;
-        font-size: 0.98rem;
+        padding: 7px 11px;
+        font-size: 0.9rem;
       }
 
       .hero-deco {
@@ -1927,16 +1970,20 @@
       <h1 class="hero-title"><span class="glow-bulb">✨</span> 116 年寒假科技體驗營：AI 光影畫 × 自走車 × 足球無人機</h1>
       <div class="hero-subtitle">全程免費！四大精彩梯次・開放登記至 1/7 止・1/8 抽籤錄取</div>
 
-      <!-- 快速切換分頁：先活動說明，再報名表單（抽籤公布後自動顯示錄取名單） -->
+      <!-- 快速切換分頁：依主題分開說明，切換迅速不冗長（抽籤公布後自動顯示錄取名單） -->
       <div>
         <div class="hero-tabs" role="tablist" aria-label="頁面快速切換">
           <button type="button" class="hero-tab-btn" id="tabBtnResults" role="tab" aria-selected="false"
             aria-controls="tabResults" onclick="switchTab('results')" style="display: none;">
             🎉 錄取名單
           </button>
-          <button type="button" class="hero-tab-btn active" id="tabBtnInfo" role="tab" aria-selected="true"
-            aria-controls="tabInfo" onclick="switchTab('info')">
-            📖 活動說明
+          <button type="button" class="hero-tab-btn active" id="tabBtnAi" role="tab" aria-selected="true"
+            aria-controls="tabAi" onclick="switchTab('ai')">
+            ✨ AI 魔法光影師
+          </button>
+          <button type="button" class="hero-tab-btn" id="tabBtnTech" role="tab" aria-selected="false"
+            aria-controls="tabTech" onclick="switchTab('tech')">
+            🤖 自走車＆無人機（3梯次）
           </button>
           <button type="button" class="hero-tab-btn" id="tabBtnForm" role="tab" aria-selected="false"
             aria-controls="tabForm" onclick="switchTab('form')">
@@ -2170,78 +2217,8 @@
         </div>
       </div>
 
-      <!-- 分頁一：活動說明（預設顯示） -->
-      <div id="tabInfo" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnInfo">
-        <!-- 四大營隊／梯次總覽卡片（一眼看清並一鍵選梯次報名） -->
-        <h2 class="section-heading info-heading">🎯 116 年寒假四大營隊／梯次一覽 <span style="font-size:1rem; font-weight:700; color:#15803d;">（全程免費・可複選登記）</span></h2>
-        <div class="camp-overview-grid">
-          <div class="camp-overview-card overview-ai">
-            <div class="overview-top">
-              <span class="overview-badge">✨ 三天上午連貫營隊</span>
-              <span class="overview-quota">🎲 抽籤錄取 15 名</span>
-            </div>
-            <div class="overview-title">AI 魔法光影師：專屬夢幻燈光畫</div>
-            <div class="overview-detail">
-              📅 <strong>1/25（一）～ 1/27（三）</strong>每日上午 09:00–12:00<br>
-              📍 福山國中 4F 電腦教室｜生成式 AI 詠唱 × 紙雕透視 × LED 木框（作品帶回家）
-            </div>
-            <div class="overview-footer">
-              <span class="overview-count-pill" id="infoCount_ai_lightbox">📌 開放登記中</span>
-              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('ai_lightbox')">📝 選此營隊報名 →</button>
-            </div>
-          </div>
-
-          <div class="camp-overview-card overview-day1">
-            <div class="overview-top">
-              <span class="overview-badge">🤖 梯次一・單日全天（含午餐）</span>
-              <span class="overview-quota">🎲 抽籤錄取 40 名</span>
-            </div>
-            <div class="overview-title">M-Bot 自走車＆足球無人機＋袋寶觀光工場</div>
-            <div class="overview-detail">
-              📅 <strong>1/25（一）</strong>08:00–16:00（高雄高工合作辦理）<br>
-              🚌 上午雙科技實作體驗 ＋ 下午<strong>袋寶觀光工場「參訪導覽＋體驗」</strong>
-            </div>
-            <div class="overview-footer">
-              <span class="overview-count-pill" id="infoCount_tech_0125">📌 開放登記中</span>
-              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0125')">📝 選此梯次報名 →</button>
-            </div>
-          </div>
-
-          <div class="camp-overview-card overview-day2">
-            <div class="overview-top">
-              <span class="overview-badge">🧱 梯次二・單日全天（含午餐）</span>
-              <span class="overview-quota">🎲 抽籤錄取 30 名</span>
-            </div>
-            <div class="overview-title">M-Bot 自走車＆足球無人機＋大樹三和瓦窯</div>
-            <div class="overview-detail">
-              📅 <strong>1/26（二）</strong>08:00–16:00（高雄高工合作辦理）<br>
-              🚌 上午雙科技實作體驗 ＋ 下午<strong>大樹三和瓦窯「參訪導覽」</strong>
-            </div>
-            <div class="overview-footer">
-              <span class="overview-count-pill" id="infoCount_tech_0126">📌 開放登記中</span>
-              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0126')">📝 選此梯次報名 →</button>
-            </div>
-          </div>
-
-          <div class="camp-overview-card overview-day3">
-            <div class="overview-top">
-              <span class="overview-badge">✈️ 梯次三・單日全天（含午餐）</span>
-              <span class="overview-quota">🎲 抽籤錄取 30 名</span>
-            </div>
-            <div class="overview-title">M-Bot 自走車＆足球無人機＋岡山空軍教育展示館</div>
-            <div class="overview-detail">
-              📅 <strong>1/27（三）</strong>08:00–16:00（高雄高工合作辦理）<br>
-              🚌 上午雙科技實作體驗 ＋ 下午<strong>岡山空軍教育展示館「參訪導覽」</strong>
-            </div>
-            <div class="overview-footer">
-              <span class="overview-count-pill" id="infoCount_tech_0127">📌 開放登記中</span>
-              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0127')">📝 選此梯次報名 →</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 主題一介紹：AI 魔法光影師（1/25–1/27 三天上午） -->
-        <h2 class="section-heading info-heading">✨ 主題一：AI 魔法光影師（1/25–1/27 三天上午・錄取 15 名）</h2>
+      <!-- 分頁一：主題一「AI 魔法光影師」（預設顯示） -->
+      <div id="tabAi" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnAi">
         <!-- 互動立體魔法燈光畫預覽＋簡介 -->
         <div class="intro-showcase">
           <div class="lightbox-preview-wrap" onclick="toggleMagicLight()" title="點擊體驗開燈發光效果">
@@ -2322,7 +2299,7 @@
             </div>
             <div class="intro-cta-row">
               <button type="button" class="quick-reg-btn" onclick="selectCampAndGoForm('ai_lightbox')">📝 登記 AI 魔法光影師 →</button>
-              <span class="info-quota-pill" id="infoQuotaPill">📌 開放登記至 1/7 止（1/8 統一抽籤）</span>
+              <span class="info-quota-pill" id="infoCount_ai_lightbox">📌 開放登記至 1/7 止（錄取 15 名）</span>
             </div>
           </div>
         </div>
@@ -2420,8 +2397,76 @@
           </div>
         </div>
 
-        <!-- 主題二介紹：M-Bot 自走車 × 足球無人機 × 產業參訪（三日單日梯次） -->
-        <h2 class="section-heading info-heading">🤖 主題二：M-Bot 自走車＆足球無人機＋產業參訪（單日全天三梯次）</h2>
+        <!-- AI 魔法光影師資訊一覽 -->
+        <h2 class="section-heading info-heading">📋 AI 魔法光影師 營隊資訊</h2>
+        <div class="info-panel">
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-icon">🎯</div>
+              <div>
+                <div class="info-label">招生對象</div>
+                <div class="info-value">國小六年級優先（尚有餘額再開放其他年級）</div>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">📅</div>
+              <div>
+                <div class="info-label">活動日期與時間</div>
+                <div class="info-value">116/1/25（一）～ 1/27（三）每日上午 09:00–12:00（共三天）</div>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div>
+                <div class="info-label">活動地點</div>
+                <div class="info-value">高雄市立福山國民中學 4F 電腦教室</div>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">🎲</div>
+              <div>
+                <div class="info-label">登記截止與抽籤</div>
+                <div class="info-value">1/7（四）23:59 止・1/8（五）抽籤錄取 15 名（Email 通知並公布網頁）</div>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">🎁</div>
+              <div>
+                <div class="info-label">課程成果</div>
+                <div class="info-value">完成之專屬 LED 燈光畫可帶回家紀念</div>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">📞</div>
+              <div>
+                <div class="info-label">洽詢窗口</div>
+                <div class="info-value">福山國中教務處 (07) 350-1581 分機 16</div>
+              </div>
+            </div>
+
+            <div class="info-item info-highlight">
+              <div class="info-icon">💰</div>
+              <div>
+                <div class="info-label">活動費用</div>
+                <div class="info-value">全程免費（免報名費與材料費，創作材料由學校免費提供）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-bottom-actions">
+          <button type="button" class="submit-btn" onclick="selectCampAndGoForm('ai_lightbox')">📝 登記 AI 魔法光影師</button>
+          <button type="button" class="secondary-switch-btn" onclick="switchTab('tech', true)">🤖 看自走車＆無人機（3梯次）→</button>
+        </div>
+      </div>
+
+      <!-- 分頁二：主題二「M-Bot 自走車＆足球無人機＋產業參訪（3 梯次）」 -->
+      <div id="tabTech" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnTech">
         <div class="tech-showcase">
           <div class="tech-illus-wrap" aria-hidden="true">
             <!-- 專屬活潑插畫：M-Bot 自走車 × 球型足球無人機 -->
@@ -2497,74 +2542,79 @@
           </div>
         </div>
 
-        <!-- 三個單日梯次的下午產業參訪特色 -->
+        <!-- 三個單日梯次的下午產業參訪特色（含即時登記人數與一鍵報名） -->
+        <h2 class="section-heading info-heading">🚌 三天不同產業參訪梯次（可自由複選登記）</h2>
         <div class="trip-cards-grid">
           <div class="trip-card">
             <div class="trip-date">📅 梯次一｜116 年 1 月 25 日（一）</div>
             <div class="trip-title">👜 袋寶觀光工場「參訪導覽＋體驗」</div>
-            <div class="trip-desc">名額 <strong>40 人</strong>（AB 組各 20 人）。下午前往袋寶觀光工場探索袋包工藝美學，體驗特色導覽與實作樂趣！</div>
+            <div class="trip-desc">抽籤錄取 <strong>40 人</strong>（AB 組各 20 人）。上午雙科技實作＋視聽教室用餐，下午前往袋寶觀光工場體驗袋包工藝導覽與實作！</div>
+            <div class="trip-footer">
+              <span class="overview-count-pill" id="infoCount_tech_0125">📌 開放登記中</span>
+              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0125')">📝 選此梯次報名 →</button>
+            </div>
           </div>
           <div class="trip-card trip-2">
             <div class="trip-date">📅 梯次二｜116 年 1 月 26 日（二）</div>
             <div class="trip-title">🧱 大樹三和瓦窯「參訪導覽」</div>
-            <div class="trip-desc">名額 <strong>30 人</strong>（AB 組各 15 人）。下午走訪百年傳統磚瓦工藝文化「大樹三和瓦窯」，認識在地產業職人精神！</div>
+            <div class="trip-desc">抽籤錄取 <strong>30 人</strong>（AB 組各 15 人）。上午雙科技實作＋視聽教室用餐，下午走訪百年傳統磚瓦工藝文化「大樹三和瓦窯」！</div>
+            <div class="trip-footer">
+              <span class="overview-count-pill" id="infoCount_tech_0126">📌 開放登記中</span>
+              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0126')">📝 選此梯次報名 →</button>
+            </div>
           </div>
           <div class="trip-card trip-3">
             <div class="trip-date">📅 梯次三｜116 年 1 月 27 日（三）</div>
             <div class="trip-title">✈️ 岡山空軍教育展示館「參訪導覽」</div>
-            <div class="trip-desc">名額 <strong>30 人</strong>（AB 組各 15 人）。下午參訪岡山航空教育展示館，近距離觀賞經典戰機與航太科技奧秘！</div>
+            <div class="trip-desc">抽籤錄取 <strong>30 人</strong>（AB 組各 15 人）。上午雙科技實作＋視聽教室用餐，下午參訪岡山航空教育展示館探索航太科技！</div>
+            <div class="trip-footer">
+              <span class="overview-count-pill" id="infoCount_tech_0127">📌 開放登記中</span>
+              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0127')">📝 選此梯次報名 →</button>
+            </div>
           </div>
         </div>
 
-        <!-- 營隊基本資訊 -->
-        <h2 class="section-heading info-heading">📋 營隊共同資訊一覽表</h2>
+        <!-- 單日三梯次資訊一覽 -->
+        <h2 class="section-heading info-heading">📋 自走車＆無人機三梯次 活動資訊</h2>
         <div class="info-panel">
           <div class="info-grid">
             <div class="info-item">
               <div class="info-icon">🎯</div>
               <div>
-                <div class="info-label">招生對象（六年級優先）</div>
+                <div class="info-label">招生對象</div>
                 <div class="info-value">福山國中學區國小（福山、文府、新上、獅湖等國小）六年級優先，尚有餘額再開放其他年級</div>
-              </div>
-            </div>
-
-            <div class="info-item">
-              <div class="info-icon">📅</div>
-              <div>
-                <div class="info-label">活動日期與梯次</div>
-                <div class="info-value">116 年 1 月 25 日（一）～ 1 月 27 日（三），共四大梯次（同一位學生可自由複選登記多個梯次）</div>
               </div>
             </div>
 
             <div class="info-item">
               <div class="info-icon">⏰</div>
               <div>
-                <div class="info-label">活動時間</div>
-                <div class="info-value">AI 魔法光影師：每日 09:00–12:00（三天）<br>自走車＆足球無人機三梯次：08:00–16:00（單日含午餐）</div>
+                <div class="info-label">活動時間（單日全天）</div>
+                <div class="info-value">08:00–08:50 報到、09:00–12:00 實作、12:00–12:50 用餐、13:00–16:00 校外參訪</div>
               </div>
             </div>
 
             <div class="info-item">
               <div class="info-icon">📍</div>
               <div>
-                <div class="info-label">報到與上課地點</div>
-                <div class="info-value">高雄市立福山國民中學（AI 營隊：4F 電腦教室；單日三梯次：視聽教室報到／電腦教室實作＋下午校外參訪）</div>
-              </div>
-            </div>
-
-            <div class="info-item">
-              <div class="info-icon">🗓️</div>
-              <div>
-                <div class="info-label">登記報名截止</div>
-                <div class="info-value">116 年 1 月 7 日（四）23:59 止（不設登記上限）</div>
+                <div class="info-label">報到與實作地點</div>
+                <div class="info-value">福山國中視聽教室報到／用餐、電腦教室上課，下午專車前往參訪景點</div>
               </div>
             </div>
 
             <div class="info-item">
               <div class="info-icon">🎲</div>
               <div>
-                <div class="info-label">抽籤與結果通知</div>
-                <div class="info-value">116 年 1 月 8 日（五）各梯次隨機抽籤錄取（15／40／30／30 人），以 Email 通知並公布於本網頁</div>
+                <div class="info-label">登記截止與抽籤</div>
+                <div class="info-value">1/7（四）23:59 止・1/8（五）各梯次獨立抽籤（40／30／30 名），Email 通知並公布網頁</div>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">🤝</div>
+              <div>
+                <div class="info-label">合作單位</div>
+                <div class="info-value">高雄市立高級工業職業學校 × 高雄市立福山國民中學</div>
               </div>
             </div>
 
@@ -2576,26 +2626,19 @@
               </div>
             </div>
 
-            <div class="info-item">
-              <div class="info-icon">🎁</div>
-              <div>
-                <div class="info-label">特色收穫</div>
-                <div class="info-value">AI 燈光畫成品帶回家；單日梯次雙科技實作＋校外產業深度體驗</div>
-              </div>
-            </div>
-
             <div class="info-item info-highlight">
               <div class="info-icon">💰</div>
               <div>
                 <div class="info-label">活動費用</div>
-                <div class="info-value">四大梯次全程免費（免報名費與材料費，單日梯次亦提供午餐與校外參訪交通）</div>
+                <div class="info-value">全程免費（含實作課程、午餐與下午校外參訪交通；同一位學生可自由複選多個梯次）</div>
               </div>
             </div>
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 20px;">
+        <div class="tab-bottom-actions">
           <button type="button" class="submit-btn" onclick="switchTab('form', true)">📝 立即前往登記報名</button>
+          <button type="button" class="secondary-switch-btn" onclick="switchTab('ai', true)">✨ 看 AI 魔法光影師（三天上午）→</button>
         </div>
       </div>
     </div>
@@ -2621,28 +2664,32 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 頁面載入時預設顯示「活動說明」（支援網址 #form 直接開報名表單），並向 GAS 查詢目前登記狀態
+    // 頁面載入時預設顯示「AI 魔法光影師」（支援 #tech / #form 網址快捷切換），並向 GAS 查詢各梯次登記狀態
     window.addEventListener('DOMContentLoaded', () => {
-      if (window.location.hash === '#form') {
+      const h = window.location.hash;
+      if (h === '#form') {
         switchTab('form');
+      } else if (h === '#tech') {
+        switchTab('tech');
       } else {
-        switchTab('info');
+        switchTab('ai');
       }
       checkQuotaStatus();
     });
 
     function syncInfoQuotaPill(text, isFullOrClosed) {
-      const pill = document.getElementById('infoQuotaPill');
-      if (!pill) return;
+      const pill = document.getElementById('infoCount_ai_lightbox');
+      if (!pill || !isFullOrClosed) return;
       pill.textContent = text;
       pill.classList.toggle('full', Boolean(isFullOrClosed));
     }
 
-    // 快速分頁切換：錄取名單 / 活動說明 / 報名表單
+    // 快速分頁切換：錄取名單 / AI 魔法光影師 / 自走車＆無人機 / 報名表單
     function switchTab(tabName, scrollToTop) {
       const panels = {
         results: { panel: 'tabResults', btn: 'tabBtnResults' },
-        info: { panel: 'tabInfo', btn: 'tabBtnInfo' },
+        ai: { panel: 'tabAi', btn: 'tabBtnAi' },
+        tech: { panel: 'tabTech', btn: 'tabBtnTech' },
         form: { panel: 'tabForm', btn: 'tabBtnForm' }
       };
 
@@ -2674,7 +2721,11 @@
       Object.keys(quotas).forEach(id => {
         const cnt = Number(campCounts[id] || 0);
         const infoEl = document.getElementById('infoCount_' + id);
-        if (infoEl) infoEl.textContent = `🔥 目前已登記 ${cnt} 人`;
+        if (infoEl) {
+          infoEl.textContent = id === 'ai_lightbox'
+            ? `🔥 目前已登記 ${cnt} 人（抽籤錄取 ${quotas[id]} 名）`
+            : `🔥 目前已登記 ${cnt} 人`;
+        }
         const formEl = document.getElementById('formCount_' + id);
         if (formEl) formEl.textContent = `目前已登記 ${cnt} 人（錄取 ${quotas[id]} 名）`;
       });
@@ -2726,8 +2777,8 @@
 
       syncInfoQuotaPill('🎉 四大梯次錄取名單已公布', false);
 
-      // 若使用者沒有指定 #info 或 #form，自動切換顯示「🎉 錄取名單」
-      if (window.location.hash !== '#info' && window.location.hash !== '#form') {
+      // 若使用者沒有指定 #ai / #tech / #form，自動切換顯示「🎉 錄取名單」
+      if (!['#ai', '#tech', '#form'].includes(window.location.hash)) {
         switchTab('results');
       }
     }
