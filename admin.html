@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-16 20:15 -->
+<!-- 修訂日期時間：2026-12-16 20:33 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -690,7 +690,7 @@
     /* 正式 A4 列印樣式 */
     @media print {
       body { background: #ffffff !important; font-size: 12px; }
-      .login-screen, .topbar, .nav-tabs, .no-print, #tabDashboard, #tabLottery, #tabRawRegs {
+      .login-screen, .topbar, .nav-tabs, .no-print, #tabDashboard, #tabLottery, #tabRawRegs, #tabSettings {
         display: none !important;
       }
       .admin-app { display: block !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
@@ -733,6 +733,84 @@
         <div id="loginMsgBox" class="msg-box"></div>
       </div>
     </div>
+
+    <!-- 分頁 5：⚙️ 報名時間設定、模擬測試資料與個資法收尾工具 -->
+    <div id="tabSettings" class="tab-view">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">⏰ 報名起訖日期時間與回覆天數設定（儲存即刻同步前台，免改程式）</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px;">
+          <div>
+            <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">🟢 報名開放時間（留空 = 立即開放）</label>
+            <input type="datetime-local" id="setRegStart" class="ctrl-input" style="width:100%;">
+          </div>
+          <div>
+            <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">🔴 報名截止時間（時間到前台自動鎖定）</label>
+            <input type="datetime-local" id="setRegEnd" class="ctrl-input" style="width:100%;">
+          </div>
+          <div>
+            <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">🎲 預計抽籤日期顯示文字</label>
+            <input type="text" id="setLotteryDateText" class="ctrl-input" style="width:100%;" placeholder="115 年 12 月 28 日（一）">
+          </div>
+          <div>
+            <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">⏳ 正取回覆期限（天）</label>
+            <input type="number" id="setConfirmDays" class="ctrl-input" style="width:100%;" min="1" max="14" value="2">
+          </div>
+          <div>
+            <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">🔄 備取遞補回覆期限（天）</label>
+            <input type="number" id="setWaitlistDays" class="ctrl-input" style="width:100%;" min="1" max="14" value="2">
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <label style="display:inline-flex; align-items:center; gap:8px; font-weight:800; color:#b91c1c; background:#fef2f2; border:1.5px solid #fca5a5; padding:8px 14px; border-radius:12px; width:100%; cursor:pointer;">
+              <input type="checkbox" id="setRegPaused" style="width:18px; height:18px; accent-color:#dc2626;">
+              ⏸️ 緊急暫停受理報名
+            </label>
+          </div>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="btn btn-primary" id="btnSaveSettings" onclick="saveAdminSettings()">💾 儲存設定並即時同步前台</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('setRegStart').value=''">清除開放時間（改立即開放）</button>
+        </div>
+        <div id="settingsMsgBox" class="msg-box"></div>
+      </div>
+
+      <div class="panel" style="border-color: #93c5fd;">
+        <div class="panel-header">
+          <div class="panel-title">🧪 壓力與抽籤彩排：模擬測試報名資料工具</div>
+        </div>
+        <p style="font-size:0.92rem; color:#475569; margin-bottom:12px;">
+          一鍵寫入逼真的國小學童登記資料（含六年級／其他年級比例與跨梯次複選，所有假信箱採 <code>@test.invalid</code> <strong>絕不會真的寄信或消耗寄信額度</strong>）。正式開放前點下方「🧹 一鍵清除」即可完全復原！
+        </p>
+        <div class="filter-row">
+          <select id="seedCountSelect" class="ctrl-select">
+            <option value="160">產生 160 筆模擬報名資料（推薦）</option>
+            <option value="200">產生 200 筆模擬報名資料</option>
+            <option value="100">產生 100 筆模擬報名資料</option>
+          </select>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.9rem; font-weight:700; color:#1e3a8a; cursor:pointer;">
+            <input type="checkbox" id="seedIncludeDeployer" checked style="width:17px; height:17px; accent-color:#2563eb;">
+            同時加入 2 筆使用部署者本人信箱的實測生（可實際收錄取信＋測二階段手寫簽名）
+          </label>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="btn btn-success" id="btnSeedTest" onclick="runSeedTestData()">🧪 一鍵產生模擬測試報名資料</button>
+          <button type="button" class="btn btn-danger" id="btnClearTest" onclick="runClearTestData()">🧹 正式上線前：一鍵清除所有模擬測試資料並重置抽籤</button>
+        </div>
+        <div id="testToolMsgBox" class="msg-box"></div>
+      </div>
+
+      <div class="panel" style="border-color: #fca5a5; background: #fffafa;">
+        <div class="panel-header">
+          <div class="panel-title" style="color: #991b1b;">🗑️ 活動結束個資法收尾：一鍵銷毀敏感投保資料</div>
+        </div>
+        <p style="font-size:0.92rem; color:#7f1d1d; margin-bottom:12px;">
+          等 1/27 營隊活動平安結束、保險核銷完畢後，點此按鈕將永久清空試算表與隱藏備份頁中所有學生的<strong>「出生年月日、身分證字號、法定代理人手寫簽名檔」</strong>（學生姓名、國小與統計紀錄仍完整保留）。
+        </p>
+        <button type="button" class="btn btn-danger" id="btnPurgePii" onclick="runPurgePii()">🗑️ 一鍵依法銷毀所有敏感保險與簽名個資</button>
+        <div id="piiMsgBox" class="msg-box"></div>
+      </div>
+    </div>
   </div>
 
   <!-- 🎛️ 管理後台主介面 -->
@@ -755,6 +833,7 @@
       <button type="button" class="nav-tab" id="navLottery" onclick="switchAdminTab('Lottery')">🎬 公開錄影抽籤舞台</button>
       <button type="button" class="nav-tab" id="navPrint" onclick="switchAdminTab('Print')">🖨️ A4 列印與報表交接</button>
       <button type="button" class="nav-tab" id="navRawRegs" onclick="switchAdminTab('RawRegs')">🧾 原始登記名單</button>
+      <button type="button" class="nav-tab" id="navSettings" onclick="switchAdminTab('Settings')">⚙️ 時間設定與測試工具</button>
     </div>
 
     <!-- 分頁 1：戰情總覽與批次作業 -->
@@ -811,7 +890,7 @@
                 <th>午餐</th>
                 <th>保險資料</th>
                 <th>簽名</th>
-                <th>回報連結</th>
+                <th>操作／回報連結</th>
               </tr>
             </thead>
             <tbody id="resultsTableBody"></tbody>
@@ -961,6 +1040,84 @@
             <tbody id="rawRegsTableBody"></tbody>
           </table>
         </div>
+      </div>
+    </div>
+
+    <!-- 分頁 5：⚙️ 報名時間設定、模擬測試資料與個資法收尾工具 -->
+    <div id="tabSettings" class="tab-view">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">⏰ 報名起訖日期時間與回覆天數設定（儲存即刻同步前台，免改程式）</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px;">
+          <div>
+            <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">🟢 報名開放時間（留空 = 立即開放）</label>
+            <input type="datetime-local" id="setRegStart" class="ctrl-input" style="width:100%;">
+          </div>
+          <div>
+            <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">🔴 報名截止時間（時間到前台自動鎖定）</label>
+            <input type="datetime-local" id="setRegEnd" class="ctrl-input" style="width:100%;">
+          </div>
+          <div>
+            <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">🎲 預計抽籤日期顯示文字</label>
+            <input type="text" id="setLotteryDateText" class="ctrl-input" style="width:100%;" placeholder="115 年 12 月 28 日（一）">
+          </div>
+          <div>
+            <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">⏳ 正取回覆期限（天）</label>
+            <input type="number" id="setConfirmDays" class="ctrl-input" style="width:100%;" min="1" max="14" value="2">
+          </div>
+          <div>
+            <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">🔄 備取遞補回覆期限（天）</label>
+            <input type="number" id="setWaitlistDays" class="ctrl-input" style="width:100%;" min="1" max="14" value="2">
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <label style="display:inline-flex; align-items:center; gap:8px; font-weight:800; color:#b91c1c; background:#fef2f2; border:1.5px solid #fca5a5; padding:8px 14px; border-radius:12px; width:100%; cursor:pointer;">
+              <input type="checkbox" id="setRegPaused" style="width:18px; height:18px; accent-color:#dc2626;">
+              ⏸️ 緊急暫停受理報名
+            </label>
+          </div>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="btn btn-primary" id="btnSaveSettings" onclick="saveAdminSettings()">💾 儲存設定並即時同步前台</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('setRegStart').value=''">清除開放時間（改立即開放）</button>
+        </div>
+        <div id="settingsMsgBox" class="msg-box"></div>
+      </div>
+
+      <div class="panel" style="border-color: #93c5fd;">
+        <div class="panel-header">
+          <div class="panel-title">🧪 壓力與抽籤彩排：模擬測試報名資料工具</div>
+        </div>
+        <p style="font-size:0.92rem; color:#475569; margin-bottom:12px;">
+          一鍵寫入逼真的國小學童登記資料（含六年級／其他年級比例與跨梯次複選，所有假信箱採 <code>@test.invalid</code> <strong>絕不會真的寄信或消耗寄信額度</strong>）。正式開放前點下方「🧹 一鍵清除」即可完全復原！
+        </p>
+        <div class="filter-row">
+          <select id="seedCountSelect" class="ctrl-select">
+            <option value="160">產生 160 筆模擬報名資料（推薦）</option>
+            <option value="200">產生 200 筆模擬報名資料</option>
+            <option value="100">產生 100 筆模擬報名資料</option>
+          </select>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.9rem; font-weight:700; color:#1e3a8a; cursor:pointer;">
+            <input type="checkbox" id="seedIncludeDeployer" checked style="width:17px; height:17px; accent-color:#2563eb;">
+            同時加入 2 筆使用部署者本人信箱的實測生（可實際收錄取信＋測二階段手寫簽名）
+          </label>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="btn btn-success" id="btnSeedTest" onclick="runSeedTestData()">🧪 一鍵產生模擬測試報名資料</button>
+          <button type="button" class="btn btn-danger" id="btnClearTest" onclick="runClearTestData()">🧹 正式上線前：一鍵清除所有模擬測試資料並重置抽籤</button>
+        </div>
+        <div id="testToolMsgBox" class="msg-box"></div>
+      </div>
+
+      <div class="panel" style="border-color: #fca5a5; background: #fffafa;">
+        <div class="panel-header">
+          <div class="panel-title" style="color: #991b1b;">🗑️ 活動結束個資法收尾：一鍵銷毀敏感投保資料</div>
+        </div>
+        <p style="font-size:0.92rem; color:#7f1d1d; margin-bottom:12px;">
+          等 1/27 營隊活動平安結束、保險核銷完畢後，點此按鈕將永久清空試算表與隱藏備份頁中所有學生的<strong>「出生年月日、身分證字號、法定代理人手寫簽名檔」</strong>（學生姓名、國小與統計紀錄仍完整保留）。
+        </p>
+        <button type="button" class="btn btn-danger" id="btnPurgePii" onclick="runPurgePii()">🗑️ 一鍵依法銷毀所有敏感保險與簽名個資</button>
+        <div id="piiMsgBox" class="msg-box"></div>
       </div>
     </div>
   </div>
@@ -1123,6 +1280,7 @@
         renderRawRegsTable();
         renderStageCampPills();
         renderPrintSheet();
+        populateSettingsForm();
         showDashMsg('', '');
       } catch (err) {
         showDashMsg('error', '⚠️ 網路連線異常，無法讀取最新資料。');
@@ -1130,11 +1288,12 @@
     }
 
     function switchAdminTab(name) {
-      ['Dashboard', 'Lottery', 'Print', 'RawRegs'].forEach(t => {
+      ['Dashboard', 'Lottery', 'Print', 'RawRegs', 'Settings'].forEach(t => {
         document.getElementById('tab' + t).classList.toggle('active', t === name);
         document.getElementById('nav' + t).classList.toggle('active', t === name);
       });
       if (name === 'Print') renderPrintSheet();
+      if (name === 'Settings') populateSettingsForm();
     }
 
     function renderTopbar() {
@@ -1215,7 +1374,14 @@
             <td>${escapeHtml(r.lunch || '—')}</td>
             <td><small>${r.dob && r.dob.indexOf('半天') < 0 ? `${escapeHtml(r.dob)}<br>${escapeHtml(r.nationalId)}` : escapeHtml(r.dob || '—')}</small></td>
             <td>${r.signatureDataUrl ? `<img class="sig-thumb" src="${r.signatureDataUrl}" alt="簽名">` : '<small style="color:#94a3b8;">—</small>'}</td>
-            <td>${r.confirmUrl ? `<button type="button" class="btn btn-outline btn-sm" onclick="copyText('${escapeHtml(r.confirmUrl)}')">📋 複製</button>` : '—'}</td>
+            <td>
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                ${r.confirmUrl ? `<button type="button" class="btn btn-outline btn-sm" onclick="copyText('${escapeHtml(r.confirmUrl)}')">📋 連結</button>` : ''}
+                ${r.isAdmitted ? `<button type="button" class="btn btn-outline btn-sm" onclick="runSingleResend(${r.rowNum}, '${escapeHtml(r.studentName)}')">📧 重寄</button>` : ''}
+                ${r.isAdmitted ? `<button type="button" class="btn btn-outline btn-sm" style="color:#b91c1c; border-color:#fca5a5;" onclick="runSingleCancel(${r.rowNum}, '${escapeHtml(r.studentName)}')">❌ 取消</button>` : ''}
+                ${!r.confirmUrl && !r.isAdmitted ? '—' : ''}
+              </div>
+            </td>
           </tr>
         `;
       }).join('');
@@ -1225,6 +1391,162 @@
       navigator.clipboard.writeText(txt).then(() => {
         showDashMsg('info', '✅ 已複製該名學生的專屬錄取回報連結！');
       });
+    }
+
+    async function runSingleResend(rowNum, studentName) {
+      const extendStr = prompt(`即將重新寄發錄取確認信給「${studentName}」。\n若要同時展延回覆期限，請輸入「由今天起算的天數」（例如 1 或 2）；維持原期限請填 0：`, '0');
+      if (extendStr === null) return;
+      const extendDays = Math.max(0, Math.min(7, Number(extendStr) || 0));
+      showDashMsg('warn', `⏳ 正在重寄「${studentName}」的錄取確認信…`);
+      try {
+        const res = await callGas({ action: 'adminResendEmail', adminToken: adminToken, rowNum: rowNum, extendDays: extendDays });
+        if (res.status === 'ok') {
+          showDashMsg('info', '✅ ' + res.message);
+          await refreshDashboard();
+        } else {
+          showDashMsg('error', '⚠️ ' + (res.message || '重寄失敗'));
+        }
+      } catch (err) {
+        showDashMsg('error', '⚠️ 網路連線異常。');
+      }
+    }
+
+    async function runSingleCancel(rowNum, studentName) {
+      const reason = prompt(`確定要由教務處人工取消「${studentName}」的錄取資格並釋出名額給備取嗎？\n請輸入簡短備註原因（取消請按「取消」）：`, '家長來電告知不克參加');
+      if (reason === null) return;
+      showDashMsg('warn', `⏳ 正在取消「${studentName}」名額並同步報表…`);
+      try {
+        const res = await callGas({ action: 'adminCancelAdmitted', adminToken: adminToken, rowNum: rowNum, reason: reason });
+        if (res.status === 'ok') {
+          showDashMsg('info', '✅ ' + res.message);
+          await refreshDashboard();
+        } else {
+          showDashMsg('error', '⚠️ ' + (res.message || '取消失敗'));
+        }
+      } catch (err) {
+        showDashMsg('error', '⚠️ 網路連線異常。');
+      }
+    }
+
+    // ========== ⚙️ 時間設定、測試資料工具與個資清除 ==========
+    function isoToDatetimeLocal(iso) {
+      const s = String(iso || '').trim();
+      const m = s.match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})/);
+      return m ? m[1] : '';
+    }
+
+    function populateSettingsForm() {
+      if (!dashboardData || !dashboardData.settings) return;
+      const cfg = dashboardData.settings;
+      document.getElementById('setRegStart').value = isoToDatetimeLocal(cfg.regStartTime);
+      document.getElementById('setRegEnd').value = isoToDatetimeLocal(cfg.regEndTime);
+      document.getElementById('setLotteryDateText').value = cfg.lotteryDateText || '';
+      document.getElementById('setConfirmDays').value = cfg.confirmReplyDays || 2;
+      document.getElementById('setWaitlistDays').value = cfg.waitlistReplyDays || 2;
+      document.getElementById('setRegPaused').checked = Boolean(cfg.regPaused);
+    }
+
+    function showBoxMsg(id, type, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = type ? ('msg-box ' + type) : 'msg-box';
+      el.textContent = text || '';
+    }
+
+    async function saveAdminSettings() {
+      const btn = document.getElementById('btnSaveSettings');
+      btn.disabled = true;
+      showBoxMsg('settingsMsgBox', 'warn', '⏳ 正在儲存設定並清除前台快取…');
+      try {
+        const res = await callGas({
+          action: 'adminSaveSettings',
+          adminToken: adminToken,
+          regStartTime: document.getElementById('setRegStart').value,
+          regEndTime: document.getElementById('setRegEnd').value,
+          lotteryDateText: document.getElementById('setLotteryDateText').value.trim(),
+          confirmReplyDays: Number(document.getElementById('setConfirmDays').value || 2),
+          waitlistReplyDays: Number(document.getElementById('setWaitlistDays').value || 2),
+          regPaused: document.getElementById('setRegPaused').checked
+        });
+        if (res.status === 'ok') {
+          showBoxMsg('settingsMsgBox', 'info', '✅ ' + res.message);
+          await refreshDashboard();
+        } else {
+          showBoxMsg('settingsMsgBox', 'error', '⚠️ ' + (res.message || '儲存失敗'));
+        }
+      } catch (err) {
+        showBoxMsg('settingsMsgBox', 'error', '⚠️ 網路連線異常。');
+      }
+      btn.disabled = false;
+    }
+
+    async function runSeedTestData() {
+      const count = Number(document.getElementById('seedCountSelect').value || 160);
+      const includeDeployer = document.getElementById('seedIncludeDeployer').checked;
+      if (!confirm(`確定要寫入 ${count} 筆模擬測試報名資料嗎？\n（均標記 [測試資料] 與 @test.invalid，絕不會寄信給陌生人，隨時可一鍵清除！）`)) return;
+      const btn = document.getElementById('btnSeedTest');
+      btn.disabled = true;
+      showBoxMsg('testToolMsgBox', 'warn', `⏳ 正在批次寫入 ${count} 筆模擬測試資料…`);
+      try {
+        const res = await callGas({
+          action: 'adminSeedTestData',
+          adminToken: adminToken,
+          count: count,
+          includeDeployerSample: includeDeployer
+        });
+        if (res.status === 'ok') {
+          showBoxMsg('testToolMsgBox', 'info', '✅ ' + res.message);
+          await refreshDashboard();
+        } else {
+          showBoxMsg('testToolMsgBox', 'error', '⚠️ ' + (res.message || '產生失敗'));
+        }
+      } catch (err) {
+        showBoxMsg('testToolMsgBox', 'error', '⚠️ 網路連線異常。');
+      }
+      btn.disabled = false;
+    }
+
+    async function runClearTestData() {
+      if (!confirm('確定要一鍵清除所有 [測試資料]／@test.invalid 報名紀錄，並清空抽籤結果與點名分頁嗎？\n（正式報名資料不會被刪除）')) return;
+      const btn = document.getElementById('btnClearTest');
+      btn.disabled = true;
+      showBoxMsg('testToolMsgBox', 'warn', '⏳ 正在清除模擬測試資料並重置抽籤分頁…');
+      try {
+        const res = await callGas({ action: 'adminClearTestData', adminToken: adminToken, alsoClearResults: true });
+        if (res.status === 'ok') {
+          showBoxMsg('testToolMsgBox', 'info', '✅ ' + res.message);
+          await refreshDashboard();
+        } else {
+          showBoxMsg('testToolMsgBox', 'error', '⚠️ ' + (res.message || '清除失敗'));
+        }
+      } catch (err) {
+        showBoxMsg('testToolMsgBox', 'error', '⚠️ 網路連線異常。');
+      }
+      btn.disabled = false;
+    }
+
+    async function runPurgePii() {
+      const phrase = prompt('⚠️ 此動作會永久清空試算表與備份中所有「出生年月日、身分證字號與手寫簽名檔」，無法復原！\n如確定活動已結束並要依法銷毀個資，請輸入：確認清除個資');
+      if (phrase === null) return;
+      if (phrase.trim() !== '確認清除個資') {
+        alert('輸入的確認詞不符，已取消操作。');
+        return;
+      }
+      const btn = document.getElementById('btnPurgePii');
+      btn.disabled = true;
+      showBoxMsg('piiMsgBox', 'warn', '⏳ 正在依法清空敏感保險與簽名個資…');
+      try {
+        const res = await callGas({ action: 'adminPurgePii', adminToken: adminToken, confirmPhrase: phrase.trim() });
+        if (res.status === 'ok') {
+          showBoxMsg('piiMsgBox', 'info', res.message);
+          await refreshDashboard();
+        } else {
+          showBoxMsg('piiMsgBox', 'error', '⚠️ ' + (res.message || '執行失敗'));
+        }
+      } catch (err) {
+        showBoxMsg('piiMsgBox', 'error', '⚠️ 網路連線異常。');
+      }
+      btn.disabled = false;
     }
 
     function renderRawRegsTable() {
