@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-16 20:51 -->
+<!-- 修訂日期時間：2026-12-16 20:58 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -512,39 +512,39 @@
     .drum-box {
       background: radial-gradient(circle at center, #1e293b 0%, #090d1a 100%);
       border: 3px solid #fbbf24;
-      border-radius: 22px;
-      padding: 24px 20px;
+      border-radius: 20px;
+      padding: 15px 18px;
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       box-shadow: inset 0 0 28px rgba(251, 191, 36, 0.25);
     }
     .drum-round-title {
       font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 900;
       color: #fde047;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .drum-round-stats {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       color: #cbd5e1;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .drum-window {
       background: #ffffff;
       color: #0f172a;
-      border-radius: 16px;
+      border-radius: 14px;
       max-width: 560px;
-      margin: 0 auto 14px;
-      padding: 18px 20px;
-      min-height: 82px;
+      margin: 0 auto 10px;
+      padding: 12px 18px;
+      min-height: 62px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       font-weight: 900;
-      box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.35);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.35);
       transition: transform 0.1s ease;
     }
     .drum-window.spinning {
@@ -556,23 +556,30 @@
 
     .stage-winners-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-top: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
     }
     .winner-card {
       background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
       color: #0f172a;
-      border-radius: 14px;
-      border: 2px solid #4ade80;
-      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #4ade80;
+      padding: 5px 7px;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-      animation: popReveal 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+      animation: popReveal 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     @keyframes popReveal {
-      from { opacity: 0; transform: scale(0.55) translateY(14px); }
+      from { opacity: 0; transform: scale(0.6) translateY(10px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .winner-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      line-height: 1.25;
     }
     .winner-seq {
       display: inline-block;
@@ -580,20 +587,26 @@
       color: #ffffff;
       font-size: 0.74rem;
       font-weight: 900;
-      padding: 1px 8px;
+      padding: 1px 6px;
       border-radius: 999px;
-      margin-bottom: 4px;
+      flex-shrink: 0;
     }
     .winner-name {
       font-size: 1.15rem;
       font-weight: 900;
       color: #0f172a;
-      line-height: 1.3;
+      line-height: 1.25;
+      white-space: nowrap;
     }
     .winner-sub {
       font-size: 0.8rem;
       color: #475569;
       font-weight: 600;
+      line-height: 1.3;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .stage-fairness-bar {
       margin-top: 14px;
@@ -1055,8 +1068,10 @@
     // 抽籤舞台狀態
     let stageSession = null;
     let currentRoundIdx = -1;
+    let lastDisplayedRoundIdx = -1;
     let stageIsAnimating = false;
     let autoPlayActive = false;
+    let autoPlaySkipNow = false;
     let audioCtx = null;
     let mediaRecorder = null;
     let recordedChunks = [];
@@ -1820,18 +1835,59 @@
       return mask ? item.maskedName : item.studentName;
     }
 
+    function buildWinnerCardHtml(w) {
+      return `
+        <div class="winner-top-row">
+          <span class="winner-seq">#${w.order}</span>
+          <span class="winner-name">${escapeHtml(displayNameForStage(w))}</span>
+        </div>
+        <div class="winner-sub">${escapeHtml(w.school)}・${escapeHtml(w.grade)}</div>
+      `;
+    }
+
     function rerenderCurrentStage() {
-      if (!stageSession || currentRoundIdx < 0) return;
-      const rd = stageSession.rounds[currentRoundIdx];
+      if (!stageSession || lastDisplayedRoundIdx < 0 || lastDisplayedRoundIdx >= stageSession.rounds.length) return;
+      const rd = stageSession.rounds[lastDisplayedRoundIdx];
       const grid = document.getElementById('stageWinnersGrid');
       if (!grid.children.length) return;
-      grid.innerHTML = rd.admitted.map(w => `
-        <div class="winner-card">
-          <span class="winner-seq">🎉 第 ${w.order} 名</span>
-          <div class="winner-name">${escapeHtml(displayNameForStage(w))}</div>
-          <div class="winner-sub">${escapeHtml(w.school)}・${escapeHtml(w.grade)}</div>
-        </div>
-      `).join('');
+      grid.innerHTML = rd.admitted.map(w => `<div class="winner-card">${buildWinnerCardHtml(w)}</div>`).join('');
+    }
+
+    function pauseAutoPlayHere() {
+      autoPlayActive = false;
+      autoPlaySkipNow = false;
+      if (stageSession && currentRoundIdx < stageSession.rounds.length) {
+        const nextRd = stageSession.rounds[currentRoundIdx];
+        const nextBtn = document.getElementById('btnDrawNextRound');
+        const autoBtn = document.getElementById('btnAutoPlayAll');
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.textContent = `⏭️ 開獎下一梯次（${nextRd.shortName}）`;
+        autoBtn.style.display = 'inline-flex';
+      }
+      const cdEl = document.getElementById('autoPlayCountdownArea');
+      if (cdEl) cdEl.innerHTML = '⏸️ 已暫停自動連續開獎（可隨時按上方按鈕繼續下一梯次）';
+    }
+
+    function skipAutoPlayPause() {
+      autoPlaySkipNow = true;
+    }
+
+    async function waitWithCountdown(seconds, nextCampName) {
+      const cdEl = document.getElementById('autoPlayCountdownArea');
+      autoPlaySkipNow = false;
+      for (let s = seconds; s > 0; s--) {
+        if (!autoPlayActive || autoPlaySkipNow) break;
+        if (cdEl) {
+          cdEl.innerHTML =
+            `⏳ 完整名單展示中，<strong>${s} 秒</strong>後自動進入「${escapeHtml(nextCampName)}」 ` +
+            `<button type="button" class="btn btn-outline btn-sm" style="margin-left:8px; padding:2px 10px;" onclick="pauseAutoPlayHere()">⏸️ 停留檢視</button>` +
+            `<button type="button" class="btn btn-amber btn-sm" style="margin-left:4px; padding:2px 10px;" onclick="skipAutoPlayPause()">⏭️ 立刻下一梯</button>`;
+        }
+        for (let ms = 0; ms < 10; ms++) {
+          if (!autoPlayActive || autoPlaySkipNow) break;
+          await new Promise(r => setTimeout(r, 100));
+        }
+      }
     }
 
     async function autoPlayRemainingRounds() {
@@ -1841,8 +1897,9 @@
         if (!autoPlayActive) break;
         currentRoundIdx = i;
         await playCampRoundAnimation(i);
-        if (i < stageSession.rounds.length - 1) {
-          await new Promise(r => setTimeout(r, 1800));
+        if (autoPlayActive && i < stageSession.rounds.length - 1) {
+          const nextCamp = stageSession.rounds[i + 1];
+          await waitWithCountdown(5, nextCamp.shortName);
         }
       }
       autoPlayActive = false;
@@ -1855,10 +1912,17 @@
 
     async function playCampRoundAnimation(idx) {
       const rd = stageSession.rounds[idx];
+      lastDisplayedRoundIdx = idx;
       stageIsAnimating = true;
       document.getElementById('btnDrawNextRound').style.display = 'none';
       document.getElementById('btnAutoPlayAll').style.display = 'none';
       renderStageCampPills();
+
+      // 開獎前捲回舞台頂部，讓電子鐘與抽籤輪盤置於錄影畫面正中央
+      const stageEl = document.getElementById('lotteryStage');
+      if (stageEl) {
+        stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
 
       const drum = document.getElementById('drumWindow');
       const grid = document.getElementById('stageWinnersGrid');
@@ -1893,28 +1957,36 @@
       playFanfareSound();
       fireConfetti();
 
-      // 2. 錄取名牌逐張翻牌彈出
-      const revealDelay = rd.admitted.length > 25 ? 65 : 110;
+      // 2. 錄取名牌逐張翻牌彈出，超出畫面底部時自動平滑下捲
+      const revealDelay = rd.admitted.length > 25 ? 65 : 105;
       for (let i = 0; i < rd.admitted.length; i++) {
         const w = rd.admitted[i];
         const card = document.createElement('div');
         card.className = 'winner-card';
-        card.innerHTML = `
-          <span class="winner-seq">🎉 第 ${w.order} 名</span>
-          <div class="winner-name">${escapeHtml(displayNameForStage(w))}</div>
-          <div class="winner-sub">${escapeHtml(w.school)}・${escapeHtml(w.grade)}</div>
-        `;
+        card.innerHTML = buildWinnerCardHtml(w);
         grid.appendChild(card);
+
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight - 28) {
+          window.scrollBy({ top: rect.bottom - window.innerHeight + 84, behavior: 'smooth' });
+        }
+
         if (i % 3 === 0) playTickSound(880);
         await new Promise(r => setTimeout(r, revealDelay));
       }
 
       fairBar.style.display = 'block';
       fairBar.innerHTML =
-        `✅ 本梯次開獎完成：正取 <strong>${rd.admitted.length} 名</strong>` +
+        `<div>✅ 本梯次開獎完成：正取 <strong>${rd.admitted.length} 名</strong>` +
         ` ｜ 跨梯次已錄取自動略過 <strong>${rd.skippedDuplicateCount} 人</strong>（名額留給其他同學）` +
         ` ｜ 保留備取 <strong>${rd.waitlistCount} 名</strong>` +
-        (stageSession.dryRun ? ' ｜ ⚠️ 彩排預演未寫入試算表' : ' ｜ 💾 已正式寫入 Google 試算表');
+        (stageSession.dryRun ? ' ｜ ⚠️ 彩排預演未寫入試算表</div>' : ' ｜ 💾 已正式寫入 Google 試算表</div>') +
+        `<div id="autoPlayCountdownArea" style="margin-top:6px; color:#fde047;"></div>`;
+
+      const barRect = fairBar.getBoundingClientRect();
+      if (barRect.bottom > window.innerHeight - 16) {
+        window.scrollBy({ top: barRect.bottom - window.innerHeight + 36, behavior: 'smooth' });
+      }
 
       stageIsAnimating = false;
       advanceAfterRound(idx);
