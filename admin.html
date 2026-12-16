@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-16 21:35 -->
+<!-- 修訂日期時間：2026-12-17 08:05 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -1029,15 +1029,27 @@
         </p>
         <div class="filter-row">
           <select id="seedCountSelect" class="ctrl-select">
-            <option value="160">產生 160 筆模擬報名資料</option>
-            <option value="300" selected>產生 300 筆模擬報名資料（推薦）</option>
-            <option value="500">產生 500 筆模擬報名資料（大型壓測）</option>
-            <option value="800">產生 800 筆模擬報名資料（極限壓測）</option>
+            <option value="0">僅建立指定實測信箱（0 筆假資料，抽籤 100% 保證正取！）</option>
+            <option value="40">額外產生 40 筆模擬報名資料（小規模彩排）</option>
+            <option value="160">額外產生 160 筆模擬報名資料</option>
+            <option value="300" selected>額外產生 300 筆模擬報名資料（推薦壓測）</option>
+            <option value="500">額外產生 500 筆模擬報名資料（大型壓測）</option>
+            <option value="800">額外產生 800 筆模擬報名資料（極限壓測）</option>
           </select>
           <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.9rem; font-weight:700; color:#1e3a8a; cursor:pointer;">
             <input type="checkbox" id="seedIncludeDeployer" checked style="width:17px; height:17px; accent-color:#2563eb;">
-            同時加入 2 筆使用部署者本人信箱的實測生（可實際收錄取信＋測二階段手寫簽名）
+            同時加入 2 筆使用部署者本人信箱的實測生（半天＋全天各 1 筆）
           </label>
+        </div>
+        <div style="margin: 12px 0 14px; padding: 12px 14px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;">
+          <label for="seedExtraEmails" style="display:block; font-weight:800; font-size:0.92rem; color:#0f172a; margin-bottom:6px;">
+            📧 額外指定「同事／審核者」實測信箱（選填，最多 20 組，換行或逗號分隔）
+          </label>
+          <textarea id="seedExtraEmails" rows="3" class="ctrl-input" style="width:100%; font-family:monospace; font-size:0.9rem; line-height:1.5; resize:vertical;" placeholder="可輸入其他老師或主任的 Email，每行一組或以逗號分隔，例如：&#10;director@fsjh.kh.edu.tw&#10;teacher@gmail.com"></textarea>
+          <div style="font-size:0.83rem; color:#475569; margin-top:6px; line-height:1.55;">
+            💡 每組指定信箱會自動建立 <strong>2 位實測生</strong>（<code>半天 AI 燈光畫</code> 免保險 ＋ <code>全天 M-Bot 無人機</code> 含午餐保險與手寫簽名）。<br>
+            🎯 若想讓同事 <strong>100% 保證正取</strong>並完整測試手機／電腦確認流程，建議上方選單改選<strong>「僅建立指定實測信箱（0 筆假資料）」</strong>再抽籤寄信；全部實測資料皆自動標記 <code>[測試資料]</code>，正式上線前一鍵即可完整清除。
+          </div>
         </div>
         <div class="action-bar">
           <button type="button" class="btn btn-success" id="btnSeedTest" onclick="runSeedTestData()">🧪 一鍵產生模擬測試報名資料</button>
@@ -1420,18 +1432,37 @@
     }
 
     async function runSeedTestData() {
-      const count = Number(document.getElementById('seedCountSelect').value || 160);
+      const countVal = document.getElementById('seedCountSelect').value;
+      const count = countVal === '0' ? 0 : Number(countVal || 0);
       const includeDeployer = document.getElementById('seedIncludeDeployer').checked;
-      if (!confirm(`確定要寫入 ${count} 筆模擬測試報名資料嗎？\n（均標記 [測試資料] 與 @test.invalid，絕不會寄信給陌生人，隨時可一鍵清除！）`)) return;
+      const extraEmailsRaw = (document.getElementById('seedExtraEmails').value || '').trim();
+      const extraList = extraEmailsRaw ? extraEmailsRaw.split(/[\s,;、，]+/).filter(Boolean) : [];
+
+      if (count === 0 && !includeDeployer && extraList.length === 0) {
+        showBoxMsg('testToolMsgBox', 'error', '⚠️ 請至少勾選「部署者本人信箱」、輸入至少 1 組「額外指定實測信箱」，或選擇大於 0 的模擬筆數！');
+        return;
+      }
+
+      // 記住上次輸入的測試同事信箱，方便清除重測時不用重打
+      try { localStorage.setItem('fsjh_camp_extra_test_emails', extraEmailsRaw); } catch (_) {}
+
+      const summaryLines = [];
+      if (includeDeployer) summaryLines.push('• 部署者本人信箱：2 筆（半天＋全天各 1 筆）');
+      if (extraList.length > 0) summaryLines.push(`• 額外指定實測信箱 ${extraList.length} 組：${extraList.length * 2} 筆（每人半天＋全天各 1 筆，抽籤寄信後會真實寄到這些信箱）`);
+      if (count > 0) summaryLines.push(`• 大量壓測假資料：${count} 筆（@test.invalid，絕不會寄信）`);
+
+      if (!confirm(`確定要寫入以下測試報名資料嗎？\n\n${summaryLines.join('\n')}\n\n（所有資料皆標記 [測試資料]，隨時可一鍵清除！）`)) return;
+
       const btn = document.getElementById('btnSeedTest');
       btn.disabled = true;
-      showBoxMsg('testToolMsgBox', 'warn', `⏳ 正在批次寫入 ${count} 筆模擬測試資料…`);
+      showBoxMsg('testToolMsgBox', 'warn', '⏳ 正在批次寫入測試報名資料，請稍候…');
       try {
         const res = await callGas({
           action: 'adminSeedTestData',
           adminToken: adminToken,
           count: count,
-          includeDeployerSample: includeDeployer
+          includeDeployerSample: includeDeployer,
+          extraTestEmails: extraEmailsRaw
         });
         if (res.status === 'ok') {
           showBoxMsg('testToolMsgBox', 'info', '✅ ' + res.message);
@@ -2292,6 +2323,11 @@
     window.addEventListener('DOMContentLoaded', () => {
       startLiveClock();
       updateStageModeUI();
+      try {
+        const savedExtraEmails = localStorage.getItem('fsjh_camp_extra_test_emails');
+        const extraEl = document.getElementById('seedExtraEmails');
+        if (savedExtraEmails && extraEl) extraEl.value = savedExtraEmails;
+      } catch (_) {}
       if (adminToken) {
         enterAdminApp();
       }
