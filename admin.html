@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-16 20:58 -->
+<!-- 修訂日期時間：2026-12-16 21:35 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -1553,22 +1553,48 @@
       }
     }
 
-    // ========== 批次行政按鈕 ==========
+    // ========== 批次行政按鈕（自動分批寄信＋即時進度條，數百封永不卡死） ==========
     async function runSendLotteryEmails() {
-      if (!confirm('確定要一鍵寄發所有尚未寄出的抽籤結果通知信嗎？\n（正取者將自動設定「2 天回覆期限」並附上專屬回報連結）')) return;
+      if (!confirm('確定要一鍵寄發所有尚未寄出的抽籤結果通知信嗎？\n（系統會自動分批高速寄送並即時回報進度，模擬測試信箱 @test.invalid 將自動略過不耗額度）')) return;
       const btn = document.getElementById('btnSendEmails');
       btn.disabled = true;
-      showDashMsg('warn', '⏳ 正在批次寄發通知信，請勿關閉視窗…');
+
+      let totalAdmitted = 0;
+      let totalNotAdmitted = 0;
+      let totalSkippedMock = 0;
+      let totalFailed = 0;
+      let lastDeadline = '';
+      let chunkNum = 0;
+      let stoppedByQuota = false;
+
+      showDashMsg('warn', '⏳ 正在啟動第 1 批高速寄信，請勿關閉視窗…');
       try {
-        const res = await callGas({ action: 'adminSendLotteryEmails', adminToken: adminToken });
-        if (res.status === 'ok') {
-          showDashMsg('info', `✅ 寄信完成！錄取確認信 ${res.sentAdmitted} 封、備取通知 ${res.sentNotAdmitted} 封（略過已寄 ${res.alreadySent} 封，失敗 ${res.failedCount} 封；回覆期限：${res.replyDeadlineDisplay} 止）。`);
-          await refreshDashboard();
-        } else {
-          showDashMsg('error', '⚠️ ' + (res.message || '寄送失敗'));
+        while (true) {
+          chunkNum++;
+          const res = await callGas({ action: 'adminSendLotteryEmails', adminToken: adminToken });
+          if (res.status !== 'ok') {
+            showDashMsg('error', '⚠️ ' + (res.message || '寄送失敗'));
+            break;
+          }
+          totalAdmitted += Number(res.sentAdmitted || 0);
+          totalNotAdmitted += Number(res.sentNotAdmitted || 0);
+          totalSkippedMock += Number(res.skippedMock || 0);
+          totalFailed += Number(res.failedCount || 0);
+          if (res.replyDeadlineDisplay) lastDeadline = res.replyDeadlineDisplay;
+          if (res.quotaStopped) stoppedByQuota = true;
+
+          const mockNote = totalSkippedMock > 0 ? `、模擬信箱略過 ${totalSkippedMock} 筆` : '';
+          if (res.hasMore && !res.quotaStopped) {
+            showDashMsg('warn', `⏳ 分批寄信中（第 ${chunkNum} 批完成）：累計已寄正取 ${totalAdmitted} 封、備取 ${totalNotAdmitted} 封${mockNote}，尚餘 ${res.remainingPending} 筆，自動接續下一批…`);
+          } else {
+            const quotaWarn = stoppedByQuota ? ' ⚠️ 今日 Google 寄信額度已滿，明日可再按一次接續未寄名單！' : '';
+            showDashMsg('info', `✅ 批次寄信全部完成！實際寄出：錄取確認信 ${totalAdmitted} 封、備取通知 ${totalNotAdmitted} 封${mockNote}（失敗 ${totalFailed} 封；正取回覆期限：${lastDeadline} 止）。${quotaWarn}`);
+            await refreshDashboard();
+            break;
+          }
         }
       } catch (err) {
-        showDashMsg('error', '⚠️ 網路異常，請重新整理確認寄送進度。');
+        showDashMsg('error', `⚠️ 第 ${chunkNum} 批網路連線異常（先前已完成正取 ${totalAdmitted} 封、備取 ${totalNotAdmitted} 封並已存檔），重整後再按一次即可從未寄名單無縫接續！`);
       }
       btn.disabled = false;
     }
