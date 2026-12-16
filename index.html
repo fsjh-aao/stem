@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-16 20:48 -->
+<!-- 修訂日期時間：2026-12-16 22:06 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
@@ -2008,7 +2008,12 @@
       }
 
       .content-body {
-        padding: 18px 14px 28px;
+        padding: 14px 10px 24px;
+      }
+
+      .camp-wrapper {
+        border-radius: 18px;
+        border-width: 2px;
       }
 
       .hero-title {
@@ -2103,7 +2108,31 @@
       }
 
       .form-section {
-        padding: 18px 14px 22px;
+        padding: 16px 12px 20px;
+        border-radius: 18px;
+      }
+
+      .form-input,
+      .form-textarea,
+      select.form-input {
+        font-size: 16px;
+        min-height: 46px;
+      }
+
+      input[type="date"].form-input {
+        min-height: 46px;
+        line-height: 1.4;
+      }
+
+      .radio-box,
+      .decision-box {
+        min-height: 46px;
+      }
+
+      .submit-btn {
+        max-width: 100%;
+        font-size: 1.12rem;
+        padding: 13px 18px;
       }
 
       .form-header-bar {
@@ -2371,13 +2400,16 @@
       display: block;
       width: 100%;
       max-width: 480px;
-      height: 160px;
+      aspect-ratio: 3 / 1;
+      height: auto;
       margin: 0 auto;
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
       border-radius: 12px;
       cursor: crosshair;
       touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     .confirm-halfday-note {
@@ -2402,6 +2434,94 @@
       font-weight: 700;
       color: #3730a3;
       text-align: center;
+    }
+
+    /* 二階段確認頁手機版覆寫（置於元件樣式之後確保 100% 生效） */
+    @media (max-width: 768px) {
+      .confirm-card {
+        padding: 16px 12px 20px;
+        border-radius: 18px;
+      }
+
+      .confirm-student-banner {
+        padding: 13px 14px;
+        border-radius: 14px;
+      }
+
+      .confirm-student-title {
+        font-size: 1.15rem;
+        line-height: 1.4;
+      }
+
+      .confirm-camp-pill {
+        font-size: 0.92rem;
+        padding: 5px 11px;
+        line-height: 1.45;
+      }
+
+      .confirm-deadline-bar {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+      }
+
+      .confirm-section-block {
+        padding: 13px 12px;
+        border-radius: 14px;
+      }
+
+      .confirm-section-title {
+        font-size: 1.02rem;
+        flex-wrap: wrap;
+      }
+
+      .decision-grid,
+      .lunch-radios,
+      .confirm-two-col {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .decision-box {
+        padding: 12px 14px;
+        font-size: 1.02rem;
+      }
+
+      .consent-box {
+        padding: 11px 12px;
+        font-size: 0.9rem;
+      }
+
+      .consent-box input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+      }
+
+      .sig-pad-wrap {
+        padding: 8px;
+      }
+
+      .sig-pad-toolbar {
+        font-size: 0.84rem;
+      }
+
+      .sig-clear-btn {
+        padding: 6px 13px;
+      }
+
+      .camp-select-box {
+        padding: 12px;
+      }
+
+      .camp-check-card {
+        padding: 10px 12px;
+      }
+
+      .form-schedule-strip {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.88rem;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -2564,7 +2684,7 @@
                     </div>
                     <div class="form-group">
                       <label class="form-label" for="confirmNationalId">學生身分證字號 <span class="req-star">*</span></label>
-                      <input type="text" id="confirmNationalId" class="form-input" placeholder="例如：E123456789" maxlength="10" style="text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800;" oninput="handleConfirmIdInput()">
+                      <input type="text" id="confirmNationalId" class="form-input" placeholder="例如：E123456789" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800;" oninput="handleConfirmIdInput()">
                       <div class="id-check-hint" id="confirmIdHint"></div>
                     </div>
                   </div>
@@ -2674,7 +2794,7 @@
                       class="label-sub">（錄取通知信箱）</span></label>
                   <div class="email-otp-row">
                     <input type="email" id="email" class="form-input" placeholder="例如：parent@example.com"
-                      maxlength="100" oninput="handleEmailInputChange()" required>
+                      maxlength="100" autocomplete="email" autocapitalize="off" spellcheck="false" oninput="handleEmailInputChange()" required>
                     <button type="button" class="otp-send-btn" id="sendOtpBtn" onclick="requestEmailOtp()">📩
                       寄送驗證碼</button>
                   </div>
@@ -2803,7 +2923,7 @@
             <div class="form-group col-3">
               <label class="form-label" for="phone">家長聯絡手機 <span class="req-star">*</span> <span
                   class="label-sub">（緊急聯繫用）</span></label>
-              <input type="tel" id="phone" class="form-input" placeholder="10 碼手機，如：0912345678" pattern="^09\d{8}$"
+              <input type="tel" id="phone" class="form-input" placeholder="10 碼手機，如：0912345678" inputmode="numeric" pattern="^09\d{8}$"
                 maxlength="10" required>
             </div>
 
@@ -4000,6 +4120,10 @@
           y: (e.clientY - rect.top) * scaleY
         };
       };
+
+      // 防止 iOS Safari 與 LINE 內建瀏覽器在手指簽名時誤觸整頁上下捲動
+      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false });
 
       canvas.addEventListener('pointerdown', (e) => {
         e.preventDefault();
