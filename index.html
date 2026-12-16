@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-15 23:40 -->
+<!-- 修訂日期時間：2026-12-16 19:58 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
@@ -2142,6 +2142,266 @@
       .otp-send-btn {
         padding: 11px 14px;
       }
+
+      .decision-grid,
+      .lunch-radios,
+      .confirm-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 二階段錄取報到確認與手寫簽名板 */
+    .confirm-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .confirm-card {
+      background: #ffffff;
+      border-radius: 22px;
+      border: 2.5px solid #93c5fd;
+      box-shadow: 0 8px 0 #dbeafe;
+      padding: 22px 26px 26px;
+    }
+
+    .confirm-student-banner {
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 2px solid #6ee7b7;
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .confirm-student-title {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+
+    .confirm-camp-pill {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 5px 14px;
+      font-weight: 900;
+      font-size: 1rem;
+      margin: 4px 0 8px;
+    }
+
+    .confirm-meta-lines {
+      font-size: 0.94rem;
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    .confirm-deadline-bar {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #92400e;
+      line-height: 1.55;
+    }
+
+    .confirm-section-block {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .confirm-section-title {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #1e293b;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .decision-option {
+      cursor: pointer;
+      position: relative;
+    }
+
+    .decision-option input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .decision-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.08rem;
+      color: #334155;
+      transition: all 0.2s ease;
+    }
+
+    .decision-box small {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .decision-option input[value="confirm"]:checked + .decision-box {
+      background: #f0fdf4;
+      border-color: #16a34a;
+      color: #15803d;
+      box-shadow: 0 4px 0 #bbf7d0;
+    }
+
+    .decision-option input[value="decline"]:checked + .decision-box {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #b91c1c;
+      box-shadow: 0 4px 0 #fecaca;
+    }
+
+    .lunch-radios {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .confirm-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 16px;
+    }
+
+    .id-check-hint {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 5px;
+      min-height: 1.3em;
+    }
+
+    .id-check-hint.ok { color: #15803d; }
+    .id-check-hint.err { color: #dc2626; }
+
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 12px 0 14px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #78350f;
+      line-height: 1.6;
+    }
+
+    .consent-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    .sig-pad-wrap {
+      background: #ffffff;
+      border: 2px dashed #60a5fa;
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .sig-pad-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .sig-clear-btn {
+      cursor: pointer;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .sig-clear-btn:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+
+    .sig-canvas {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      height: 160px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .confirm-halfday-note {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #166534;
+      line-height: 1.6;
+    }
+
+    .confirm-demo-banner {
+      background: #eef2ff;
+      border: 1.5px dashed #818cf8;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #3730a3;
+      text-align: center;
     }
   </style>
 </head>
@@ -2179,11 +2439,15 @@
       </div>
 
       <h1 class="hero-title"><span class="glow-bulb">✨</span> 116 年寒假科技體驗營：AI 光影畫 × 自走車 × 足球無人機</h1>
-      <div class="hero-subtitle">全程免費！四大精彩梯次・開放登記至 1/7 止・1/8 抽籤錄取</div>
+      <div class="hero-subtitle">全程免費！四大精彩梯次・開放登記至 12/27 止・12/28 抽籤錄取</div>
 
       <!-- 快速切換分頁：依主題分開說明，切換迅速不冗長（抽籤公布後自動顯示錄取名單） -->
       <div>
         <div class="hero-tabs" role="tablist" aria-label="頁面快速切換">
+          <button type="button" class="hero-tab-btn" id="tabBtnConfirm" role="tab" aria-selected="false"
+            aria-controls="tabConfirm" onclick="switchTab('confirm')" style="display: none;">
+            ✅ 錄取確認回報
+          </button>
           <button type="button" class="hero-tab-btn" id="tabBtnResults" role="tab" aria-selected="false"
             aria-controls="tabResults" onclick="switchTab('results')" style="display: none;">
             🎉 錄取名單
@@ -2205,6 +2469,148 @@
     </div>
 
     <div class="content-body">
+      <!-- 分頁零之二：二階段錄取確認與保險／午餐／法定代理人簽名回報（由錄取通知信專屬連結進入） -->
+      <div id="tabConfirm" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnConfirm">
+        <div class="confirm-wrapper">
+          <div class="confirm-card">
+            <div class="form-header-bar">
+              <div class="form-header-title">✅ 錄取參與確認與資料回填</div>
+              <div class="quota-badge" id="confirmStatusBadge">⏳ 讀取中…</div>
+            </div>
+
+            <div id="confirmDemoBanner" class="confirm-demo-banner" style="display: none;">
+              🔧 目前為預覽測試模式（送出不會寫入正式試算表），方便檢視全天／半天回報介面與手寫簽名板效果。
+            </div>
+
+            <div id="confirmLoadingBox" style="text-align: center; padding: 34px 16px; color: #475569; font-weight: 700;">
+              ⏳ 正在讀取您的專屬錄取資料，請稍候…
+            </div>
+
+            <div id="confirmErrorPanel" class="status-panel closed" style="display: none;">
+              <h3 id="confirmErrorTitle">無法載入錄取資料</h3>
+              <p id="confirmErrorMessage"></p>
+            </div>
+
+            <div id="confirmDonePanel" class="status-panel success" style="display: none;">
+              <h3 id="confirmDoneTitle"></h3>
+              <p id="confirmDoneMessage"></p>
+              <div id="confirmEditAgainWrap" style="margin-top: 16px; display: none;">
+                <button type="button" class="secondary-switch-btn" onclick="reopenConfirmFormForEdit()">✏️ 於期限內修改回報資料</button>
+              </div>
+            </div>
+
+            <form id="confirmForm" style="display: none;" onsubmit="submitConfirmForm(event)">
+              <div class="confirm-student-banner">
+                <div class="confirm-student-title" id="confirmStudentHeading"></div>
+                <div class="confirm-camp-pill" id="confirmCampLabel"></div>
+                <div class="confirm-meta-lines" id="confirmCampMeta"></div>
+              </div>
+
+              <div class="confirm-deadline-bar" id="confirmDeadlineBar"></div>
+
+              <!-- 步驟 A：選擇參加或放棄 -->
+              <div class="confirm-section-block">
+                <div class="confirm-section-title">1️⃣ 請選擇是否確定參加本次營隊 <span class="req-star">*</span></div>
+                <div class="decision-grid">
+                  <label class="decision-option">
+                    <input type="radio" name="confirmDecision" value="confirm" onchange="handleConfirmDecisionChange()" required>
+                    <div class="decision-box">
+                      ✅ 確定參加
+                      <small>保留錄取資格並填寫下方確認資料</small>
+                    </div>
+                  </label>
+                  <label class="decision-option">
+                    <input type="radio" name="confirmDecision" value="decline" onchange="handleConfirmDecisionChange()" required>
+                    <div class="decision-box">
+                      ❌ 放棄名額
+                      <small>不克參加，釋出名額給備取同學</small>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 確定參加時才展開的資料區 -->
+              <div id="confirmAttendDetails" style="display: none;">
+                <div id="confirmHalfDayNote" class="confirm-halfday-note" style="display: none;">
+                  📌 本梯次（AI 魔法光影師）為校內半天體驗營，<strong>免填保險與午餐資料</strong>，僅需完成下方法定代理人同意勾選與手寫簽名即可完成報到確認！
+                </div>
+
+                <!-- 午餐調查（僅全天梯次顯示） -->
+                <div id="confirmLunchBlock" class="confirm-section-block" style="display: none;">
+                  <div class="confirm-section-title">2️⃣ 🍱 午餐餐食調查 <span class="req-star">*</span></div>
+                  <div class="lunch-radios">
+                    <label class="radio-option">
+                      <input type="radio" name="confirmLunch" value="葷食">
+                      <div class="radio-box">🍖 葷食</div>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="confirmLunch" value="素食">
+                      <div class="radio-box">🥬 素食</div>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="confirmLunch" value="自理（免訂餐）">
+                      <div class="radio-box">🥡 自理（免訂餐）</div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- 保險資料（僅全天外出參訪梯次顯示） -->
+                <div id="confirmInsuranceBlock" class="confirm-section-block" style="display: none;">
+                  <div class="confirm-section-title">3️⃣ 🛡️ 學生投保資料 <span class="label-sub">（僅供本次外出參訪辦理團體旅遊平安保險使用）</span></div>
+                  <div class="confirm-two-col">
+                    <div class="form-group">
+                      <label class="form-label" for="confirmDob">學生出生年月日 <span class="req-star">*</span></label>
+                      <input type="date" id="confirmDob" class="form-input" min="2008-01-01" max="2022-12-31">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="confirmNationalId">學生身分證字號 <span class="req-star">*</span></label>
+                      <input type="text" id="confirmNationalId" class="form-input" placeholder="例如：E123456789" maxlength="10" style="text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800;" oninput="handleConfirmIdInput()">
+                      <div class="id-check-hint" id="confirmIdHint"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 法定代理人同意與電子手寫簽名 -->
+                <div class="confirm-section-block">
+                  <div class="confirm-section-title" id="confirmGuardianStepTitle">4️⃣ ✍️ 法定代理人同意與手寫簽名 <span class="req-star">*</span></div>
+                  <div class="confirm-two-col">
+                    <div class="form-group">
+                      <label class="form-label" for="confirmGuardianName">法定代理人姓名 <span class="req-star">*</span></label>
+                      <input type="text" id="confirmGuardianName" class="form-input" placeholder="法定代理人中文全名" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="confirmGuardianRelation">與學生之關係 <span class="req-star">*</span></label>
+                      <select id="confirmGuardianRelation" class="form-input">
+                        <option value="父">父親</option>
+                        <option value="母">母親</option>
+                        <option value="監護人">其他法定監護人</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <label class="consent-box">
+                    <input type="checkbox" id="confirmConsentCheck">
+                    <span id="confirmConsentText">本人為上述學生之法定代理人，同意學生參加本次福山國中寒假科技體驗營活動，並已詳閱相關行前規定。</span>
+                  </label>
+
+                  <div class="sig-pad-wrap">
+                    <div class="sig-pad-toolbar">
+                      <span>✍️ 請法定代理人於下方框內以手指或滑鼠親筆簽名 <span class="req-star">*</span></span>
+                      <button type="button" class="sig-clear-btn" onclick="clearSignaturePad()">🗑️ 清除重簽</button>
+                    </div>
+                    <canvas id="signatureCanvas" class="sig-canvas" width="480" height="160"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <div class="submit-wrap" style="margin-top: 14px;">
+                <button type="submit" class="submit-btn" id="confirmSubmitBtn">✨ 送出錄取確認回覆 ✨</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
       <!-- 分頁零：抽籤錄取名單公告（管理員公布後自動顯示） -->
       <div id="tabResults" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnResults">
         <div class="results-wrapper">
@@ -2223,8 +2629,8 @@
         <div class="lottery-banner">
           <div class="lottery-icon">🎲</div>
           <div class="lottery-text">
-            <h4>四大梯次全程免費！開放登記至 1/7 止，1/8 抽籤錄取（每人最多錄取 1 梯次）！</h4>
-            <p>線上登記報名即日起至 <strong>116 年 1 月 7 日（四）23:59</strong> 止，不設登記上限，同一位學生可自由複選多個梯次以增加中籤機會；<strong>為讓更多同學參與，每位學生最多僅會錄取 <span class="highlight-num">1 個梯次</span></strong>。將於 <strong>116 年 1 月 8 日（五）</strong>隨機抽籤（AI 燈光畫 15 人、1/25 40 人、1/26 30 人、1/27 30 人；國小六年級優先，尚有餘額再開放其他年級），結果以 Email 通知並公布於本網頁。</p>
+            <h4>四大梯次全程免費！開放登記至 12/27 止，12/28 抽籤錄取（每人最多錄取 1 梯次）！</h4>
+            <p>線上登記報名即日起至 <strong>115 年 12 月 27 日（日）23:59</strong> 止，不設登記上限，同一位學生可自由複選多個梯次以增加中籤機會；<strong>為讓更多同學參與，每位學生最多僅會錄取 <span class="highlight-num">1 個梯次</span></strong>。將於 <strong>115 年 12 月 28 日（一）</strong>隨機抽籤（AI 燈光畫 15 人、1/25 40 人、1/26 30 人、1/27 30 人；國小六年級優先，尚有餘額再開放其他年級）。<strong>錄取者須於通知信寄出後 2 天內透過專屬連結完成確認（全天梯次一併填寫保險與午餐），逾期未回覆視同放棄並依序遞補！</strong></p>
           </div>
         </div>
 
@@ -2509,7 +2915,7 @@
             </div>
             <div class="intro-cta-row">
               <button type="button" class="quick-reg-btn" onclick="selectCampAndGoForm('ai_lightbox')">📝 登記 AI 魔法光影師 →</button>
-              <span class="info-quota-pill" id="infoCount_ai_lightbox">📌 開放登記至 1/7 止（錄取 15 名）</span>
+              <span class="info-quota-pill" id="infoCount_ai_lightbox">📌 開放登記至 12/27 止（錄取 15 名）</span>
             </div>
           </div>
         </div>
@@ -2639,7 +3045,7 @@
               <div class="info-icon">🎲</div>
               <div>
                 <div class="info-label">登記截止與抽籤</div>
-                <div class="info-value">1/7（四）23:59 止・1/8（五）抽籤錄取 15 名（每人最多錄取 1 梯次，Email 通知並公布網頁）</div>
+                <div class="info-value">12/27（日）23:59 止・12/28（一）抽籤錄取 15 名（每人最多 1 梯；錄取須於 2 天內回覆確認，逾期遞補）</div>
               </div>
             </div>
 
@@ -2834,7 +3240,7 @@
               <div class="info-icon">🎲</div>
               <div>
                 <div class="info-label">登記截止與抽籤</div>
-                <div class="info-value">1/7（四）23:59 止・1/8（五）抽籤錄取（40／30／30 名；每人最多僅錄取 1 梯次，Email 通知並公布網頁）</div>
+                <div class="info-value">12/27（日）23:59 止・12/28（一）抽籤錄取（40／30／30 名；錄取須於 2 天內回填保險與午餐確認，逾期遞補）</div>
               </div>
             </div>
 
@@ -2875,13 +3281,26 @@
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyJAy7iW3Uca5ga8yKtkT_zrT4ux2sVVzPMHPDBFH4oKohjB2r08h37hA5xsEqzpdGD/exec';
     // 前端預設截止時間（與 GAS 的 REG_END_TIME 同步；實際仍以後端回傳與 Google 伺服器時間為準）
-    const DEFAULT_REG_END_TIME = '2027-01-07T23:59:59+08:00';
+    const DEFAULT_REG_END_TIME = '2026-12-27T23:59:59+08:00';
     let otpCooldownTimer = null;
     let deadlineTimer = null;
     let verifiedEmail = '';
     let verifiedOtpCode = '';
     let lastInvalidOtpPair = '';
     let otpVerifySeq = 0;
+    let currentConfirmToken = '';
+    let currentConfirmData = null;
+    let sigCanvasCtx = null;
+    let sigIsDrawing = false;
+    let sigStrokeCount = 0;
+
+    function getConfirmTokenFromUrl() {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get('confirm')) return qs.get('confirm').trim();
+      const hash = window.location.hash || '';
+      const m = hash.match(/token=([^&]+)/i);
+      return m ? decodeURIComponent(m[1]).trim() : '';
+    }
 
     function escapeHtml(str) {
       return String(str || '')
@@ -2892,8 +3311,18 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 頁面載入時預設顯示「AI 魔法光影師」（支援 #tech / #form 網址快捷切換），並向 GAS 查詢各梯次登記狀態
+    // 頁面載入時檢查是否為二階段錄取確認連結（?confirm=TOKEN），否則預設顯示「AI 魔法光影師」
     window.addEventListener('DOMContentLoaded', () => {
+      initSignaturePad();
+      const confirmToken = getConfirmTokenFromUrl();
+      if (confirmToken) {
+        const btn = document.getElementById('tabBtnConfirm');
+        if (btn) btn.style.display = 'inline-flex';
+        switchTab('confirm');
+        loadConfirmPage(confirmToken);
+        checkQuotaStatus(true);
+        return;
+      }
       const h = window.location.hash;
       if (h === '#form') {
         switchTab('form');
@@ -2902,7 +3331,7 @@
       } else {
         switchTab('ai');
       }
-      checkQuotaStatus();
+      checkQuotaStatus(false);
     });
 
     function syncInfoQuotaPill(text, isFullOrClosed) {
@@ -2912,9 +3341,10 @@
       pill.classList.toggle('full', Boolean(isFullOrClosed));
     }
 
-    // 快速分頁切換：錄取名單 / AI 魔法光影師 / 自走車＆無人機 / 報名表單
+    // 快速分頁切換：錄取確認 / 錄取名單 / AI 魔法光影師 / 自走車＆無人機 / 報名表單
     function switchTab(tabName, scrollToTop) {
       const panels = {
+        confirm: { panel: 'tabConfirm', btn: 'tabBtnConfirm' },
         results: { panel: 'tabResults', btn: 'tabBtnResults' },
         ai: { panel: 'tabAi', btn: 'tabBtnAi' },
         tech: { panel: 'tabTech', btn: 'tabBtnTech' },
@@ -3005,16 +3435,16 @@
 
       syncInfoQuotaPill('🎉 四大梯次錄取名單已公布', false);
 
-      // 若使用者沒有指定 #ai / #tech / #form，自動切換顯示「🎉 錄取名單」
-      if (!['#ai', '#tech', '#form'].includes(window.location.hash)) {
+      // 若使用者沒有指定 #ai / #tech / #form 或錄取確認連結，自動切換顯示「🎉 錄取名單」
+      if (!getConfirmTokenFromUrl() && !['#ai', '#tech', '#form'].includes(window.location.hash)) {
         switchTab('results');
       }
     }
 
-    async function checkQuotaStatus() {
+    async function checkQuotaStatus(skipAutoSwitchResults) {
       const badge = document.getElementById('quotaBadge');
       if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes('請在這裡貼上')) {
-        badge.textContent = '📌 開放登記至 1/7 止（1/8 統一抽籤）';
+        badge.textContent = '📌 開放登記至 12/27 止（12/28 統一抽籤）';
         startDeadlineWatcher(null, '', DEFAULT_REG_END_TIME);
         return;
       }
@@ -3040,17 +3470,19 @@
           badge.classList.remove('full');
           document.getElementById('campRegForm').style.display = '';
           document.getElementById('statusPanel').className = 'status-panel';
-          const statusText = `🔥 四梯次累計已登記 ${data.currentCount} 人次（1/7 截止・1/8 抽籤）`;
+          const statusText = `🔥 四梯次累計已登記 ${data.currentCount} 人次（12/27 截止・12/28 抽籤）`;
           badge.textContent = statusText;
           syncInfoQuotaPill(statusText, false);
           startDeadlineWatcher(data.serverNow, effectiveStart, effectiveEnd);
         }
 
-        if (data.publishedResults) {
+        if (data.publishedResults && !skipAutoSwitchResults) {
+          renderPublishedResults(data.publishedResults);
+        } else if (data.publishedResults) {
           renderPublishedResults(data.publishedResults);
         }
       } catch (e) {
-        badge.textContent = '📌 開放登記至 1/7 止（1/8 統一抽籤）';
+        badge.textContent = '📌 開放登記至 12/27 止（12/28 統一抽籤）';
         startDeadlineWatcher(null, '', DEFAULT_REG_END_TIME);
       }
     }
@@ -3077,7 +3509,7 @@
             deadlineTimer = null;
           }
           showClosedState(
-            '線上登記報名已於 116 年 1 月 7 日（四）截止，將於 1 月 8 日（五）進行抽籤，錄取名單將以 Email 通知並公布於本網頁，感謝您的關注！',
+            '線上登記報名已於 115 年 12 月 27 日（日）23:59 截止，將於 12 月 28 日（一）進行抽籤，錄取名單將以 Email 通知並公布於本網頁，感謝您的關注！',
             'ended'
           );
           return true;
@@ -3115,7 +3547,7 @@
       form.style.display = 'none';
       panel.className = 'status-panel closed';
       title.textContent = reason === 'not_started' ? '線上登記報名尚未開放' : '線上登記報名時間已截止';
-      msg.textContent = message || '線上登記報名時間已截止，將於 116 年 1 月 8 日（五）進行抽籤，錄取名單將以 Email 通知並公布於本網頁，如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。';
+      msg.textContent = message || '線上登記報名時間已截止，將於 115 年 12 月 28 日（一）進行抽籤，錄取名單將以 Email 通知並公布於本網頁，如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。';
     }
 
     function showFullState(current, max) {
@@ -3132,7 +3564,7 @@
       form.style.display = 'none';
       panel.className = 'status-panel full';
       title.textContent = `感謝大家的熱情支持！本營隊登記報名人數已達 ${max} 人上限`;
-      msg.innerHTML = `目前已停止受理線上登記報名。<br>將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>隨機抽籤錄取</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。`;
+      msg.innerHTML = `目前已停止受理線上登記報名。<br>將於 <strong>115 年 12 月 28 日（一）</strong>進行<strong>隨機抽籤錄取</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。`;
     }
 
     function showOtpFeedback(type, text) {
@@ -3453,8 +3885,8 @@
           badge.textContent = `✅ 已完成登記報名（四梯次累計 ${resData.currentCount} 人次）`;
           form.style.display = 'none';
           panel.className = 'status-panel success';
-          title.textContent = '📋 已完成登記報名！（尚待 1/8 抽籤通知）';
-          msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<div style="background:#ffffff; border:1.5px solid #86efac; border-radius:14px; padding:12px 16px; margin:12px auto; max-width:560px; text-align:left;">${registeredHtml}${skippedHtml}</div>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>116 年 1 月 7 日（四）23:59</strong> 止，將於 <strong>116 年 1 月 8 日（五）</strong>進行<strong>隨機抽籤</strong>（國小六年級優先，<strong>每位學生最多僅會錄取 1 個梯次</strong>），抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。`;
+          title.textContent = '📋 已完成登記報名！（尚待 12/28 抽籤通知）';
+          msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<div style="background:#ffffff; border:1.5px solid #86efac; border-radius:14px; padding:12px 16px; margin:12px auto; max-width:560px; text-align:left;">${registeredHtml}${skippedHtml}</div>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>115 年 12 月 27 日（日）23:59</strong> 止，將於 <strong>115 年 12 月 28 日（一）</strong>進行<strong>隨機抽籤</strong>（國小六年級優先，<strong>每位學生最多僅會錄取 1 個梯次</strong>）。錄取者請務必於通知信寄出後 <strong>2 天內</strong>透過專屬連結回覆確認，逾期未回覆視同放棄並依序遞補。<br>如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。`;
           panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else if (resData.status === 'full') {
           showFullState(resData.currentCount, resData.maxApplicants);
@@ -3484,6 +3916,437 @@
         alert('網路連線異常，請確認網路狀態後再試一次！');
         submitBtn.disabled = false;
         submitBtn.textContent = '✨ 確認送出登記報名 ✨';
+      }
+    }
+
+    // ========== 二階段錄取報到確認、台灣身分證驗證與手寫簽名板 ==========
+    function isValidTaiwanIdFront(rawId) {
+      const id = String(rawId || '').trim().toUpperCase();
+      if (!/^[A-Z][1289]\d{8}$/.test(id)) return false;
+      const letterMap = {
+        A: 10, B: 11, C: 12, D: 13, E: 14, F: 15, G: 16, H: 17, I: 34,
+        J: 18, K: 19, L: 20, M: 21, N: 22, O: 35, P: 23, Q: 24, R: 25,
+        S: 26, T: 27, U: 28, V: 29, W: 32, X: 30, Y: 31, Z: 33
+      };
+      const code = letterMap[id.charAt(0)];
+      if (!code) return false;
+      const digits = [Math.floor(code / 10), code % 10];
+      for (let i = 1; i < 10; i++) digits.push(Number(id.charAt(i)));
+      const weights = [1, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1];
+      let sum = 0;
+      for (let i = 0; i < weights.length; i++) sum += digits[i] * weights[i];
+      return sum % 10 === 0;
+    }
+
+    function handleConfirmIdInput() {
+      const input = document.getElementById('confirmNationalId');
+      const hint = document.getElementById('confirmIdHint');
+      if (!input || !hint) return;
+      const cleaned = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+      if (input.value !== cleaned) input.value = cleaned;
+
+      if (!cleaned) {
+        hint.className = 'id-check-hint';
+        hint.textContent = '';
+      } else if (cleaned.length < 10) {
+        hint.className = 'id-check-hint';
+        hint.textContent = `已輸入 ${cleaned.length} / 10 碼（英文大寫開頭＋9 碼數字）`;
+      } else if (isValidTaiwanIdFront(cleaned)) {
+        hint.className = 'id-check-hint ok';
+        hint.textContent = '✅ 身分證字號格式與檢查碼驗證通過';
+      } else {
+        hint.className = 'id-check-hint err';
+        hint.textContent = '⚠️ 身分證字號格式或檢查碼不正確，請再核對一次';
+      }
+    }
+
+    function initSignaturePad() {
+      const canvas = document.getElementById('signatureCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      sigCanvasCtx = ctx;
+      resetSignatureCanvasSurface();
+
+      const getPoint = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        return {
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY
+        };
+      };
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+        sigIsDrawing = true;
+        const pt = getPoint(e);
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!sigIsDrawing) return;
+        e.preventDefault();
+        const pt = getPoint(e);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        sigStrokeCount++;
+      });
+
+      const stopDraw = (e) => {
+        if (!sigIsDrawing) return;
+        sigIsDrawing = false;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      canvas.addEventListener('pointerup', stopDraw);
+      canvas.addEventListener('pointercancel', stopDraw);
+      canvas.addEventListener('pointerleave', stopDraw);
+    }
+
+    function resetSignatureCanvasSurface() {
+      const canvas = document.getElementById('signatureCanvas');
+      if (!canvas || !sigCanvasCtx) return;
+      sigCanvasCtx.fillStyle = '#ffffff';
+      sigCanvasCtx.fillRect(0, 0, canvas.width, canvas.height);
+      // 淡色簽名基準線
+      sigCanvasCtx.save();
+      sigCanvasCtx.strokeStyle = '#e2e8f0';
+      sigCanvasCtx.lineWidth = 1.5;
+      sigCanvasCtx.setLineDash([6, 6]);
+      sigCanvasCtx.beginPath();
+      sigCanvasCtx.moveTo(24, canvas.height - 28);
+      sigCanvasCtx.lineTo(canvas.width - 24, canvas.height - 28);
+      sigCanvasCtx.stroke();
+      sigCanvasCtx.restore();
+      sigStrokeCount = 0;
+    }
+
+    function clearSignaturePad() {
+      resetSignatureCanvasSurface();
+    }
+
+    function handleConfirmDecisionChange() {
+      const checked = document.querySelector('input[name="confirmDecision"]:checked');
+      const details = document.getElementById('confirmAttendDetails');
+      const submitBtn = document.getElementById('confirmSubmitBtn');
+      const isConfirm = Boolean(checked && checked.value === 'confirm');
+      if (details) details.style.display = isConfirm ? 'block' : 'none';
+      if (submitBtn) {
+        submitBtn.textContent = isConfirm
+          ? '✨ 確認參加並送出資料 ✨'
+          : '📩 確認放棄名額並釋出給備取';
+      }
+    }
+
+    function renderConfirmDataUI(data) {
+      currentConfirmData = data;
+      const loading = document.getElementById('confirmLoadingBox');
+      const errPanel = document.getElementById('confirmErrorPanel');
+      const donePanel = document.getElementById('confirmDonePanel');
+      const form = document.getElementById('confirmForm');
+      const badge = document.getElementById('confirmStatusBadge');
+
+      loading.style.display = 'none';
+      errPanel.style.display = 'none';
+      donePanel.style.display = 'none';
+      form.style.display = 'none';
+
+      const camp = data.camp || {};
+      const campContact = `(07) 350-1581 ${camp.contactExt || '分機 16'}`;
+
+      if (!data.isAdmitted) {
+        badge.classList.add('full');
+        badge.textContent = '⚠️ 名額已釋出';
+        errPanel.style.display = 'block';
+        document.getElementById('confirmErrorTitle').textContent = '此筆錄取資格已釋出或無效';
+        document.getElementById('confirmErrorMessage').innerHTML =
+          `目前狀態：<strong>${escapeHtml(data.admittedLabel || '已失效')}</strong>。<br>如有疑問請電洽福山國中教務處 ${escapeHtml(campContact)}。`;
+        return;
+      }
+
+      if (data.isExpired && String(data.confirmStatus || '').indexOf('確定參加') < 0) {
+        badge.classList.add('full');
+        badge.textContent = '⏰ 已超過回覆期限';
+        errPanel.style.display = 'block';
+        document.getElementById('confirmErrorTitle').textContent = '很抱歉，已超過本次回覆期限';
+        document.getElementById('confirmErrorMessage').innerHTML =
+          `本梯次回覆期限為 <strong>${escapeHtml(data.replyDeadlineDisplay || data.replyDeadline)}</strong>，逾期未回覆依規定視同放棄並由備取遞補。<br>如有特殊狀況請電洽福山國中教務處 ${escapeHtml(campContact)}。`;
+        return;
+      }
+
+      if (String(data.confirmStatus || '').indexOf('確定參加') >= 0) {
+        badge.classList.remove('full');
+        badge.textContent = '✅ 已完成確認';
+        donePanel.style.display = 'block';
+        document.getElementById('confirmDoneTitle').textContent = '✅ 您已完成錄取參與確認！';
+        const extraLines = camp.requiresInsurance
+          ? `<br>🍱 午餐葷素：<strong>${escapeHtml(data.savedLunch || '')}</strong>｜🛡️ 投保資料：生日 ${escapeHtml(data.savedDob || '')}／身分證 ${escapeHtml(data.savedNationalIdMasked || '')}`
+          : '<br>📌 本梯次為半天校內活動，免填保險與午餐資料。';
+        document.getElementById('confirmDoneMessage').innerHTML =
+          `學生：<strong>${escapeHtml(data.studentName)}</strong>（${escapeHtml(data.school)}）<br>` +
+          `錄取梯次：<strong>${escapeHtml(camp.label || '')}</strong><br>` +
+          `回覆時間：${escapeHtml(data.replyTime || '')}｜法定代理人簽署：${escapeHtml(data.savedGuardian || '')}` +
+          extraLines +
+          `<br>期待活動當天在福山國中相見！如有疑問請洽福山國中教務處 ${escapeHtml(campContact)}。`;
+        document.getElementById('confirmEditAgainWrap').style.display = data.isExpired ? 'none' : 'block';
+        return;
+      }
+
+      showConfirmFormFields(data);
+    }
+
+    function reopenConfirmFormForEdit() {
+      if (!currentConfirmData) return;
+      document.getElementById('confirmDonePanel').style.display = 'none';
+      showConfirmFormFields(currentConfirmData);
+    }
+
+    function showConfirmFormFields(data) {
+      const camp = data.camp || {};
+      const badge = document.getElementById('confirmStatusBadge');
+      badge.classList.remove('full');
+      badge.textContent = data.confirmStatus === '✅ 確定參加' ? '✏️ 修改資料中' : '⏳ 等待回覆確認';
+
+      document.getElementById('confirmStudentHeading').textContent =
+        `🎉 恭喜 ${data.studentName} 同學（${data.school}・${data.grade}）獲選${data.admittedLabel || '錄取'}！`;
+      document.getElementById('confirmCampLabel').textContent = `📌 ${camp.label || ''}`;
+      document.getElementById('confirmCampMeta').innerHTML =
+        `📅 ${escapeHtml(camp.dateText || '')}｜⏰ ${escapeHtml(camp.timeText || '')}<br>` +
+        `📍 ${escapeHtml(camp.locationText || '')}`;
+
+      document.getElementById('confirmDeadlineBar').innerHTML =
+        `⏰ 請務必於 <strong>${escapeHtml(data.replyDeadlineDisplay || data.replyDeadline || '通知日起 2 天內')}</strong> 前完成回覆，<strong>逾期未回覆視同放棄，名額將依序由備取遞補！</strong>`;
+
+      const needIns = Boolean(camp.requiresInsurance);
+      const needLunch = Boolean(camp.requiresLunch);
+      document.getElementById('confirmHalfDayNote').style.display = (!needIns && !needLunch) ? 'block' : 'none';
+      document.getElementById('confirmLunchBlock').style.display = needLunch ? 'block' : 'none';
+      document.getElementById('confirmInsuranceBlock').style.display = needIns ? 'block' : 'none';
+      document.getElementById('confirmGuardianStepTitle').innerHTML = (needIns || needLunch)
+        ? '4️⃣ ✍️ 法定代理人同意與手寫簽名 <span class="req-star">*</span>'
+        : '2️⃣ ✍️ 法定代理人同意與手寫簽名 <span class="req-star">*</span>';
+
+      document.getElementById('confirmConsentText').textContent = needIns
+        ? '本人為上述學生之法定代理人，同意學生參加本次福山國中寒假科技體驗營暨校外產業參訪活動，並授權學校使用上述生日與身分證字號辦理本次活動之團體旅遊平安保險（活動結束後將依個資法規定銷毀）。'
+        : '本人為上述學生之法定代理人，同意學生參加本次福山國中寒假科技體驗營（AI 魔法光影師）校內活動，並配合營隊接送與相關規範。';
+
+      const guardianInput = document.getElementById('confirmGuardianName');
+      if (guardianInput && !guardianInput.value) {
+        guardianInput.value = data.parentName || '';
+      }
+
+      document.getElementById('confirmForm').style.display = 'block';
+      resetSignatureCanvasSurface();
+    }
+
+    async function loadConfirmPage(token) {
+      currentConfirmToken = token;
+      const demoBanner = document.getElementById('confirmDemoBanner');
+
+      // 內建預覽模式：?confirm=demo_full#confirm（全天含保險午餐）或 ?confirm=demo_half#confirm（半天不收保險）
+      if (token === 'demo_full' || token === 'demo_half') {
+        if (demoBanner) demoBanner.style.display = 'block';
+        const isFull = token === 'demo_full';
+        renderConfirmDataUI({
+          isAdmitted: true,
+          admittedLabel: '🎉 錄取',
+          isExpired: false,
+          confirmStatus: '⏳ 待回覆',
+          replyDeadlineDisplay: '115 年 12 月 30 日（三）23:59',
+          studentName: '王小明',
+          school: '福山國小',
+          grade: '六年級',
+          parentName: '王大明',
+          camp: isFull ? {
+            id: 'tech_0125',
+            label: '梯次一｜1/25（一）自走車＆足球無人機＋袋寶觀光工場',
+            shortName: '1/25 自走車＆無人機（袋寶觀光工場）',
+            contactExt: '分機 11',
+            requiresInsurance: true,
+            requiresLunch: true,
+            dateText: '116 年 1 月 25 日（一）單日全天',
+            timeText: '08:00－08:50 報到、09:00－16:00 課程與參訪',
+            locationText: '報到／用餐：福山國中視聽教室；下午參訪：袋寶觀光工場'
+          } : {
+            id: 'ai_lightbox',
+            label: 'AI 魔法光影師（1/25–1/27 三天上午）',
+            shortName: 'AI 魔法光影師',
+            contactExt: '分機 16',
+            requiresInsurance: false,
+            requiresLunch: false,
+            dateText: '116 年 1 月 25 日（一）至 1 月 27 日（三），共三天',
+            timeText: '每日上午 09:00 － 12:00',
+            locationText: '高雄市立福山國民中學 4F 電腦教室'
+          }
+        });
+        return;
+      }
+
+      if (demoBanner) demoBanner.style.display = 'none';
+
+      try {
+        const resp = await fetch(GAS_WEBAPP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'getConfirmInfo', token: token })
+        });
+        const data = await resp.json();
+        if (data.status === 'ok') {
+          renderConfirmDataUI(data);
+        } else {
+          document.getElementById('confirmLoadingBox').style.display = 'none';
+          document.getElementById('confirmStatusBadge').classList.add('full');
+          document.getElementById('confirmStatusBadge').textContent = '⚠️ 連結無效';
+          const errPanel = document.getElementById('confirmErrorPanel');
+          errPanel.style.display = 'block';
+          document.getElementById('confirmErrorTitle').textContent = '查無此錄取回報連結';
+          document.getElementById('confirmErrorMessage').textContent = data.message || '請確認是否完整點擊通知信中的專屬連結。';
+        }
+      } catch (err) {
+        document.getElementById('confirmLoadingBox').style.display = 'none';
+        const errPanel = document.getElementById('confirmErrorPanel');
+        errPanel.style.display = 'block';
+        document.getElementById('confirmErrorTitle').textContent = '網路連線異常';
+        document.getElementById('confirmErrorMessage').textContent = '目前無法載入錄取確認資料，請確認網路連線後重新整理網頁。';
+      }
+    }
+
+    async function submitConfirmForm(event) {
+      event.preventDefault();
+      if (!currentConfirmData) return;
+
+      const decisionEl = document.querySelector('input[name="confirmDecision"]:checked');
+      if (!decisionEl) {
+        alert('請先選擇「確定參加」或「放棄名額」！');
+        return;
+      }
+
+      const decision = decisionEl.value;
+      const camp = currentConfirmData.camp || {};
+      const payload = {
+        action: 'submitConfirm',
+        token: currentConfirmToken,
+        decision: decision
+      };
+
+      if (decision === 'decline') {
+        const ok = confirm(`確定要放棄「${currentConfirmData.studentName}」同學的【${camp.shortName}】錄取名額嗎？\n送出後名額將釋出給備取同學，無法自行復原。`);
+        if (!ok) return;
+      } else {
+        if (camp.requiresLunch) {
+          const lunchEl = document.querySelector('input[name="confirmLunch"]:checked');
+          if (!lunchEl) {
+            alert('請選擇午餐葷素選項！');
+            return;
+          }
+          payload.lunch = lunchEl.value;
+        }
+        if (camp.requiresInsurance) {
+          const dob = document.getElementById('confirmDob').value.trim();
+          const nationalId = document.getElementById('confirmNationalId').value.trim().toUpperCase();
+          if (!dob) {
+            alert('請選擇學生出生年月日！');
+            document.getElementById('confirmDob').focus();
+            return;
+          }
+          if (!isValidTaiwanIdFront(nationalId)) {
+            alert('學生身分證字號格式或檢查碼不正確，請重新核對！');
+            document.getElementById('confirmNationalId').focus();
+            return;
+          }
+          payload.dob = dob;
+          payload.nationalId = nationalId;
+        }
+
+        const guardianName = document.getElementById('confirmGuardianName').value.trim();
+        const guardianRelation = document.getElementById('confirmGuardianRelation').value;
+        const consentChecked = document.getElementById('confirmConsentCheck').checked;
+
+        if (guardianName.length < 2) {
+          alert('請填寫法定代理人中文全名！');
+          document.getElementById('confirmGuardianName').focus();
+          return;
+        }
+        if (!consentChecked) {
+          alert('請先勾選法定代理人同意聲明！');
+          document.getElementById('confirmConsentCheck').focus();
+          return;
+        }
+        if (sigStrokeCount < 5) {
+          alert('請法定代理人於手寫簽名板親筆簽名後再送出！');
+          document.getElementById('signatureCanvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        const canvas = document.getElementById('signatureCanvas');
+        payload.guardianName = guardianName;
+        payload.guardianRelation = guardianRelation;
+        payload.consentChecked = true;
+        payload.signatureDataUrl = canvas.toDataURL('image/png');
+      }
+
+      // 預覽模式直接展示完成畫面，不寫入正式試算表
+      if (currentConfirmToken === 'demo_full' || currentConfirmToken === 'demo_half') {
+        document.getElementById('confirmForm').style.display = 'none';
+        const donePanel = document.getElementById('confirmDonePanel');
+        donePanel.style.display = 'block';
+        document.getElementById('confirmStatusBadge').textContent = decision === 'confirm' ? '✅ 預覽：已確認' : '📩 預覽：已放棄';
+        document.getElementById('confirmDoneTitle').textContent = decision === 'confirm'
+          ? '✅（預覽測試）已完成錄取報到確認！'
+          : '📩（預覽測試）已送出放棄名額回覆';
+        document.getElementById('confirmDoneMessage').innerHTML = decision === 'confirm'
+          ? `手寫簽名圖檔大小約 ${(payload.signatureDataUrl.length / 1024).toFixed(1)} KB（正常寫入後會直接顯示於試算表「法定代理人簽名」欄並附於確認信）。<br><img src="${payload.signatureDataUrl}" alt="簽名預覽" style="max-width:260px; border:1.5px solid #cbd5e1; border-radius:10px; margin-top:10px; background:#fff;">`
+          : '正式環境送出後將自動釋出名額給備取同學。';
+        document.getElementById('confirmEditAgainWrap').style.display = 'block';
+        return;
+      }
+
+      const btn = document.getElementById('confirmSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ 正在傳送資料與電子簽名，請稍候…';
+
+      try {
+        let resData = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const resp = await fetch(GAS_WEBAPP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          resData = await resp.json();
+          if (resData.status !== 'busy') break;
+          await new Promise(r => setTimeout(r, 1500));
+        }
+
+        if (resData.status === 'success') {
+          document.getElementById('confirmForm').style.display = 'none';
+          const donePanel = document.getElementById('confirmDonePanel');
+          donePanel.className = decision === 'confirm' ? 'status-panel success' : 'status-panel closed';
+          donePanel.style.display = 'block';
+          document.getElementById('confirmStatusBadge').textContent = decision === 'confirm' ? '✅ 已確定參加' : '❌ 已放棄名額';
+          document.getElementById('confirmDoneTitle').textContent = decision === 'confirm'
+            ? '✅ 已完成錄取報到確認！'
+            : '📩 已收到您的放棄名額回覆';
+          document.getElementById('confirmDoneMessage').innerHTML = decision === 'confirm'
+            ? `我們已收到 <strong>${escapeHtml(currentConfirmData.studentName)}</strong> 同學的參與確認與法定代理人電子簽名，並已寄出「錄取報到確認完成信」（附簽名檔憑證）至您的信箱！<br>期待活動當天在福山國中相見。`
+            : `已收到您放棄 <strong>${escapeHtml(camp.shortName || '')}</strong> 名額的回覆，名額將依序釋出遞補給備取同學，感謝您的配合！`;
+          document.getElementById('confirmEditAgainWrap').style.display = 'none';
+          donePanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          alert(resData.message || '送出失敗，請稍後再試！');
+          btn.disabled = false;
+          handleConfirmDecisionChange();
+        }
+      } catch (err) {
+        alert('網路連線異常，請確認網路狀態後再試一次！');
+        btn.disabled = false;
+        handleConfirmDecisionChange();
       }
     }
 
