@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-16 20:33 -->
+<!-- 修訂日期時間：2026-12-16 20:51 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -957,6 +957,7 @@
                 <th>家長／手機</th>
                 <th>放學接送</th>
                 <th>備註</th>
+                <th>操作</th>
               </tr>
             </thead>
             <tbody id="rawRegsTableBody"></tbody>
@@ -1015,9 +1016,10 @@
         </p>
         <div class="filter-row">
           <select id="seedCountSelect" class="ctrl-select">
-            <option value="160">產生 160 筆模擬報名資料（推薦）</option>
-            <option value="200">產生 200 筆模擬報名資料</option>
-            <option value="100">產生 100 筆模擬報名資料</option>
+            <option value="160">產生 160 筆模擬報名資料</option>
+            <option value="300" selected>產生 300 筆模擬報名資料（推薦）</option>
+            <option value="500">產生 500 筆模擬報名資料（大型壓測）</option>
+            <option value="800">產生 800 筆模擬報名資料（極限壓測）</option>
           </select>
           <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.9rem; font-weight:700; color:#1e3a8a; cursor:pointer;">
             <input type="checkbox" id="seedIncludeDeployer" checked style="width:17px; height:17px; accent-color:#2563eb;">
@@ -1491,7 +1493,7 @@
       document.getElementById('rawRegCountText').textContent = `顯示 ${rows.length} / 共 ${dashboardData.registrations.length} 筆`;
       const tbody = document.getElementById('rawRegsTableBody');
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:24px; color:#64748b;">尚無符合條件的登記資料</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding:24px; color:#64748b;">尚無符合條件的登記資料</td></tr>';
         return;
       }
 
@@ -1507,8 +1509,33 @@
           <td>${escapeHtml(r.parentName)}<br><small>${escapeHtml(r.phone)}</small></td>
           <td><small>${escapeHtml(r.pickupMethod)}</small></td>
           <td><small>${escapeHtml(r.notes || '—')}</small></td>
+          <td><button type="button" class="btn btn-outline btn-sm" style="color:#b91c1c; border-color:#fca5a5;" onclick="runDeleteRegistration(${r.sheetRowNum}, '${escapeHtml(r.studentName)}', '${escapeHtml(r.phone)}', '${escapeHtml(r.campLabel)}')">🗑️ 刪除</button></td>
         </tr>
       `).join('');
+    }
+
+    async function runDeleteRegistration(sheetRowNum, studentName, phone, campLabel) {
+      const ok = confirm(`確定要永久刪除這筆報名登記資料嗎？\n\n• 學生：${studentName}\n• 電話：${phone}\n• 梯次：${campLabel}\n\n（刪除後無法復原，且若已抽籤過需重新抽籤才會更新抽籤表）`);
+      if (!ok) return;
+      showDashMsg('warn', `⏳ 正在刪除「${studentName}」的報名資料…`);
+      try {
+        const res = await callGas({
+          action: 'adminDeleteRegistration',
+          adminToken: adminToken,
+          sheetRowNum: sheetRowNum,
+          studentName: studentName,
+          phone: phone,
+          campLabel: campLabel
+        });
+        if (res.status === 'ok') {
+          alert(res.message);
+          await refreshDashboard();
+        } else {
+          alert('⚠️ ' + (res.message || '刪除失敗'));
+        }
+      } catch (err) {
+        alert('⚠️ 網路連線異常，請重試。');
+      }
     }
 
     // ========== 批次行政按鈕 ==========
