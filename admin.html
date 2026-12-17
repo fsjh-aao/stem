@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-17 08:05 -->
+<!-- 修訂日期時間：2026-12-17 11:45 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -824,7 +824,7 @@
                 <th>報到狀態／期限</th>
                 <th>午餐</th>
                 <th>保險資料</th>
-                <th>簽名</th>
+                <th>同意確認</th>
                 <th>操作／回報連結</th>
               </tr>
             </thead>
@@ -915,7 +915,7 @@
           </select>
           <select id="printTypeSelect" class="ctrl-select" onchange="renderPrintSheet()">
             <option value="checkin">📋 報到簽到點名表</option>
-            <option value="insurance">🛡️ 團體保險造冊＋法定代理人手寫簽名表</option>
+            <option value="insurance">🛡️ 團體保險造冊＋法定代理人同意確認表</option>
             <option value="lunch">🍱 午餐訂購統計單（含素食名單）</option>
           </select>
           <select id="printScopeSelect" class="ctrl-select" onchange="renderPrintSheet()">
@@ -1047,7 +1047,7 @@
           </label>
           <textarea id="seedExtraEmails" rows="3" class="ctrl-input" style="width:100%; font-family:monospace; font-size:0.9rem; line-height:1.5; resize:vertical;" placeholder="可輸入其他老師或主任的 Email，每行一組或以逗號分隔，例如：&#10;director@fsjh.kh.edu.tw&#10;teacher@gmail.com"></textarea>
           <div style="font-size:0.83rem; color:#475569; margin-top:6px; line-height:1.55;">
-            💡 每組指定信箱會自動建立 <strong>2 位實測生</strong>（<code>半天 AI 燈光畫</code> 免保險 ＋ <code>全天 M-Bot 無人機</code> 含午餐保險與手寫簽名）。<br>
+            💡 每組指定信箱會自動建立 <strong>2 位實測生</strong>（<code>半天 AI 燈光畫</code> 免保險 ＋ <code>全天 M-Bot 無人機</code> 含午餐保險與同意確認）。<br>
             🎯 若想讓同事 <strong>100% 保證正取</strong>並完整測試手機／電腦確認流程，建議上方選單改選<strong>「僅建立指定實測信箱（0 筆假資料）」</strong>再抽籤寄信；全部實測資料皆自動標記 <code>[測試資料]</code>，正式上線前一鍵即可完整清除。
           </div>
         </div>
@@ -1324,7 +1324,7 @@
             <td><span class="tag ${confTag}">${escapeHtml(confLabel)}</span><br><small style="color:#64748b;">${escapeHtml(r.replyDeadline || '')}</small></td>
             <td>${escapeHtml(r.lunch || '—')}</td>
             <td><small>${r.dob && r.dob.indexOf('半天') < 0 ? `${escapeHtml(r.dob)}<br>${escapeHtml(r.nationalId)}` : escapeHtml(r.dob || '—')}</small></td>
-            <td>${r.signatureDataUrl ? `<img class="sig-thumb" src="${r.signatureDataUrl}" alt="簽名">` : '<small style="color:#94a3b8;">—</small>'}</td>
+            <td>${r.consent ? `<span class="tag tag-green">${escapeHtml(r.consent)}</span>${r.guardian ? `<br><small style="color:#475569;">${escapeHtml(r.guardian)}</small>` : ''}` : '<small style="color:#94a3b8;">尚未確認</small>'}</td>
             <td>
               <div style="display:flex; flex-wrap:wrap; gap:4px;">
                 ${r.confirmUrl ? `<button type="button" class="btn btn-outline btn-sm" onclick="copyText('${escapeHtml(r.confirmUrl)}')">📋 連結</button>` : ''}
@@ -2198,20 +2198,20 @@
           return `
             <div class="print-doc-page">
               <div class="print-doc-header">
-                <h2>高雄市立福山國民中學 116 年寒假科技體驗營｜團體旅遊平安險造冊暨法定代理人簽名表</h2>
+                <h2>高雄市立福山國民中學 116 年寒假科技體驗營｜團體旅遊平安險造冊暨法定代理人同意確認表</h2>
                 <div class="print-doc-sub">${escapeHtml(c.label)} ｜ ${escapeHtml(c.dateText)} ｜ 人數：${rows.length} 人 ｜ ※ 本表含敏感個資，僅供活動投保使用，用畢請依規定銷毀</div>
               </div>
               <table class="print-table">
                 <thead>
                   <tr>
-                    <th style="width:40px;">序號</th>
-                    <th style="width:86px;">學生姓名</th>
-                    <th style="width:100px;">出生年月日</th>
-                    <th style="width:112px;">身分證字號</th>
-                    <th style="width:110px;">就讀國小</th>
-                    <th style="width:118px;">法定代理人／關係</th>
-                    <th style="width:72px;">投保同意</th>
-                    <th style="width:165px;">法定代理人手寫簽名</th>
+                    <th style="width:38px;">序號</th>
+                    <th style="width:82px;">學生姓名</th>
+                    <th style="width:94px;">出生年月日</th>
+                    <th style="width:108px;">身分證字號</th>
+                    <th style="width:100px;">就讀國小</th>
+                    <th style="width:112px;">法定代理人／關係</th>
+                    <th style="width:155px;">同意事項確認</th>
+                    <th style="width:112px;">線上確認時間</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -2226,7 +2226,7 @@
                         <td>${escapeHtml(r.school)}</td>
                         <td class="center">${escapeHtml(r.guardian || r.parentName)}</td>
                         <td class="center">${escapeHtml(r.consent || '待確認')}</td>
-                        <td class="center">${r.signatureDataUrl ? `<img class="print-sig-img" src="${r.signatureDataUrl}" alt="法定代理人簽名">` : '<span style="color:#94a3b8;">尚未簽署</span>'}</td>
+                        <td class="center">${escapeHtml(r.replyTime || '尚未回覆')}</td>
                       </tr>
                     `).join('')}
                 </tbody>

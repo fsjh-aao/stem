@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-16 22:06 -->
+<!-- 修訂日期時間：2026-12-17 11:45 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
@@ -2335,26 +2335,67 @@
     .consent-box {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 11px;
       background: #fffbeb;
-      border: 1.5px solid #fcd34d;
+      border: 2px solid #fcd34d;
       border-radius: 14px;
-      padding: 12px 14px;
-      margin: 12px 0 14px;
+      padding: 13px 15px;
+      margin: 12px 0 4px;
       cursor: pointer;
       font-size: 0.94rem;
       font-weight: 700;
       color: #78350f;
-      line-height: 1.6;
+      line-height: 1.65;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .consent-box.is-checked {
+      background: #f0fdf4;
+      border-color: #4ade80;
+      color: #14532d;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.12);
+    }
+
+    .consent-box.needs-check {
+      background: #fef2f2;
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
     }
 
     .consent-box input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       margin-top: 3px;
       flex-shrink: 0;
       accent-color: #2563eb;
       cursor: pointer;
+    }
+
+    .consent-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .consent-list {
+      margin: 6px 0 0;
+      padding-left: 1.25em;
+      font-weight: 600;
+    }
+
+    .consent-list li {
+      margin-bottom: 6px;
+    }
+
+    .consent-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .consent-req-note {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #b45309;
+      margin-top: 6px;
+      padding-left: 4px;
     }
 
     .sig-pad-wrap {
@@ -2599,7 +2640,7 @@
             </div>
 
             <div id="confirmDemoBanner" class="confirm-demo-banner" style="display: none;">
-              🔧 目前為預覽測試模式（送出不會寫入正式試算表），方便檢視全天／半天回報介面與手寫簽名板效果。
+              🔧 目前為預覽測試模式（送出不會寫入正式試算表），方便檢視全天／半天回報介面與同意事項確認效果。
             </div>
 
             <div id="confirmLoadingBox" style="text-align: center; padding: 34px 16px; color: #475569; font-weight: 700;">
@@ -2652,7 +2693,7 @@
               <!-- 確定參加時才展開的資料區 -->
               <div id="confirmAttendDetails" style="display: none;">
                 <div id="confirmHalfDayNote" class="confirm-halfday-note" style="display: none;">
-                  📌 本梯次（AI 魔法光影師）為校內半天體驗營，<strong>免填保險與午餐資料</strong>，僅需完成下方法定代理人同意勾選與手寫簽名即可完成報到確認！
+                  📌 本梯次（AI 魔法光影師）為校內半天體驗營，<strong>免填保險與午餐資料</strong>，僅需填寫法定代理人資訊並勾選同意下方事項，即可完成報到確認！
                 </div>
 
                 <!-- 午餐調查（僅全天梯次顯示） -->
@@ -2690,9 +2731,9 @@
                   </div>
                 </div>
 
-                <!-- 法定代理人同意與電子手寫簽名 -->
+                <!-- 法定代理人確認與同意事項 -->
                 <div class="confirm-section-block">
-                  <div class="confirm-section-title" id="confirmGuardianStepTitle">4️⃣ ✍️ 法定代理人同意與手寫簽名 <span class="req-star">*</span></div>
+                  <div class="confirm-section-title" id="confirmGuardianStepTitle">4️⃣ ✅ 法定代理人確認與同意事項 <span class="req-star">*</span></div>
                   <div class="confirm-two-col">
                     <div class="form-group">
                       <label class="form-label" for="confirmGuardianName">法定代理人姓名 <span class="req-star">*</span></label>
@@ -2708,18 +2749,11 @@
                     </div>
                   </div>
 
-                  <label class="consent-box">
-                    <input type="checkbox" id="confirmConsentCheck">
-                    <span id="confirmConsentText">本人為上述學生之法定代理人，同意學生參加本次福山國中寒假科技體驗營活動，並已詳閱相關行前規定。</span>
+                  <label class="consent-box" id="confirmConsentBox">
+                    <input type="checkbox" id="confirmConsentCheck" onchange="updateConsentBoxUI()">
+                    <div class="consent-content" id="confirmConsentText">本人為上述學生之法定代理人，已詳閱並同意相關活動與肖像授權事項。</div>
                   </label>
-
-                  <div class="sig-pad-wrap">
-                    <div class="sig-pad-toolbar">
-                      <span>✍️ 請法定代理人於下方框內以手指或滑鼠親筆簽名 <span class="req-star">*</span></span>
-                      <button type="button" class="sig-clear-btn" onclick="clearSignaturePad()">🗑️ 清除重簽</button>
-                    </div>
-                    <canvas id="signatureCanvas" class="sig-canvas" width="480" height="160"></canvas>
-                  </div>
+                  <div class="consent-req-note">※ 請務必勾選上方同意方塊，同意後才能完成報名確認。</div>
                 </div>
               </div>
 
@@ -4179,6 +4213,14 @@
       resetSignatureCanvasSurface();
     }
 
+    function updateConsentBoxUI() {
+      const cb = document.getElementById('confirmConsentCheck');
+      const box = document.getElementById('confirmConsentBox');
+      if (!cb || !box) return;
+      box.classList.toggle('is-checked', cb.checked);
+      if (cb.checked) box.classList.remove('needs-check');
+    }
+
     function handleConfirmDecisionChange() {
       const checked = document.querySelector('input[name="confirmDecision"]:checked');
       const details = document.getElementById('confirmAttendDetails');
@@ -4239,7 +4281,7 @@
         document.getElementById('confirmDoneMessage').innerHTML =
           `學生：<strong>${escapeHtml(data.studentName)}</strong>（${escapeHtml(data.school)}）<br>` +
           `錄取梯次：<strong>${escapeHtml(camp.label || '')}</strong><br>` +
-          `回覆時間：${escapeHtml(data.replyTime || '')}｜法定代理人簽署：${escapeHtml(data.savedGuardian || '')}` +
+          `回覆時間：${escapeHtml(data.replyTime || '')}｜法定代理人確認：${escapeHtml(data.savedGuardian || '')}（✅ 已同意條款與肖像授權）` +
           extraLines +
           `<br>期待活動當天在福山國中相見！如有疑問請洽福山國中教務處 ${escapeHtml(campContact)}。`;
         document.getElementById('confirmEditAgainWrap').style.display = data.isExpired ? 'none' : 'block';
@@ -4277,12 +4319,26 @@
       document.getElementById('confirmLunchBlock').style.display = needLunch ? 'block' : 'none';
       document.getElementById('confirmInsuranceBlock').style.display = needIns ? 'block' : 'none';
       document.getElementById('confirmGuardianStepTitle').innerHTML = (needIns || needLunch)
-        ? '4️⃣ ✍️ 法定代理人同意與手寫簽名 <span class="req-star">*</span>'
-        : '2️⃣ ✍️ 法定代理人同意與手寫簽名 <span class="req-star">*</span>';
+        ? '4️⃣ ✅ 法定代理人確認與同意事項 <span class="req-star">*</span>'
+        : '2️⃣ ✅ 法定代理人確認與同意事項 <span class="req-star">*</span>';
 
-      document.getElementById('confirmConsentText').textContent = needIns
-        ? '本人為上述學生之法定代理人，同意學生參加本次福山國中寒假科技體驗營暨校外產業參訪活動，並授權學校使用上述生日與身分證字號辦理本次活動之團體旅遊平安保險（活動結束後將依個資法規定銷毀）。'
-        : '本人為上述學生之法定代理人，同意學生參加本次福山國中寒假科技體驗營（AI 魔法光影師）校內活動，並配合營隊接送與相關規範。';
+      document.getElementById('confirmConsentText').innerHTML = needIns
+        ? `<div>本人為上述學生之法定代理人，已詳閱並同意以下事項：</div>
+           <ol class="consent-list">
+             <li><strong>活動參與與投保</strong>：同意學生參加福山國中「116 年寒假科技體驗營」暨校外產業參訪活動，並授權學校使用上述出生年月日與身分證字號辦理本活動之團體旅遊平安保險（相關個資僅供本次投保使用，活動結束後將依個人資料保護法規定銷毀）。</li>
+             <li><strong>活動肖像授權</strong>：同意授權學校無償使用本次活動期間所拍攝之學生照片及影音紀錄，運用於學校官網、社群媒體（如 Facebook、Instagram 等）及教育成果展示、相關宣傳之用。</li>
+           </ol>`
+        : `<div>本人為上述學生之法定代理人，已詳閱並同意以下事項：</div>
+           <ol class="consent-list">
+             <li><strong>活動參與</strong>：同意學生參加福山國中「116 年寒假科技體驗營（AI 魔法光影師）」校內活動，並配合營隊安全規範與放學接送安排。</li>
+             <li><strong>活動肖像授權</strong>：同意授權學校無償使用本次活動期間所拍攝之學生照片及影音紀錄，運用於學校官網、社群媒體（如 Facebook、Instagram 等）及教育成果展示、相關宣傳之用。</li>
+           </ol>`;
+
+      const consentCb = document.getElementById('confirmConsentCheck');
+      if (consentCb) {
+        consentCb.checked = false;
+        updateConsentBoxUI();
+      }
 
       const guardianInput = document.getElementById('confirmGuardianName');
       if (guardianInput && !guardianInput.value) {
@@ -4290,7 +4346,6 @@
       }
 
       document.getElementById('confirmForm').style.display = 'block';
-      resetSignatureCanvasSurface();
     }
 
     async function loadConfirmPage(token) {
@@ -4422,29 +4477,19 @@
           return;
         }
         if (!consentChecked) {
-          alert('請先勾選法定代理人同意聲明！');
+          const box = document.getElementById('confirmConsentBox');
+          if (box) {
+            box.classList.add('needs-check');
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          alert('請務必勾選「法定代理人確認與同意事項」方塊，同意後才能完成報名確認！');
           document.getElementById('confirmConsentCheck').focus();
           return;
         }
-        if (sigStrokeCount < 5) {
-          alert('請法定代理人於手寫簽名板親筆簽名後再送出！');
-          document.getElementById('signatureCanvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
-          return;
-        }
 
-        const canvas = document.getElementById('signatureCanvas');
-        // 縮放至精巧清晰的 360×120 PNG（約 5～12 KB，避免複雜筆跡超出試算表儲存格字元上限）
-        const outCanvas = document.createElement('canvas');
-        outCanvas.width = 360;
-        outCanvas.height = 120;
-        const outCtx = outCanvas.getContext('2d');
-        outCtx.fillStyle = '#ffffff';
-        outCtx.fillRect(0, 0, 360, 120);
-        outCtx.drawImage(canvas, 0, 0, 360, 120);
         payload.guardianName = guardianName;
         payload.guardianRelation = guardianRelation;
         payload.consentChecked = true;
-        payload.signatureDataUrl = outCanvas.toDataURL('image/png');
       }
 
       // 預覽模式直接展示完成畫面，不寫入正式試算表
@@ -4457,7 +4502,7 @@
           ? '✅（預覽測試）已完成錄取報到確認！'
           : '📩（預覽測試）已送出放棄名額回覆';
         document.getElementById('confirmDoneMessage').innerHTML = decision === 'confirm'
-          ? `手寫簽名圖檔大小約 ${(payload.signatureDataUrl.length / 1024).toFixed(1)} KB（正常寫入後會直接顯示於試算表「法定代理人簽名」欄並附於確認信）。<br><img src="${payload.signatureDataUrl}" alt="簽名預覽" style="max-width:260px; border:1.5px solid #cbd5e1; border-radius:10px; margin-top:10px; background:#fff;">`
+          ? `法定代理人：<strong>${escapeHtml(payload.guardianName)}（${escapeHtml(payload.guardianRelation)}）</strong><br>✅ 已勾選同意${camp.requiresInsurance ? '活動參與、團體旅遊平安保險投保（活動後依法銷毀個資）與活動照片／影音肖像授權' : '活動參與規範與活動照片／影音肖像授權'}。<br>（正式環境送出後會立即寫入試算表並寄出確認完成信）`
           : '正式環境送出後將自動釋出名額給備取同學。';
         document.getElementById('confirmEditAgainWrap').style.display = 'block';
         return;
@@ -4465,7 +4510,7 @@
 
       const btn = document.getElementById('confirmSubmitBtn');
       btn.disabled = true;
-      btn.textContent = '⏳ 正在傳送資料與電子簽名，請稍候…';
+      btn.textContent = '⏳ 正在傳送確認資料，請稍候…';
 
       try {
         let resData = null;
@@ -4490,7 +4535,7 @@
             ? '✅ 已完成錄取報到確認！'
             : '📩 已收到您的放棄名額回覆';
           document.getElementById('confirmDoneMessage').innerHTML = decision === 'confirm'
-            ? `我們已收到 <strong>${escapeHtml(currentConfirmData.studentName)}</strong> 同學的參與確認與法定代理人電子簽名，並已寄出「錄取報到確認完成信」（附簽名檔憑證）至您的信箱！<br>期待活動當天在福山國中相見。`
+            ? `我們已收到 <strong>${escapeHtml(currentConfirmData.studentName)}</strong> 同學的參與確認與法定代理人同意紀錄，並已寄出「錄取報到確認完成信」至您的信箱！<br>期待活動當天在福山國中相見。`
             : `已收到您放棄 <strong>${escapeHtml(camp.shortName || '')}</strong> 名額的回覆，名額將依序釋出遞補給備取同學，感謝您的配合！`;
           document.getElementById('confirmEditAgainWrap').style.display = 'none';
           donePanel.scrollIntoView({ behavior: 'smooth', block: 'center' });

@@ -376,7 +376,7 @@
           <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 2px solid #f59e0b; border-radius: 16px; padding: 15px 17px; margin: 16px 0; font-size: 14px; color: #78350f;">
             <h4 style="margin: 0 0 6px; color: #92400e; font-size: 15px;">🎲 登記截止與抽籤錄取規則</h4>
             <p style="margin: 4px 0;"><strong>🗓️ 登記報名截止：</strong>115 年 12 月 27 日（日）23:59 止（不設登記上限）</p>
-            <p style="margin: 4px 0;"><strong>📢 抽籤與二階段回報：</strong>將於 <strong>115 年 12 月 28 日（一）</strong>依各梯次名額隨機抽籤（國小六年級優先，尚有餘額再開放其他年級；<strong>每人最多僅錄取 1 個梯次</strong>）。錄取者須於通知信寄出後 <strong>2 天內</strong> 點擊信中專屬連結確認參加（全天梯次一併填寫保險、午餐與法定代理人簽名），<strong>逾期未回覆視同放棄，將依序由備取遞補</strong>。</p>
+            <p style="margin: 4px 0;"><strong>📢 抽籤與二階段回報：</strong>將於 <strong>115 年 12 月 28 日（一）</strong>依各梯次名額隨機抽籤（國小六年級優先，尚有餘額再開放其他年級；<strong>每人最多僅錄取 1 個梯次</strong>）。錄取者須於通知信寄出後 <strong>2 天內</strong> 點擊信中專屬連結確認參加（全天梯次一併填寫保險、午餐與法定代理人同意確認），<strong>逾期未回覆視同放棄，將依序由備取遞補</strong>。</p>
             <p style="margin: 4px 0;"><strong>💰 活動費用：</strong><span style="color: #15803d; font-weight: 900;">全程免費</span>（免報名費與材料費）</p>
           </div>
         `,
@@ -389,8 +389,8 @@
       const isFullDay = camp.contactExt === '分機 11';
       const demoUrl = isFullDay ? 'index.html?confirm=demo_full#confirm' : 'index.html?confirm=demo_half#confirm';
       const phase2ReqHtml = isFullDay
-        ? `請務必於 <strong style="color: #dc2626;">115 年 12 月 30 日（三）23:59</strong> 前點擊下方專屬按鈕，完成「<strong>確認參加 ＋ 投保資料（生日／身分證）＋ 午餐葷素 ＋ 法定代理人手寫簽名</strong>」（若不克參加亦可點選放棄）。<strong>逾期未回覆視同放棄，名額將依序遞補！</strong>`
-        : `請務必於 <strong style="color: #dc2626;">115 年 12 月 30 日（三）23:59</strong> 前點擊下方專屬按鈕，完成「<strong>確認參加 ＋ 法定代理人同意勾選與手寫簽名</strong>」（本梯次為半天校內營隊，免收保險與午餐資料；若不克參加亦可點選放棄）。<strong>逾期未回覆視同放棄，名額將依序遞補！</strong>`;
+        ? `請務必於 <strong style="color: #dc2626;">115 年 12 月 30 日（三）23:59</strong> 前點擊下方專屬按鈕，完成「<strong>確認參加 ＋ 投保資料（生日／身分證）＋ 午餐葷素 ＋ 法定代理人同意確認</strong>」（若不克參加亦可點選放棄）。<strong>逾期未回覆視同放棄，名額將依序遞補！</strong>`
+        : `請務必於 <strong style="color: #dc2626;">115 年 12 月 30 日（三）23:59</strong> 前點擊下方專屬按鈕，完成「<strong>確認參加 ＋ 法定代理人同意確認</strong>」（本梯次為半天校內營隊，免收保險與午餐資料；若不克參加亦可點選放棄）。<strong>逾期未回覆視同放棄，名額將依序遞補！</strong>`;
       return buildEmailShell(
         '🎉 恭喜抽籤錄取！請於 2 天內完成參與確認',
         `全程免費參加・${camp.shortName}`,
@@ -409,7 +409,7 @@
                 ✅ 立即前往確認參加與填寫資料 →
               </a>
             </div>
-            <p style="margin: 8px 0 0; font-size: 12px; color: #92400e; text-align: center;">（點上方按鈕可直接預覽回報頁與手寫簽名板測試模式）</p>
+            <p style="margin: 8px 0 0; font-size: 12px; color: #92400e; text-align: center;">（點上方按鈕可直接預覽回報頁與同意事項確認模式）</p>
           </div>
 
           <div style="background: #f0fdf4; border: 2px solid #86efac; border-radius: 18px; padding: 16px 18px; margin: 16px 0;">
