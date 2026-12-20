@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-21 07:42 -->
+<!-- 修訂日期時間：2026-12-21 07:56 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
@@ -2623,7 +2623,7 @@
       </div>
 
       <h1 class="hero-title"><span class="glow-bulb">✨</span> 116 年寒假科技體驗營：AI 光影畫 × 自走車 × 足球無人機</h1>
-      <div class="hero-subtitle" id="heroSubtitleBar">全程免費！四大精彩梯次・開放登記至 12/27 止・12/28 抽籤錄取</div>
+      <div class="hero-subtitle" id="heroSubtitleBar">全程免費！四大精彩梯次・國小六年級優先・⏳ 讀取最新報名時程中…</div>
 
       <!-- 快速切換分頁：依主題分開說明，切換迅速不冗長（抽籤公布後自動顯示錄取名單） -->
       <div>
@@ -2811,8 +2811,8 @@
         <div class="lottery-banner">
           <div class="lottery-icon">🎲</div>
           <div class="lottery-text">
-            <h4 id="lotteryBannerTitle">四大梯次全程免費！開放登記至 12/27 止，12/28 抽籤錄取（每人最多錄取 1 梯次）！</h4>
-            <p id="lotteryBannerDesc">線上登記報名即日起至 <strong>115 年 12 月 27 日（日）23:59</strong> 止，不設登記上限，同一位學生可自由複選多個梯次以增加中籤機會；<strong>為讓更多同學參與，每位學生最多僅會錄取 <span class="highlight-num">1 個梯次</span></strong>。將於 <strong>115 年 12 月 28 日（一）</strong>隨機抽籤（AI 燈光畫 15 人、1/25 40 人、1/26 30 人、1/27 30 人；國小六年級優先，尚有餘額再開放其他年級）。<strong>錄取者須於通知信寄出後 2 天內透過專屬連結完成確認（全天梯次一併填寫保險與午餐），逾期未回覆視同放棄並依序遞補！</strong></p>
+            <h4 id="lotteryBannerTitle">四大梯次全程免費！不設登記上限・公平抽籤錄取（每人最多錄取 1 梯次）</h4>
+            <p id="lotteryBannerDesc">⏳ 正在讀取最新報名起訖時間與抽籤時程，請稍候…</p>
           </div>
         </div>
 
@@ -3097,7 +3097,7 @@
             </div>
             <div class="intro-cta-row">
               <button type="button" class="quick-reg-btn" onclick="selectCampAndGoForm('ai_lightbox')">📝 登記 AI 魔法光影師 →</button>
-              <span class="info-quota-pill" id="infoCount_ai_lightbox">📌 開放登記至 12/27 止（錄取 15 名）</span>
+              <span class="info-quota-pill" id="infoCount_ai_lightbox">⏳ 讀取登記人數中（錄取 15 名）</span>
             </div>
           </div>
         </div>
@@ -3227,7 +3227,7 @@
               <div class="info-icon">🎲</div>
               <div>
                 <div class="info-label">登記截止與抽籤</div>
-                <div class="info-value">12/27（日）23:59 止・12/28（一）抽籤錄取 15 名（每人最多 1 梯；錄取須於 2 天內回覆確認，逾期遞補）</div>
+                <div class="info-value" id="infoSchedule_ai">⏳ 正在讀取最新登記截止與抽籤時程（錄取 15 名，每人最多 1 梯）</div>
               </div>
             </div>
 
@@ -3422,7 +3422,7 @@
               <div class="info-icon">🎲</div>
               <div>
                 <div class="info-label">登記截止與抽籤</div>
-                <div class="info-value">12/27（日）23:59 止・12/28（一）抽籤錄取（40／30／30 名；錄取須於 2 天內回填保險與午餐確認，逾期遞補）</div>
+                <div class="info-value" id="infoSchedule_tech">⏳ 正在讀取最新登記截止與抽籤時程（40／30／30 名，每人最多 1 梯）</div>
               </div>
             </div>
 
@@ -3462,8 +3462,8 @@
 
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyJAy7iW3Uca5ga8yKtkT_zrT4ux2sVVzPMHPDBFH4oKohjB2r08h37hA5xsEqzpdGD/exec';
-    // 前端預設截止時間（與 GAS 的 REG_END_TIME 同步；實際仍以後端回傳與 Google 伺服器時間為準）
-    const DEFAULT_REG_END_TIME = '2026-12-27T23:59:59+08:00';
+    // 由後端 GAS 動態同步之最新報名起訖與抽籤時程（完全以後台設定為準，不在前台硬編碼舊日期）
+    let liveSchedule = { startDisp: '', endDisp: '', lotteryText: '', replyDays: 2 };
     let otpCooldownTimer = null;
     let deadlineTimer = null;
     let verifiedEmail = '';
@@ -3626,39 +3626,60 @@
     async function checkQuotaStatus(skipAutoSwitchResults) {
       const badge = document.getElementById('quotaBadge');
       if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes('請在這裡貼上')) {
-        badge.textContent = '📌 開放登記至 12/27 止（12/28 統一抽籤）';
-        startDeadlineWatcher(null, '', DEFAULT_REG_END_TIME);
+        badge.textContent = '📌 尚未設定後端報名系統網址';
         return;
       }
 
       try {
         const resp = await fetch(GAS_WEBAPP_URL);
         const data = await resp.json();
-        const effectiveEnd = typeof data.regEndTime === 'string' ? data.regEndTime : DEFAULT_REG_END_TIME;
+        const effectiveEnd = typeof data.regEndTime === 'string' ? data.regEndTime : '';
         const effectiveStart = typeof data.regStartTime === 'string' ? data.regStartTime : '';
 
         if (data.campCounts) {
           updateCampCountsUI(data.campCounts);
         }
 
-        // 動態同步管理後台設定之報名起訖時間與抽籤日期（改設定免改網頁）
-        const dynEndDisp = data.regEndDisplay || '115 年 12 月 27 日（日）23:59';
+        // 動態同步管理後台設定之報名起訖時間與抽籤日期（改設定免改網頁，絕不顯示舊日期）
+        const dynEndDisp = data.regEndDisplay || '';
         const dynStartDisp = data.regStartDisplay || '';
-        const dynLotteryText = data.lotteryDateText || '115 年 12 月 28 日（一）';
+        const dynLotteryText = data.lotteryDateText || '抽籤日另行通知';
         const dynReplyDays = Number(data.confirmReplyDays || 2);
+        liveSchedule = {
+          startDisp: dynStartDisp,
+          endDisp: dynEndDisp,
+          lotteryText: dynLotteryText,
+          replyDays: dynReplyDays
+        };
+
         const heroSub = document.getElementById('heroSubtitleBar');
-        if (heroSub && data.regEndDisplay) {
-          const rangeText = dynStartDisp ? `${dynStartDisp} ～ ${dynEndDisp} 登記` : `開放登記至 ${dynEndDisp} 止`;
+        if (heroSub) {
+          const rangeText = dynStartDisp && dynEndDisp
+            ? `${dynStartDisp} ～ ${dynEndDisp} 登記`
+            : (dynEndDisp ? `開放登記至 ${dynEndDisp} 止` : '線上登記報名開放中');
           heroSub.textContent = `全程免費！四大精彩梯次・${rangeText}・${dynLotteryText} 抽籤`;
         }
         const lbTitle = document.getElementById('lotteryBannerTitle');
         const lbDesc = document.getElementById('lotteryBannerDesc');
-        if (lbTitle && data.regEndDisplay) {
-          lbTitle.textContent = `四大梯次全程免費！開放登記至 ${dynEndDisp} 止，${dynLotteryText} 抽籤（每人最多錄取 1 梯次）！`;
+        if (lbTitle) {
+          const titleRange = dynEndDisp ? `開放登記至 ${dynEndDisp} 止，` : '';
+          lbTitle.textContent = `四大梯次全程免費！${titleRange}${dynLotteryText} 抽籤（每人最多錄取 1 梯次）！`;
         }
-        if (lbDesc && data.regEndDisplay) {
+        if (lbDesc) {
           const startClause = dynStartDisp ? `自 <strong>${escapeHtml(dynStartDisp)}</strong> 起至` : '即日起至';
-          lbDesc.innerHTML = `線上登記報名${startClause} <strong>${escapeHtml(dynEndDisp)}</strong> 止，不設登記上限，同一位學生可自由複選多個梯次以增加中籤機會；<strong>為讓更多同學參與，每位學生最多僅會錄取 <span class="highlight-num">1 個梯次</span></strong>。將於 <strong>${escapeHtml(dynLotteryText)}</strong>隨機抽籤（AI 燈光畫 15 人、1/25 40 人、1/26 30 人、1/27 30 人；國小六年級優先，尚有餘額再開放其他年級）。<strong>錄取者須於通知信寄出後 ${dynReplyDays} 天內透過專屬連結完成確認（全天梯次一併填寫保險與午餐），逾期未回覆視同放棄並依序遞補！</strong>`;
+          const endClause = dynEndDisp ? ` <strong>${escapeHtml(dynEndDisp)}</strong> 止` : '截止前';
+          lbDesc.innerHTML = `線上登記報名${startClause}${endClause}，不設登記上限，同一位學生可自由複選多個梯次以增加中籤機會；<strong>為讓更多同學參與，每位學生最多僅會錄取 <span class="highlight-num">1 個梯次</span></strong>。將於 <strong>${escapeHtml(dynLotteryText)}</strong> 隨機抽籤（AI 燈光畫 15 人、1/25 40 人、1/26 30 人、1/27 30 人；國小六年級優先，尚有餘額再開放其他年級）。<strong>錄取者須於通知信寄出後 ${dynReplyDays} 天內透過專屬連結完成確認（全天梯次一併填寫保險與午餐），逾期未回覆視同放棄並依序遞補！</strong>`;
+        }
+        const scheduleRangeShort = dynStartDisp && dynEndDisp
+          ? `${dynStartDisp} ～ ${dynEndDisp}`
+          : (dynEndDisp ? `${dynEndDisp} 止` : '依網頁公告');
+        const infoAi = document.getElementById('infoSchedule_ai');
+        if (infoAi) {
+          infoAi.textContent = `${scheduleRangeShort}・${dynLotteryText} 抽籤錄取 15 名（每人最多 1 梯；錄取須於 ${dynReplyDays} 天內回覆確認，逾期遞補）`;
+        }
+        const infoTech = document.getElementById('infoSchedule_tech');
+        if (infoTech) {
+          infoTech.textContent = `${scheduleRangeShort}・${dynLotteryText} 抽籤錄取（40／30／30 名；錄取須於 ${dynReplyDays} 天內回填保險與午餐確認，逾期遞補）`;
         }
 
         if (data.isOpen === false) {
@@ -3684,8 +3705,9 @@
           renderPublishedResults(data.publishedResults);
         }
       } catch (e) {
-        badge.textContent = '📌 開放登記至 12/27 止（12/28 統一抽籤）';
-        startDeadlineWatcher(null, '', DEFAULT_REG_END_TIME);
+        badge.textContent = '📌 暫時無法連線讀取最新時程，請重新整理';
+        const heroSub = document.getElementById('heroSubtitleBar');
+        if (heroSub) heroSub.textContent = '全程免費！四大精彩梯次・請重新整理以讀取最新報名時程';
       }
     }
 
@@ -3710,8 +3732,10 @@
             clearInterval(deadlineTimer);
             deadlineTimer = null;
           }
+          const endLabel = liveSchedule.endDisp ? `已於 ${liveSchedule.endDisp} 截止` : '時間已截止';
+          const lotLabel = liveSchedule.lotteryText ? `，將於 ${liveSchedule.lotteryText} 進行抽籤` : '';
           showClosedState(
-            '線上登記報名已於 115 年 12 月 27 日（日）23:59 截止，將於 12 月 28 日（一）進行抽籤，錄取名單將以 Email 通知並公布於本網頁，感謝您的關注！',
+            `線上登記報名${endLabel}${lotLabel}，錄取名單將以 Email 通知並公布於本網頁，感謝您的關注！`,
             'ended'
           );
           return true;
@@ -3753,7 +3777,8 @@
       title.textContent = reason === 'not_started'
         ? '線上登記報名尚未開放'
         : (reason === 'paused' ? '線上登記報名暫停受理中' : '線上登記報名時間已截止');
-      msg.textContent = message || '線上登記報名時間已截止，將於 115 年 12 月 28 日（一）進行抽籤，錄取名單將以 Email 通知並公布於本網頁，如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。';
+      const lotText = liveSchedule.lotteryText ? `將於 ${liveSchedule.lotteryText} 進行抽籤，` : '';
+      msg.textContent = message || `線上登記報名時間已截止，${lotText}錄取名單將以 Email 通知並公布於本網頁，如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。`;
     }
 
     function showFullState(current, max) {
@@ -3770,7 +3795,8 @@
       form.style.display = 'none';
       panel.className = 'status-panel full';
       title.textContent = `感謝大家的熱情支持！本營隊登記報名人數已達 ${max} 人上限`;
-      msg.innerHTML = `目前已停止受理線上登記報名。<br>將於 <strong>115 年 12 月 28 日（一）</strong>進行<strong>隨機抽籤錄取</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。`;
+      const lotHtml = liveSchedule.lotteryText ? `將於 <strong>${escapeHtml(liveSchedule.lotteryText)}</strong> 進行` : '將進行';
+      msg.innerHTML = `目前已停止受理線上登記報名。<br>${lotHtml}<strong>隨機抽籤錄取</strong>，抽籤結果將以 Email 通知並公布於本網頁。<br>如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。`;
     }
 
     function showOtpFeedback(type, text) {
@@ -4091,8 +4117,11 @@
           badge.textContent = `✅ 已完成登記報名（四梯次累計 ${resData.currentCount} 人次）`;
           form.style.display = 'none';
           panel.className = 'status-panel success';
-          title.textContent = '📋 已完成登記報名！（尚待 12/28 抽籤通知）';
-          msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<div style="background:#ffffff; border:1.5px solid #86efac; border-radius:14px; padding:12px 16px; margin:12px auto; max-width:560px; text-align:left;">${registeredHtml}${skippedHtml}</div>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>登記報名至 <strong>115 年 12 月 27 日（日）23:59</strong> 止，將於 <strong>115 年 12 月 28 日（一）</strong>進行<strong>隨機抽籤</strong>（國小六年級優先，<strong>每位學生最多僅會錄取 1 個梯次</strong>）。錄取者請務必於通知信寄出後 <strong>2 天內</strong>透過專屬連結回覆確認，逾期未回覆視同放棄並依序遞補。<br>如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。`;
+          const endDispStr = liveSchedule.endDisp ? `登記報名至 <strong>${escapeHtml(liveSchedule.endDisp)}</strong> 止，` : '';
+          const lotDispStr = liveSchedule.lotteryText || '公告抽籤日';
+          const replyDaysNum = liveSchedule.replyDays || 2;
+          title.textContent = `📋 已完成登記報名！（尚待 ${lotDispStr} 抽籤通知）`;
+          msg.innerHTML = `我們已收到 <strong>${escapeHtml(payload.studentName)}</strong> 同學的登記報名資料，並已寄出「登記報名通知信」至 <strong>${escapeHtml(payload.email)}</strong>。<div style="background:#ffffff; border:1.5px solid #86efac; border-radius:14px; padding:12px 16px; margin:12px auto; max-width:560px; text-align:left;">${registeredHtml}${skippedHtml}</div>※ 本通知僅代表已完成登記，<strong>尚未代表正式錄取</strong>。<br>${endDispStr}將於 <strong>${escapeHtml(lotDispStr)}</strong> 進行<strong>隨機抽籤</strong>（國小六年級優先，<strong>每位學生最多僅會錄取 1 個梯次</strong>）。錄取者請務必於通知信寄出後 <strong>${replyDaysNum} 天內</strong>透過專屬連結回覆確認，逾期未回覆視同放棄並依序遞補。<br>如有疑問請洽福山國中教務處 (07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）。`;
           panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else if (resData.status === 'full') {
           showFullState(resData.currentCount, resData.maxApplicants);
