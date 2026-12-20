@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-17 11:45 -->
+<!-- 修訂日期時間：2026-12-21 07:42 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
@@ -2332,6 +2332,24 @@
     .id-check-hint.ok { color: #15803d; }
     .id-check-hint.err { color: #dc2626; }
 
+    .privacy-notice-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 11px 14px;
+      margin: 12px 0 10px;
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.62;
+    }
+
+    .privacy-notice-title {
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
     .consent-box {
       display: flex;
       align-items: flex-start;
@@ -2525,6 +2543,11 @@
       .decision-box {
         padding: 12px 14px;
         font-size: 1.02rem;
+      }
+
+      .privacy-notice-box {
+        padding: 10px 12px;
+        font-size: 0.85rem;
       }
 
       .consent-box {
@@ -2749,9 +2772,14 @@
                     </div>
                   </div>
 
+                  <div class="privacy-notice-box" id="confirmPrivacyNoticeBox">
+                    <div class="privacy-notice-title">【個人資料蒐集與活動同意聲明】</div>
+                    <div id="confirmPrivacyNoticeText">本表單蒐集之學生及法定代理人個人資料，僅限高雄市立福山國民中學本次寒假營隊之活動聯繫、場地管理、緊急聯絡及保險辦理之用，絕不挪作他用，並於活動結束及核銷完成後妥善保存或銷毀。</div>
+                  </div>
+
                   <label class="consent-box" id="confirmConsentBox">
                     <input type="checkbox" id="confirmConsentCheck" onchange="updateConsentBoxUI()">
-                    <div class="consent-content" id="confirmConsentText">本人為上述學生之法定代理人，已詳閱並同意相關活動與肖像授權事項。</div>
+                    <div class="consent-content" id="confirmConsentText">本人為上述報名學生之法定代理人（父／母／監護人），已詳閱上述說明並同意以下事項：</div>
                   </label>
                   <div class="consent-req-note">※ 請務必勾選上方同意方塊，同意後才能完成報名確認。</div>
                 </div>
@@ -4322,16 +4350,23 @@
         ? '4️⃣ ✅ 法定代理人確認與同意事項 <span class="req-star">*</span>'
         : '2️⃣ ✅ 法定代理人確認與同意事項 <span class="req-star">*</span>';
 
+      const privacyNoticeEl = document.getElementById('confirmPrivacyNoticeText');
+      if (privacyNoticeEl) {
+        privacyNoticeEl.textContent = needIns
+          ? '本表單蒐集之學生及法定代理人個資（含姓名、身分證字號、出生年月日及聯絡方式），僅限高雄市立福山國民中學本次寒假營隊之活動聯繫、場地管理、緊急聯絡及辦理團體旅遊平安險之用，絕不挪作他用，並於活動結束及核銷完成後妥善保存或銷毀。'
+          : '本表單蒐集之學生及法定代理人個資（含姓名及聯絡方式），僅限高雄市立福山國民中學本次寒假營隊之活動聯繫、場地管理及緊急聯絡之用，絕不挪作他用，並於活動結束及核銷完成後妥善保存或銷毀。';
+      }
+
       document.getElementById('confirmConsentText').innerHTML = needIns
-        ? `<div>本人為上述學生之法定代理人，已詳閱並同意以下事項：</div>
+        ? `<div>本人為上述報名學生之法定代理人（父／母／監護人），已詳閱上述說明並同意以下事項：</div>
            <ol class="consent-list">
-             <li><strong>活動參與與投保</strong>：同意學生參加福山國中「116 年寒假科技體驗營」暨校外產業參訪活動，並授權學校使用上述出生年月日與身分證字號辦理本活動之團體旅遊平安保險（相關個資僅供本次投保使用，活動結束後將依個人資料保護法規定銷毀）。</li>
-             <li><strong>活動肖像授權</strong>：同意授權學校無償使用本次活動期間所拍攝之學生照片及影音紀錄，運用於學校官網、社群媒體（如 Facebook、Instagram 等）及教育成果展示、相關宣傳之用。</li>
+             <li><strong>活動參與與保險辦理</strong>：同意學生參加福山國中「116 年寒假科技體驗營」（含校外參觀行程），配合安全規範與放學接送，並同意學校蒐集及使用上述資料辦理團體旅遊平安險。</li>
+             <li><strong>活動肖像授權</strong>：同意授權學校無償使用本次活動拍攝之學生照片及影音紀錄，用於學校官網、社群媒體（如 Facebook、Instagram 等）及教育成果展示、相關宣傳。</li>
            </ol>`
-        : `<div>本人為上述學生之法定代理人，已詳閱並同意以下事項：</div>
+        : `<div>本人為上述報名學生之法定代理人（父／母／監護人），已詳閱上述說明並同意以下事項：</div>
            <ol class="consent-list">
              <li><strong>活動參與</strong>：同意學生參加福山國中「116 年寒假科技體驗營（AI 魔法光影師）」校內活動，並配合營隊安全規範與放學接送安排。</li>
-             <li><strong>活動肖像授權</strong>：同意授權學校無償使用本次活動期間所拍攝之學生照片及影音紀錄，運用於學校官網、社群媒體（如 Facebook、Instagram 等）及教育成果展示、相關宣傳之用。</li>
+             <li><strong>活動肖像授權</strong>：同意授權學校無償使用本次活動拍攝之學生照片及影音紀錄，用於學校官網、社群媒體（如 Facebook、Instagram 等）及教育成果展示、相關宣傳。</li>
            </ol>`;
 
       const consentCb = document.getElementById('confirmConsentCheck');
