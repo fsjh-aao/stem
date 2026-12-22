@@ -272,26 +272,26 @@
       },
       tech_0126: {
         id: 'tech_0126',
-        label: '梯次二｜1/26（二）自走車＆足球無人機＋大樹三和瓦窯',
-        shortName: '1/26 自走車＆無人機（大樹三和瓦窯）',
+        label: '梯次二｜1/26（二）自走車＆足球無人機＋岡山空軍教育展示館',
+        shortName: '1/26 自走車＆無人機（岡山空軍教育展示館）',
         admittedCount: 30,
         contactExt: '分機 11',
         dateText: '116 年 1 月 26 日（二）單日全天',
         timeText: '08:30－08:50 報到、09:00－16:00 課程與參訪（16:00 放學）',
-        locationText: '集合報到：福山國中川堂；上午實作：電腦教室；用餐：教室用餐；下午參訪：大樹三和瓦窯',
-        mealAndTripText: '12:00－12:50 教室用餐；13:00－16:00 高雄「參訪導覽」大樹三和瓦窯',
+        locationText: '集合報到：福山國中川堂；上午實作：電腦教室；用餐：教室用餐；下午參訪：岡山空軍教育展示館',
+        mealAndTripText: '12:00－12:50 教室用餐；13:00－16:00 高雄「參訪導覽」岡山空軍教育展示館',
         bringText: '請自備環保水壺、環保餐具與輕便背包，並穿著輕便服裝及運動鞋（下午外出參訪）。'
       },
       tech_0127: {
         id: 'tech_0127',
-        label: '梯次三｜1/27（三）自走車＆足球無人機＋岡山空軍教育展示館',
-        shortName: '1/27 自走車＆無人機（岡山空軍教育展示館）',
+        label: '梯次三｜1/27（三）自走車＆足球無人機＋大樹三和瓦窯',
+        shortName: '1/27 自走車＆無人機（大樹三和瓦窯）',
         admittedCount: 30,
         contactExt: '分機 11',
         dateText: '116 年 1 月 27 日（三）單日全天',
         timeText: '08:30－08:50 報到、09:00－16:00 課程與參訪（16:00 放學）',
-        locationText: '集合報到：福山國中川堂；上午實作：電腦教室；用餐：教室用餐；下午參訪：岡山空軍教育展示館',
-        mealAndTripText: '12:00－12:50 教室用餐；13:00－16:00 高雄「參訪導覽」岡山空軍教育展示館',
+        locationText: '集合報到：福山國中川堂；上午實作：電腦教室；用餐：教室用餐；下午參訪：大樹三和瓦窯',
+        mealAndTripText: '12:00－12:50 教室用餐；13:00－16:00 高雄「參訪導覽」大樹三和瓦窯',
         bringText: '請自備環保水壺、環保餐具與輕便背包，並穿著輕便服裝及運動鞋（下午外出參訪）。'
       }
     };
@@ -505,8 +505,8 @@
         subBar.className = 'sub-bar show';
         const techList = [
           { id: 'tech_0125', label: '梯次一：1/25 袋寶觀光工場' },
-          { id: 'tech_0126', label: '梯次二：1/26 大樹三和瓦窯' },
-          { id: 'tech_0127', label: '梯次三：1/27 岡山空軍展示館' }
+          { id: 'tech_0126', label: '梯次二：1/26 岡山空軍展示館' },
+          { id: 'tech_0127', label: '梯次三：1/27 大樹三和瓦窯' }
         ];
         subBar.innerHTML = '<span class="sub-label">切換單日梯次：</span>' + techList.map(t =>
           `<button type="button" onclick="techAdmittedCamp='${t.id}';render();" class="sub-btn ${techAdmittedCamp === t.id ? 'active' : ''}">${t.label}</button>`

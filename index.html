@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-21 13:23 -->
+<!-- 修訂日期時間：2026-12-22 15:08 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
@@ -962,13 +962,13 @@
       transition: all 0.18s ease;
     }
 
-    .camp-check-option input[type="checkbox"]:checked + .camp-check-card {
+    .camp-check-option input[type="checkbox"]:checked+.camp-check-card {
       background: #eff6ff;
       border-color: #2563eb;
       box-shadow: 0 3px 0 #bfdbfe;
     }
 
-    .camp-check-option input[type="checkbox"]:checked + .camp-check-card .camp-check-mark {
+    .camp-check-option input[type="checkbox"]:checked+.camp-check-card .camp-check-mark {
       background: #2563eb;
       border-color: #2563eb;
       color: #ffffff;
@@ -1072,10 +1072,25 @@
       border-radius: 999px;
     }
 
-    .overview-ai .overview-badge { background: #fef3c7; color: #b45309; }
-    .overview-day1 .overview-badge { background: #e0f2fe; color: #0369a1; }
-    .overview-day2 .overview-badge { background: #ffedd5; color: #c2410c; }
-    .overview-day3 .overview-badge { background: #e0e7ff; color: #4338ca; }
+    .overview-ai .overview-badge {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .overview-day1 .overview-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .overview-day2 .overview-badge {
+      background: #ffedd5;
+      color: #c2410c;
+    }
+
+    .overview-day3 .overview-badge {
+      background: #e0e7ff;
+      color: #4338ca;
+    }
 
     .overview-quota {
       font-size: 0.84rem;
@@ -1246,8 +1261,13 @@
       color: #1d4ed8;
     }
 
-    .trip-card.trip-2 .trip-date { color: #c2410c; }
-    .trip-card.trip-3 .trip-date { color: #4338ca; }
+    .trip-card.trip-2 .trip-date {
+      color: #c2410c;
+    }
+
+    .trip-card.trip-3 .trip-date {
+      color: #4338ca;
+    }
 
     .trip-title {
       font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
@@ -1455,70 +1475,180 @@
     }
 
     @keyframes droneHover {
-      0%, 100% { transform: translate(0, 0) rotate(-3deg); }
-      50% { transform: translate(4px, -11px) rotate(4deg); }
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(-3deg);
+      }
+
+      50% {
+        transform: translate(4px, -11px) rotate(4deg);
+      }
     }
 
     @keyframes droneTurboFlight {
-      0% { transform: translate(0, 0) rotate(-8deg) scale(1.03); }
-      25% { transform: translate(12px, -14px) rotate(8deg) scale(1.06); }
-      50% { transform: translate(-8px, -8px) rotate(-10deg) scale(1.03); }
-      75% { transform: translate(10px, -16px) rotate(6deg) scale(1.06); }
-      100% { transform: translate(0, 0) rotate(-8deg) scale(1.03); }
+      0% {
+        transform: translate(0, 0) rotate(-8deg) scale(1.03);
+      }
+
+      25% {
+        transform: translate(12px, -14px) rotate(8deg) scale(1.06);
+      }
+
+      50% {
+        transform: translate(-8px, -8px) rotate(-10deg) scale(1.03);
+      }
+
+      75% {
+        transform: translate(10px, -16px) rotate(6deg) scale(1.06);
+      }
+
+      100% {
+        transform: translate(0, 0) rotate(-8deg) scale(1.03);
+      }
     }
 
     @keyframes rotorSpin {
-      0% { transform: scaleX(1); opacity: 0.95; }
-      50% { transform: scaleX(0.28); opacity: 0.45; }
-      100% { transform: scaleX(1); opacity: 0.95; }
+      0% {
+        transform: scaleX(1);
+        opacity: 0.95;
+      }
+
+      50% {
+        transform: scaleX(0.28);
+        opacity: 0.45;
+      }
+
+      100% {
+        transform: scaleX(1);
+        opacity: 0.95;
+      }
     }
 
     @keyframes ledPulse {
-      0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px #fde047); }
-      50% { opacity: 0.45; filter: drop-shadow(0 0 8px #f59e0b); }
+
+      0%,
+      100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 2px #fde047);
+      }
+
+      50% {
+        opacity: 0.45;
+        filter: drop-shadow(0 0 8px #f59e0b);
+      }
     }
 
     @keyframes sparkleTwinkle {
-      0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.55; }
-      50% { transform: scale(1.25) rotate(20deg); opacity: 1; }
+
+      0%,
+      100% {
+        transform: scale(0.8) rotate(0deg);
+        opacity: 0.55;
+      }
+
+      50% {
+        transform: scale(1.25) rotate(20deg);
+        opacity: 1;
+      }
     }
 
     @keyframes shadowScale {
-      0%, 100% { transform: scaleX(1); opacity: 0.24; }
-      50% { transform: scaleX(0.75); opacity: 0.12; }
+
+      0%,
+      100% {
+        transform: scaleX(1);
+        opacity: 0.24;
+      }
+
+      50% {
+        transform: scaleX(0.75);
+        opacity: 0.12;
+      }
     }
 
     @keyframes mbotCruise {
-      0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(8px, -2px); }
-      50% { transform: translate(14px, 0); }
-      75% { transform: translate(5px, -1.5px); }
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      25% {
+        transform: translate(8px, -2px);
+      }
+
+      50% {
+        transform: translate(14px, 0);
+      }
+
+      75% {
+        transform: translate(5px, -1.5px);
+      }
     }
 
     @keyframes mbotTurboSprint {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      35% { transform: translate(18px, -3px) rotate(-2.5deg); }
-      70% { transform: translate(10px, -1px) rotate(1deg); }
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      35% {
+        transform: translate(18px, -3px) rotate(-2.5deg);
+      }
+
+      70% {
+        transform: translate(10px, -1px) rotate(1deg);
+      }
     }
 
     @keyframes roadScroll {
-      from { stroke-dashoffset: 0; }
-      to { stroke-dashoffset: 24; }
+      from {
+        stroke-dashoffset: 0;
+      }
+
+      to {
+        stroke-dashoffset: 24;
+      }
     }
 
     @keyframes sonarPulse {
-      0% { opacity: 0.9; transform: translateX(0) scale(0.8); }
-      100% { opacity: 0; transform: translateX(14px) scale(1.35); }
+      0% {
+        opacity: 0.9;
+        transform: translateX(0) scale(0.8);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(14px) scale(1.35);
+      }
     }
 
     @keyframes speedStreak {
-      0% { transform: translateX(6px); opacity: 0.95; }
-      100% { transform: translateX(-10px); opacity: 0.25; }
+      0% {
+        transform: translateX(6px);
+        opacity: 0.95;
+      }
+
+      100% {
+        transform: translateX(-10px);
+        opacity: 0.25;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .drone-float, .drone-rotor, .drone-core-led, .drone-sparkle, .drone-shadow,
-      .mbot-drive, .mbot-road, .mbot-sonar, .mbot-antenna-tip, .turbo-speed-lines {
+
+      .drone-float,
+      .drone-rotor,
+      .drone-core-led,
+      .drone-sparkle,
+      .drone-shadow,
+      .mbot-drive,
+      .mbot-road,
+      .mbot-sonar,
+      .mbot-antenna-tip,
+      .turbo-speed-lines {
         animation: none !important;
       }
     }
@@ -2332,14 +2462,14 @@
       margin-top: 3px;
     }
 
-    .decision-option input[value="confirm"]:checked + .decision-box {
+    .decision-option input[value="confirm"]:checked+.decision-box {
       background: #f0fdf4;
       border-color: #16a34a;
       color: #15803d;
       box-shadow: 0 4px 0 #bbf7d0;
     }
 
-    .decision-option input[value="decline"]:checked + .decision-box {
+    .decision-option input[value="decline"]:checked+.decision-box {
       background: #fef2f2;
       border-color: #dc2626;
       color: #b91c1c;
@@ -2365,8 +2495,13 @@
       min-height: 1.3em;
     }
 
-    .id-check-hint.ok { color: #15803d; }
-    .id-check-hint.err { color: #dc2626; }
+    .id-check-hint.ok {
+      color: #15803d;
+    }
+
+    .id-check-hint.err {
+      color: #dc2626;
+    }
 
     .privacy-notice-box {
       background: #f8fafc;
@@ -2702,7 +2837,8 @@
               🔧 目前為預覽測試模式（送出不會寫入正式試算表），方便檢視全天／半天回報介面與同意事項確認效果。
             </div>
 
-            <div id="confirmLoadingBox" style="text-align: center; padding: 34px 16px; color: #475569; font-weight: 700;">
+            <div id="confirmLoadingBox"
+              style="text-align: center; padding: 34px 16px; color: #475569; font-weight: 700;">
               ⏳ 正在讀取您的專屬錄取資料，請稍候…
             </div>
 
@@ -2715,7 +2851,8 @@
               <h3 id="confirmDoneTitle"></h3>
               <p id="confirmDoneMessage"></p>
               <div id="confirmEditAgainWrap" style="margin-top: 16px; display: none;">
-                <button type="button" class="secondary-switch-btn" onclick="reopenConfirmFormForEdit()">✏️ 於期限內修改回報資料</button>
+                <button type="button" class="secondary-switch-btn" onclick="reopenConfirmFormForEdit()">✏️
+                  於期限內修改回報資料</button>
               </div>
             </div>
 
@@ -2733,14 +2870,16 @@
                 <div class="confirm-section-title">1️⃣ 請選擇是否確定參加本次營隊 <span class="req-star">*</span></div>
                 <div class="decision-grid">
                   <label class="decision-option">
-                    <input type="radio" name="confirmDecision" value="confirm" onchange="handleConfirmDecisionChange()" required>
+                    <input type="radio" name="confirmDecision" value="confirm" onchange="handleConfirmDecisionChange()"
+                      required>
                     <div class="decision-box">
                       ✅ 確定參加
                       <small>保留錄取資格並填寫下方確認資料</small>
                     </div>
                   </label>
                   <label class="decision-option">
-                    <input type="radio" name="confirmDecision" value="decline" onchange="handleConfirmDecisionChange()" required>
+                    <input type="radio" name="confirmDecision" value="decline" onchange="handleConfirmDecisionChange()"
+                      required>
                     <div class="decision-box">
                       ❌ 放棄名額
                       <small>不克參加，釋出名額給備取同學</small>
@@ -2776,7 +2915,8 @@
 
                 <!-- 保險資料（僅全天外出參訪梯次顯示） -->
                 <div id="confirmInsuranceBlock" class="confirm-section-block" style="display: none;">
-                  <div class="confirm-section-title">3️⃣ 🛡️ 學生投保資料 <span class="label-sub">（僅供本次外出參訪辦理團體旅遊平安保險使用）</span></div>
+                  <div class="confirm-section-title">3️⃣ 🛡️ 學生投保資料 <span
+                      class="label-sub">（僅供本次外出參訪辦理團體旅遊平安保險使用）</span></div>
                   <div class="confirm-two-col">
                     <div class="form-group">
                       <label class="form-label" for="confirmDob">學生出生年月日 <span class="req-star">*</span></label>
@@ -2784,7 +2924,10 @@
                     </div>
                     <div class="form-group">
                       <label class="form-label" for="confirmNationalId">學生身分證字號 <span class="req-star">*</span></label>
-                      <input type="text" id="confirmNationalId" class="form-input" placeholder="例如：E123456789" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800;" oninput="handleConfirmIdInput()">
+                      <input type="text" id="confirmNationalId" class="form-input" placeholder="例如：E123456789"
+                        maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false"
+                        style="text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800;"
+                        oninput="handleConfirmIdInput()">
                       <div class="id-check-hint" id="confirmIdHint"></div>
                     </div>
                   </div>
@@ -2792,14 +2935,18 @@
 
                 <!-- 法定代理人確認與同意事項 -->
                 <div class="confirm-section-block">
-                  <div class="confirm-section-title" id="confirmGuardianStepTitle">4️⃣ ✅ 法定代理人確認與同意事項 <span class="req-star">*</span></div>
+                  <div class="confirm-section-title" id="confirmGuardianStepTitle">4️⃣ ✅ 法定代理人確認與同意事項 <span
+                      class="req-star">*</span></div>
                   <div class="confirm-two-col">
                     <div class="form-group">
-                      <label class="form-label" for="confirmGuardianName">法定代理人姓名 <span class="req-star">*</span></label>
-                      <input type="text" id="confirmGuardianName" class="form-input" placeholder="法定代理人中文全名" maxlength="20">
+                      <label class="form-label" for="confirmGuardianName">法定代理人姓名 <span
+                          class="req-star">*</span></label>
+                      <input type="text" id="confirmGuardianName" class="form-input" placeholder="法定代理人中文全名"
+                        maxlength="20">
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="confirmGuardianRelation">與學生之關係 <span class="req-star">*</span></label>
+                      <label class="form-label" for="confirmGuardianRelation">與學生之關係 <span
+                          class="req-star">*</span></label>
                       <select id="confirmGuardianRelation" class="form-input">
                         <option value="父">父親</option>
                         <option value="母">母親</option>
@@ -2810,7 +2957,8 @@
 
                   <div class="privacy-notice-box" id="confirmPrivacyNoticeBox">
                     <div class="privacy-notice-title">【個人資料蒐集與活動同意聲明】</div>
-                    <div id="confirmPrivacyNoticeText">本表單蒐集之學生及法定代理人個人資料，僅限高雄市立福山國民中學本次寒假營隊之活動聯繫、場地管理、緊急聯絡及保險辦理之用，絕不挪作他用，並於活動結束及核銷完成後妥善保存或銷毀。</div>
+                    <div id="confirmPrivacyNoticeText">
+                      本表單蒐集之學生及法定代理人個人資料，僅限高雄市立福山國民中學本次寒假營隊之活動聯繫、場地管理、緊急聯絡及保險辦理之用，絕不挪作他用，並於活動結束及核銷完成後妥善保存或銷毀。</div>
                   </div>
 
                   <label class="consent-box" id="confirmConsentBox">
@@ -2892,7 +3040,8 @@
                       class="label-sub">（錄取通知信箱）</span></label>
                   <div class="email-otp-row">
                     <input type="email" id="email" class="form-input" placeholder="例如：parent@example.com"
-                      maxlength="100" autocomplete="email" autocapitalize="off" spellcheck="false" oninput="handleEmailInputChange()" required>
+                      maxlength="100" autocomplete="email" autocapitalize="off" spellcheck="false"
+                      oninput="handleEmailInputChange()" required>
                     <button type="button" class="otp-send-btn" id="sendOtpBtn" onclick="requestEmailOtp()">📩
                       寄送驗證碼</button>
                   </div>
@@ -2947,7 +3096,7 @@
                     <div class="camp-check-card">
                       <span class="camp-check-mark">✓</span>
                       <div class="camp-check-body">
-                        <div class="camp-check-name">🧱 梯次二：自走車＆足球無人機＋大樹三和瓦窯</div>
+                        <div class="camp-check-name">✈️ 梯次二：自走車＆足球無人機＋岡山空軍教育展示館</div>
                         <div class="camp-check-meta">1/26（二）單日全天 08:30–16:00（含午餐）・錄取 30 名</div>
                         <span class="camp-check-count" id="formCount_tech_0126">目前登記：載入中…</span>
                       </div>
@@ -2959,7 +3108,7 @@
                     <div class="camp-check-card">
                       <span class="camp-check-mark">✓</span>
                       <div class="camp-check-body">
-                        <div class="camp-check-name">✈️ 梯次三：自走車＆足球無人機＋岡山空軍教育展示館</div>
+                        <div class="camp-check-name">🧱 梯次三：自走車＆足球無人機＋大樹三和瓦窯</div>
                         <div class="camp-check-meta">1/27（三）單日全天 08:30–16:00（含午餐）・錄取 30 名</div>
                         <span class="camp-check-count" id="formCount_tech_0127">目前登記：載入中…</span>
                       </div>
@@ -2967,7 +3116,9 @@
                   </label>
                 </div>
 
-                <div class="camp-select-note">⚠️ <strong>重要抽籤規則</strong>：同一位學生可自由複選多個梯次以增加中籤機會，但為讓更多同學都有機會參加，<strong>系統抽籤時每位學生最多只會錄取 1 個梯次</strong>！</div>
+                <div class="camp-select-note">⚠️
+                  <strong>重要抽籤規則</strong>：同一位學生可自由複選多個梯次以增加中籤機會，但為讓更多同學都有機會參加，<strong>系統抽籤時每位學生最多只會錄取 1 個梯次</strong>！
+                </div>
               </div>
             </div>
 
@@ -3021,12 +3172,13 @@
             <div class="form-group col-3">
               <label class="form-label" for="phone">家長聯絡手機 <span class="req-star">*</span> <span
                   class="label-sub">（緊急聯繫用）</span></label>
-              <input type="tel" id="phone" class="form-input" placeholder="10 碼手機，如：0912345678" inputmode="numeric" pattern="^09\d{8}$"
-                maxlength="10" required>
+              <input type="tel" id="phone" class="form-input" placeholder="10 碼手機，如：0912345678" inputmode="numeric"
+                pattern="^09\d{8}$" maxlength="10" required>
             </div>
 
             <div class="form-group full-width">
-              <label class="form-label">放學接送方式 <span class="req-star">*</span> <span class="label-sub">（AI 燈光畫 12:00 放學 ／ 單日三梯次 16:00 放學）</span></label>
+              <label class="form-label">放學接送方式 <span class="req-star">*</span> <span class="label-sub">（AI 燈光畫 12:00 放學
+                  ／ 單日三梯次 16:00 放學）</span></label>
               <div class="radio-cards">
                 <label class="radio-option">
                   <input type="radio" name="pickupMethod" value="家長親自接送" required>
@@ -3132,7 +3284,8 @@
               <span class="sticker-pill sticker-green">🎁 專屬作品帶回家</span>
             </div>
             <div class="intro-cta-row">
-              <button type="button" class="quick-reg-btn" onclick="selectCampAndGoForm('ai_lightbox')">📝 登記 AI 魔法光影師 →</button>
+              <button type="button" class="quick-reg-btn" onclick="selectCampAndGoForm('ai_lightbox')">📝 登記 AI 魔法光影師
+                →</button>
               <span class="info-quota-pill" id="infoCount_ai_lightbox">⏳ 讀取登記人數中（錄取 15 名）</span>
             </div>
           </div>
@@ -3295,7 +3448,8 @@
 
         <div class="tab-bottom-actions">
           <button type="button" class="submit-btn" onclick="selectCampAndGoForm('ai_lightbox')">📝 登記 AI 魔法光影師</button>
-          <button type="button" class="secondary-switch-btn" onclick="switchTab('tech', true)">🤖 看自走車＆無人機（3梯次）→</button>
+          <button type="button" class="secondary-switch-btn" onclick="switchTab('tech', true)">🤖
+            看自走車＆無人機（3梯次）→</button>
         </div>
       </div>
 
@@ -3304,57 +3458,63 @@
         <div class="tech-showcase" id="techShowcase">
           <div class="tech-illus-wrap" onclick="toggleTechTurbo()" title="點擊啟動自走車與無人機加速模式">
             <!-- 互動動態插畫：M-Bot 自走車 × 球型足球無人機 -->
-            <svg class="tech-illus-svg" viewBox="0 0 248 188" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="M-Bot 自走車與足球無人機互動動畫插畫">
+            <svg class="tech-illus-svg" viewBox="0 0 248 188" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+              aria-label="M-Bot 自走車與足球無人機互動動畫插畫">
               <!-- 背景科技光暈 -->
-              <circle cx="72" cy="118" r="52" fill="#DBEAFE" fill-opacity="0.72"/>
-              <circle cx="176" cy="64" r="46" fill="#E0E7FF" fill-opacity="0.82"/>
+              <circle cx="72" cy="118" r="52" fill="#DBEAFE" fill-opacity="0.72" />
+              <circle cx="176" cy="64" r="46" fill="#E0E7FF" fill-opacity="0.82" />
               <!-- 無人機地面投影 -->
-              <ellipse class="drone-shadow" cx="176" cy="116" rx="24" ry="5" fill="#4338CA"/>
+              <ellipse class="drone-shadow" cx="176" cy="116" rx="24" ry="5" fill="#4338CA" />
 
               <!-- 足球無人機（右上：懸浮＋旋翼旋轉＋星光） -->
               <g transform="translate(124, 14)">
                 <g class="drone-float">
-                  <circle cx="52" cy="48" r="35" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3.5"/>
-                  <ellipse cx="52" cy="48" rx="35" ry="14" stroke="#818CF8" stroke-width="2.2"/>
-                  <ellipse cx="52" cy="48" rx="14" ry="35" stroke="#818CF8" stroke-width="2.2"/>
+                  <circle cx="52" cy="48" r="35" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3.5" />
+                  <ellipse cx="52" cy="48" rx="35" ry="14" stroke="#818CF8" stroke-width="2.2" />
+                  <ellipse cx="52" cy="48" rx="14" ry="35" stroke="#818CF8" stroke-width="2.2" />
                   <!-- 旋翼與核心 -->
-                  <rect x="33" y="42" width="38" height="12" rx="6" fill="#4338CA"/>
-                  <circle class="drone-core-led" cx="52" cy="48" r="5" fill="#FDE047"/>
-                  <ellipse class="drone-rotor" cx="32" cy="34" rx="12" ry="3.5" fill="#38BDF8"/>
-                  <ellipse class="drone-rotor" cx="72" cy="34" rx="12" ry="3.5" fill="#38BDF8"/>
+                  <rect x="33" y="42" width="38" height="12" rx="6" fill="#4338CA" />
+                  <circle class="drone-core-led" cx="52" cy="48" r="5" fill="#FDE047" />
+                  <ellipse class="drone-rotor" cx="32" cy="34" rx="12" ry="3.5" fill="#38BDF8" />
+                  <ellipse class="drone-rotor" cx="72" cy="34" rx="12" ry="3.5" fill="#38BDF8" />
                   <!-- 飛行星光 -->
-                  <path class="drone-sparkle" d="M92 20L94 25L99 27L94 29L92 34L90 29L85 27L90 25L92 20Z" fill="#F59E0B"/>
-                  <circle class="drone-sparkle" cx="12" cy="22" r="3" fill="#38BDF8"/>
+                  <path class="drone-sparkle" d="M92 20L94 25L99 27L94 29L92 34L90 29L85 27L90 25L92 20Z"
+                    fill="#F59E0B" />
+                  <circle class="drone-sparkle" cx="12" cy="22" r="3" fill="#38BDF8" />
                 </g>
               </g>
 
               <!-- 地面行駛軌道線（捲動動畫） -->
-              <path class="mbot-road" d="M10 166H146" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="7 5"/>
+              <path class="mbot-road" d="M10 166H146" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round"
+                stroke-dasharray="7 5" />
 
               <!-- M-Bot 自走車（左下：巡航＋超音波雷達＋加速風線） -->
               <g transform="translate(12, 78)">
                 <g class="mbot-drive">
                   <!-- 加速模式風速線 -->
                   <g class="turbo-speed-lines">
-                    <path d="M-8 34H8M-12 46H6M-6 58H8" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M-8 34H8M-12 46H6M-6 58H8" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" />
                   </g>
                   <!-- 超音波感測雷達波（向右發射） -->
-                  <path class="mbot-sonar" d="M104 35C110 39 110 47 104 51" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
-                  <path class="mbot-sonar mbot-sonar-2" d="M111 31C119 37 119 49 111 55" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round"/>
+                  <path class="mbot-sonar" d="M104 35C110 39 110 47 104 51" stroke="#38BDF8" stroke-width="2.6"
+                    stroke-linecap="round" />
+                  <path class="mbot-sonar mbot-sonar-2" d="M111 31C119 37 119 49 111 55" stroke="#0EA5E9"
+                    stroke-width="2.2" stroke-linecap="round" />
                   <!-- 車身 -->
-                  <rect x="16" y="24" width="84" height="44" rx="14" fill="#0284C7" stroke="#0369A1" stroke-width="3"/>
-                  <rect x="26" y="32" width="64" height="22" rx="8" fill="#E0F2FE"/>
+                  <rect x="16" y="24" width="84" height="44" rx="14" fill="#0284C7" stroke="#0369A1" stroke-width="3" />
+                  <rect x="26" y="32" width="64" height="22" rx="8" fill="#E0F2FE" />
                   <!-- 超音波雙眼感測器 -->
-                  <circle cx="44" cy="43" r="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
-                  <circle cx="46" cy="41" r="2.5" fill="#FFFFFF"/>
-                  <circle cx="72" cy="43" r="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
-                  <circle cx="74" cy="41" r="2.5" fill="#FFFFFF"/>
+                  <circle cx="44" cy="43" r="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" />
+                  <circle cx="46" cy="41" r="2.5" fill="#FFFFFF" />
+                  <circle cx="72" cy="43" r="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" />
+                  <circle cx="74" cy="41" r="2.5" fill="#FFFFFF" />
                   <!-- 可愛天線 -->
-                  <path d="M58 24V12" stroke="#0369A1" stroke-width="3" stroke-linecap="round"/>
-                  <circle class="mbot-antenna-tip" cx="58" cy="10" r="4.5" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+                  <path d="M58 24V12" stroke="#0369A1" stroke-width="3" stroke-linecap="round" />
+                  <circle class="mbot-antenna-tip" cx="58" cy="10" r="4.5" fill="#FBBF24" stroke="#B45309"
+                    stroke-width="2" />
                   <!-- 雙輪 -->
-                  <rect x="12" y="60" width="22" height="24" rx="7" fill="#1E293B"/>
-                  <rect x="82" y="60" width="22" height="24" rx="7" fill="#1E293B"/>
+                  <rect x="12" y="60" width="22" height="24" rx="7" fill="#1E293B" />
+                  <rect x="82" y="60" width="22" height="24" rx="7" fill="#1E293B" />
                 </g>
               </g>
             </svg>
@@ -3364,7 +3524,8 @@
           <div class="intro-text-col">
             <span class="tech-collab-tag">🤝 高雄市立高級工業職業學校 × 福山國中 產業參訪與職業試探計畫</span>
             <p class="intro-lead" style="margin-bottom: 8px;">
-              上午雙重科技實作一次滿足！採 <strong>A、B 分組輪流體驗</strong>，每位同學都能同時操作 <strong>M-Bot 自走車程式控制</strong>與<strong>足球無人機飛行競技</strong>，中午教室用餐後，下午出發精彩校外產業參訪！
+              上午雙重科技實作一次滿足！採 <strong>A、B 分組輪流體驗</strong>，每位同學都能同時操作 <strong>M-Bot
+                自走車程式控制</strong>與<strong>足球無人機飛行競技</strong>，中午教室用餐後，下午出發精彩校外產業參訪！
             </p>
             <div class="day-schedule-grid">
               <div class="schedule-step">
@@ -3389,7 +3550,8 @@
               </div>
             </div>
             <div class="instructor-note">
-              👨‍🏫 <strong>專業師資團隊</strong>：M-Bot 自走車（A 組曾維雄老師、B 組蕭玟聖老師）｜足球無人機（A 組安索斯科技葉國松講師、B 組曾子醴老師）｜下午參訪帶隊（曾維雄老師、蕭玟聖老師）
+              👨‍🏫 <strong>專業師資團隊</strong>：M-Bot 自走車（A 組曾維雄老師、B 組蕭玟聖老師）｜足球無人機（A 組安索斯科技葉國松講師、B
+              組曾子醴老師）｜下午參訪帶隊（曾維雄老師、蕭玟聖老師）
             </div>
           </div>
         </div>
@@ -3403,25 +3565,28 @@
             <div class="trip-desc">抽籤錄取 <strong>40 人</strong>（AB 組各 20 人）。上午雙科技實作＋教室用餐，下午前往袋寶觀光工場體驗袋包工藝導覽與實作！</div>
             <div class="trip-footer">
               <span class="overview-count-pill" id="infoCount_tech_0125">📌 開放登記中</span>
-              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0125')">📝 選此梯次報名 →</button>
+              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0125')">📝 選此梯次報名
+                →</button>
             </div>
           </div>
           <div class="trip-card trip-2">
             <div class="trip-date">📅 梯次二｜116 年 1 月 26 日（二）</div>
-            <div class="trip-title">🧱 大樹三和瓦窯「參訪導覽」</div>
-            <div class="trip-desc">抽籤錄取 <strong>30 人</strong>（AB 組各 15 人）。上午雙科技實作＋教室用餐，下午走訪百年傳統磚瓦工藝文化「大樹三和瓦窯」！</div>
+            <div class="trip-title">✈️ 岡山空軍教育展示館「參訪導覽」</div>
+            <div class="trip-desc">抽籤錄取 <strong>30 人</strong>（AB 組各 15 人）。上午雙科技實作＋教室用餐，下午參訪岡山航空教育展示館探索航太科技！</div>
             <div class="trip-footer">
               <span class="overview-count-pill" id="infoCount_tech_0126">📌 開放登記中</span>
-              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0126')">📝 選此梯次報名 →</button>
+              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0126')">📝 選此梯次報名
+                →</button>
             </div>
           </div>
           <div class="trip-card trip-3">
             <div class="trip-date">📅 梯次三｜116 年 1 月 27 日（三）</div>
-            <div class="trip-title">✈️ 岡山空軍教育展示館「參訪導覽」</div>
-            <div class="trip-desc">抽籤錄取 <strong>30 人</strong>（AB 組各 15 人）。上午雙科技實作＋教室用餐，下午參訪岡山航空教育展示館探索航太科技！</div>
+            <div class="trip-title">🧱 大樹三和瓦窯「參訪導覽」</div>
+            <div class="trip-desc">抽籤錄取 <strong>30 人</strong>（AB 組各 15 人）。上午雙科技實作＋教室用餐，下午走訪百年傳統磚瓦工藝文化「大樹三和瓦窯」！</div>
             <div class="trip-footer">
               <span class="overview-count-pill" id="infoCount_tech_0127">📌 開放登記中</span>
-              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0127')">📝 選此梯次報名 →</button>
+              <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0127')">📝 選此梯次報名
+                →</button>
             </div>
           </div>
         </div>
@@ -3490,7 +3655,8 @@
 
         <div class="tab-bottom-actions">
           <button type="button" class="submit-btn" onclick="switchTab('form', true)">📝 立即前往登記報名</button>
-          <button type="button" class="secondary-switch-btn" onclick="switchTab('ai', true)">✨ 看 AI 魔法光影師（三天上午）→</button>
+          <button type="button" class="secondary-switch-btn" onclick="switchTab('ai', true)">✨ 看 AI
+            魔法光影師（三天上午）→</button>
         </div>
       </div>
     </div>
@@ -4296,7 +4462,7 @@
       const stopDraw = (e) => {
         if (!sigIsDrawing) return;
         sigIsDrawing = false;
-        try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        try { canvas.releasePointerCapture(e.pointerId); } catch (err) { }
       };
       canvas.addEventListener('pointerup', stopDraw);
       canvas.addEventListener('pointercancel', stopDraw);
