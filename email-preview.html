@@ -1,13 +1,21 @@
 <!-- 修訂日期時間：2026-12-16 00:05 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Email 通知信預覽｜福山國中 116 年寒假科技體驗營</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+    rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
       background: linear-gradient(180deg, #fffdf9 0%, #f4faff 100%);
@@ -202,13 +210,26 @@
     }
 
     @media (max-width: 640px) {
-      .top-panel { padding: 15px 14px; }
-      .mail-meta { padding: 14px; }
-      .mail-canvas { padding: 14px 10px 22px; }
-      .tab-btn { font-size: 0.84rem; padding: 7px 12px; }
+      .top-panel {
+        padding: 15px 14px;
+      }
+
+      .mail-meta {
+        padding: 14px;
+      }
+
+      .mail-canvas {
+        padding: 14px 10px 22px;
+      }
+
+      .tab-btn {
+        font-size: 0.84rem;
+        padding: 7px 12px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
     <div class="top-panel">
@@ -252,6 +273,9 @@
         shortName: 'AI 魔法光影師',
         admittedCount: 15,
         contactExt: '分機 16',
+        requiresInsurance: false,
+        eligibleGrades: [6],
+        ineligibleReasonText: '因本營隊課程性質涉及進階數位操作與木框燈光畫組裝，本次僅限國小六年級學生錄取',
         dateText: '116 年 1 月 25 日（一）至 1 月 27 日（三），共三天',
         timeText: '每日上午 09:00 － 12:00（建議 08:45－09:00 報到）',
         locationText: '高雄市立福山國民中學 4F 電腦教室',
@@ -264,6 +288,9 @@
         shortName: '1/25 自走車＆無人機（袋寶觀光工場）',
         admittedCount: 40,
         contactExt: '分機 11',
+        requiresInsurance: true,
+        eligibleGrades: [6, 5],
+        ineligibleReasonText: '因本營隊課程性質涵蓋程式控制、足球無人機操作及校外產業參訪行程，考量學習銜接與活動安全，本次僅限國小五、六年級學生錄取',
         dateText: '116 年 1 月 25 日（一）單日全天',
         timeText: '08:30－08:50 報到、09:00－16:00 課程與參訪（16:00 放學）',
         locationText: '集合報到：福山國中川堂；上午實作：電腦教室；用餐：教室用餐；下午參訪：袋寶觀光工場',
@@ -276,6 +303,9 @@
         shortName: '1/26 自走車＆無人機（岡山空軍教育展示館）',
         admittedCount: 30,
         contactExt: '分機 11',
+        requiresInsurance: true,
+        eligibleGrades: [6, 5],
+        ineligibleReasonText: '因本營隊課程性質涵蓋程式控制、足球無人機操作及校外產業參訪行程，考量學習銜接與活動安全，本次僅限國小五、六年級學生錄取',
         dateText: '116 年 1 月 26 日（二）單日全天',
         timeText: '08:30－08:50 報到、09:00－16:00 課程與參訪（16:00 放學）',
         locationText: '集合報到：福山國中川堂；上午實作：電腦教室；用餐：教室用餐；下午參訪：岡山空軍教育展示館',
@@ -288,6 +318,9 @@
         shortName: '1/27 自走車＆無人機（大樹三和瓦窯）',
         admittedCount: 30,
         contactExt: '分機 11',
+        requiresInsurance: true,
+        eligibleGrades: [6, 5],
+        ineligibleReasonText: '因本營隊課程性質涵蓋程式控制、足球無人機操作及校外產業參訪行程，考量學習銜接與活動安全，本次僅限國小五、六年級學生錄取',
         dateText: '116 年 1 月 27 日（三）單日全天',
         timeText: '08:30－08:50 報到、09:00－16:00 課程與參訪（16:00 放學）',
         locationText: '集合報到：福山國中川堂；上午實作：電腦教室；用餐：教室用餐；下午參訪：大樹三和瓦窯',
@@ -301,13 +334,19 @@
       { id: 'confirm', label: '2. 📋 登記報名通知信' },
       { id: 'admitted_ai', label: '3. 🎉 錄取信（AI 光影）' },
       { id: 'admitted_tech', label: '4. 🎉 錄取信（自走車＆無人機）' },
-      { id: 'not_admitted', label: '5. 📩 未錄取感謝信' }
+      { id: 'not_admitted', label: '5. 📩 單梯備取通知信' },
+      { id: 'ineligible', label: '6. 🚫 不符年級資格信' },
+      { id: 'combined_not_admitted', label: '7. 📑 多梯未錄取合併信' },
+      { id: 'confirm_receipt', label: '8. ✅ 報到確認完成信' }
     ];
 
-    let activeTab = 'otp';
+    let activeTab = 'ineligible';
     let confirmMode = 'both';
     let techAdmittedCamp = 'tech_0125';
     let notAdmittedCamp = 'ai_lightbox';
+    let ineligibleCamp = 'ai_lightbox';
+    let combinedMode = 'mixed_g5';
+    let receiptMode = 'full';
 
     // 與 Code.gs 完全一致的統一信件外框（同網頁配色、字體與勿直接回覆提醒）
     function buildEmailShell(titleText, subtitleText, bodyInnerHtml, contactText) {
@@ -439,7 +478,100 @@
             <p style="margin: 0; font-size: 15px;">因本梯次實作名額有限（正取 <strong>${camp.admittedCount} 名</strong>），經公開隨機抽籤後本次未獲正取，系統已自動為同學保留<strong>備取候選資格</strong>。</p>
           </div>
           <div style="background: #fffbeb; border: 2px solid #fde68a; border-radius: 16px; padding: 14px 16px; font-size: 14px; color: #92400e;">
-            ✨ 若有正取同學放棄或逾期未回覆確認，系統將依備取順序自動遞補並另行以 <strong>Email</strong> 通知（遞補者同樣須於 2 天內完成確認）。再次感謝您的支持與參與！
+            ✨ 若有正取同學放棄或逾期未回覆確認，系統將依備取順序自動遞補並另行以 <strong>Email</strong> 通知（遞補者同樣須於 3 天內完成確認）。再次感謝您的支持與參與！
+          </div>
+        `,
+        campContact
+      );
+    }
+
+    function renderIneligibleHtml(camp) {
+      const campContact = `(07) 350-1581 ${camp.contactExt}`;
+      const futureText = (camp.eligibleGrades && camp.eligibleGrades.indexOf(5) < 0)
+        ? '期待未來同學升上六年級後，再來福山國中一起體驗精彩的科技營隊！'
+        : '期待未來同學升上高年級（五、六年級）後，再來福山國中一起參加精彩的科技營隊！';
+      return buildEmailShell(
+        '📋 營隊資格審查與抽籤結果通知',
+        `116 年寒假科技體驗營・${camp.shortName}`,
+        `
+          <p style="margin: 0 0 8px; font-size: 16px; color: #0f172a;"><strong>王大明</strong> 家長您好：</p>
+          <div style="background: #ffffff; border: 2px solid #93c5fd; border-radius: 18px; padding: 18px 20px; margin: 12px 0 16px;">
+            <p style="margin: 0 0 10px; font-size: 15px;">感謝您為 <strong>王小明</strong> 同學（福山國小）登記報名「<strong style="color: #1d4ed8;">${camp.label}</strong>」！</p>
+            <p style="margin: 0; font-size: 15px; line-height: 1.75;">${camp.ineligibleReasonText}，故本次未能列入錄取及備取名單，敬請見諒。</p>
+          </div>
+          <div style="background: #f0f9ff; border: 2px solid #bae6fd; border-radius: 16px; padding: 14px 16px; font-size: 14px; color: #0369a1;">
+            ✨ 非常感謝您的熱情支持與關注，${futureText}
+          </div>
+        `,
+        campContact
+      );
+    }
+
+    function renderCombinedNotAdmittedHtml(items) {
+      const uniqueExts = Array.from(new Set(items.map(it => it.camp.contactExt || '分機 16')));
+      const campContact = uniqueExts.length === 1
+        ? `(07) 350-1581 ${uniqueExts[0]}`
+        : '(07) 350-1581（AI 光影畫分機 16／自走車＆無人機分機 11）';
+      const hasWaitlist = items.some(it => !it.isGradeIneligible);
+      const htmlItems = items.map(it => {
+        const c = it.camp;
+        if (it.isGradeIneligible) {
+          return `
+            <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px 14px; margin: 8px 0;">
+              <p style="margin: 0 0 4px; font-weight: bold; color: #0f172a;">📌 ${c.label}</p>
+              <p style="margin: 0; font-size: 14px; color: #475569; line-height: 1.65;"><strong>結果：</strong>未能列入錄取及備取名單（${c.ineligibleReasonText}）。</p>
+            </div>
+          `;
+        }
+        return `
+          <div style="background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 12px 14px; margin: 8px 0;">
+            <p style="margin: 0 0 4px; font-weight: bold; color: #1d4ed8;">📌 ${c.label}</p>
+            <p style="margin: 0; font-size: 14px; color: #1e3a8a; line-height: 1.65;"><strong>結果：</strong>因正取名額有限（正取 ${c.admittedCount} 名），經公開隨機抽籤後本次未獲正取，已自動保留<strong>備取候選資格</strong>。</p>
+          </div>
+        `;
+      }).join('');
+      const closingHtml = hasWaitlist
+        ? `<div style="background: #fffbeb; border: 2px solid #fde68a; border-radius: 16px; padding: 14px 16px; font-size: 14px; color: #92400e;">✨ 若上述備取梯次有正取同學放棄或逾期未回覆確認，系統將依備取順序自動遞補並另行以 <strong>Email</strong> 通知（遞補者須於 3 天內完成確認）。再次感謝您的支持與參與！</div>`
+        : `<div style="background: #f0f9ff; border: 2px solid #bae6fd; border-radius: 16px; padding: 14px 16px; font-size: 14px; color: #0369a1;">✨ 非常感謝您的熱情支持與關注，期待未來同學升上高年級（五、六年級）後，再來福山國中一起參加精彩的科技營隊！</div>`;
+
+      return buildEmailShell(
+        '📋 營隊抽籤結果通知',
+        '116 年寒假科技體驗營・各梯次結果彙整',
+        `
+          <p style="margin: 0 0 8px; font-size: 16px; color: #0f172a;"><strong>王大明</strong> 家長您好：</p>
+          <p style="margin: 0 0 12px; font-size: 15px;">感謝您為 <strong>王小明</strong> 同學（福山國小）登記報名福山國中 116 年寒假科技體驗營！以下為同學本次登記梯次之抽籤結果彙整（共 ${items.length} 項）：</p>
+          <div style="margin: 10px 0 16px;">${htmlItems}</div>
+          ${closingHtml}
+        `,
+        campContact
+      );
+    }
+
+    function renderConfirmReceiptHtml(camp) {
+      const campContact = `(07) 350-1581 ${camp.contactExt}`;
+      const extraHtml = camp.requiresInsurance
+        ? `<p style="margin: 4px 0;"><strong>🍱 午餐葷素：</strong>葷食</p>
+           <p style="margin: 4px 0;"><strong>🛡️ 保險資料：</strong>生日 2014-05-12 ／ 身分證 E123***789（僅供校方投保使用）</p>`
+        : `<p style="margin: 4px 0;"><strong>📌 備註：</strong>本梯次為半天校內體驗營，免填保險與午餐資料。</p>`;
+      const consentSummaryText = camp.requiresInsurance
+        ? '已詳閱個資聲明並勾選同意：活動參與（含校外參觀、安全規範與接送）、蒐集使用個資辦理團體旅遊平安險（活動結束及核銷後妥善保存或銷毀），以及活動照片／影音授權學校官網與社群宣傳使用'
+        : '已詳閱個資聲明並勾選同意：校內活動參與（含安全規範與接送），以及活動照片／影音授權學校官網與社群宣傳使用（個資於活動結束及核銷後妥善保存或銷毀）';
+      return buildEmailShell(
+        '✅ 已完成錄取報到確認！',
+        `期待與您相見・${camp.shortName}`,
+        `
+          <p style="margin: 0 0 8px; font-size: 16px; color: #0f172a;"><strong>王大明</strong> 家長您好：</p>
+          <p style="margin: 0 0 14px; font-size: 15px;">系統已於 <strong>2026/12/31 10:15</strong> 收到 <strong>王小明</strong> 同學的錄取參與確認與法定代理人同意紀錄，報到資格已正式保留！</p>
+          <div style="background: #f0fdf4; border: 2px solid #86efac; border-radius: 18px; padding: 16px 18px; margin: 14px 0;">
+            <h4 style="margin: 0 0 8px; color: #166534; font-size: 15.5px;">📋 確認回報明細與行前提醒</h4>
+            <p style="margin: 4px 0;"><strong>📌 錄取梯次：</strong>${camp.label}</p>
+            <p style="margin: 4px 0;"><strong>📅 活動日期：</strong>${camp.dateText}</p>
+            <p style="margin: 4px 0;"><strong>⏰ 活動時間：</strong>${camp.timeText}</p>
+            <p style="margin: 4px 0;"><strong>📍 活動地點：</strong>${camp.locationText}</p>
+            ${extraHtml}
+            <p style="margin: 4px 0;"><strong>✅ 法定代理人確認：</strong>王大明（父）</p>
+            <p style="margin: 4px 0;"><strong>📋 同意事項紀錄：</strong>${consentSummaryText}</p>
+            <p style="margin: 4px 0;"><strong>🎒 攜帶物品：</strong>${camp.bringText}</p>
           </div>
         `,
         campContact
@@ -528,8 +660,67 @@
 
         const camp = CAMPS[notAdmittedCamp];
         subjectEl.textContent = `【抽籤結果通知】福山國中寒假科技體驗營《${camp.shortName}》`;
-        triggerEl.textContent = '12/28 抽籤後僅寄給「所有梯次皆未獲正取」者（說明已列備取候選，已錄取他梯者自動略過）';
+        triggerEl.textContent = '抽籤後寄給「僅報 1 梯且未獲正取、列入備取」之合格學生';
         canvasEl.innerHTML = renderNotAdmittedHtml(camp);
+      } else if (activeTab === 'ineligible') {
+        subBar.className = 'sub-bar show';
+        const opts = [
+          { id: 'ai_lightbox', label: 'AI 魔法光影師（限小六・分機 16）' },
+          { id: 'tech_0125', label: '自走車＆無人機（限小五小六・分機 11）' }
+        ];
+        subBar.innerHTML = '<span class="sub-label">切換梯次：</span>' + opts.map(o =>
+          `<button type="button" onclick="ineligibleCamp='${o.id}';render();" class="sub-btn ${ineligibleCamp === o.id ? 'active' : ''}">${o.label}</button>`
+        ).join('');
+
+        const camp = CAMPS[ineligibleCamp];
+        subjectEl.textContent = `【抽籤結果通知】福山國中寒假科技體驗營《${camp.shortName}》`;
+        triggerEl.textContent = '抽籤後寄給「單報 1 梯且不符年級資格」之學生（含課程性質說明，不列備取；若已於他梯錄取則不寄）';
+        canvasEl.innerHTML = renderIneligibleHtml(camp);
+      } else if (activeTab === 'combined_not_admitted') {
+        subBar.className = 'sub-bar show';
+        const modes = [
+          { id: 'mixed_g5', label: '情境 A（小五）：AI 不符資格＋自走車備取' },
+          { id: 'all_ineligible_g4', label: '情境 B（小四）：多梯皆不符年級資格' },
+          { id: 'all_waitlist_g6', label: '情境 C（小六）：多梯皆列備取' }
+        ];
+        subBar.innerHTML = '<span class="sub-label">切換合併情境：</span>' + modes.map(m =>
+          `<button type="button" onclick="combinedMode='${m.id}';render();" class="sub-btn ${combinedMode === m.id ? 'active' : ''}">${m.label}</button>`
+        ).join('');
+
+        const items = combinedMode === 'all_ineligible_g4'
+          ? [
+              { camp: CAMPS.ai_lightbox, isGradeIneligible: true },
+              { camp: CAMPS.tech_0125, isGradeIneligible: true },
+              { camp: CAMPS.tech_0126, isGradeIneligible: true },
+              { camp: CAMPS.tech_0127, isGradeIneligible: true }
+            ]
+          : combinedMode === 'all_waitlist_g6'
+            ? [
+                { camp: CAMPS.ai_lightbox, isGradeIneligible: false },
+                { camp: CAMPS.tech_0125, isGradeIneligible: false }
+              ]
+            : [
+                { camp: CAMPS.ai_lightbox, isGradeIneligible: true },
+                { camp: CAMPS.tech_0125, isGradeIneligible: false },
+                { camp: CAMPS.tech_0126, isGradeIneligible: false }
+              ];
+        subjectEl.textContent = '【抽籤結果通知】福山國中 116 年寒假科技體驗營';
+        triggerEl.textContent = '抽籤後寄給「報多梯但全數未錄取」之學生（自動合併成 1 封彙整信，確保每人最多只收 1 封信）';
+        canvasEl.innerHTML = renderCombinedNotAdmittedHtml(items);
+      } else if (activeTab === 'confirm_receipt') {
+        subBar.className = 'sub-bar show';
+        const modes = [
+          { id: 'full', label: '全天梯次（含午餐、保險遮碼、個資與肖像同意）' },
+          { id: 'half', label: '半天 AI 光影（免保險午餐、含肖像同意）' }
+        ];
+        subBar.innerHTML = '<span class="sub-label">切換梯次：</span>' + modes.map(m =>
+          `<button type="button" onclick="receiptMode='${m.id}';render();" class="sub-btn ${receiptMode === m.id ? 'active' : ''}">${m.label}</button>`
+        ).join('');
+
+        const camp = receiptMode === 'half' ? CAMPS.ai_lightbox : CAMPS.tech_0125;
+        subjectEl.textContent = `【✅ 錄取報到確認完成】福山國中寒假科技體驗營《${camp.shortName}》`;
+        triggerEl.textContent = '家長點擊錄取信專屬連結、勾選同意並送出確認參加後，系統立即自動寄出留存憑證';
+        canvasEl.innerHTML = renderConfirmReceiptHtml(camp);
       }
     }
 
@@ -541,4 +732,5 @@
     render();
   </script>
 </body>
+
 </html>
