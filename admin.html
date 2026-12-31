@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-22 15:08 -->
+<!-- 修訂日期時間：2026-12-31 09:05 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -808,6 +808,7 @@
             <option value="pending">⏳ 待回覆</option>
             <option value="expired">⏰ 已逾期未回</option>
             <option value="waitlist">📋 備取候選</option>
+            <option value="ineligible">🚫 不符年級資格</option>
             <option value="declined">❌ 已放棄／逾期放棄</option>
           </select>
           <input type="text" id="resSearchInput" class="ctrl-input" placeholder="搜尋姓名、國小、手機…" oninput="renderResultsTable()">
@@ -872,7 +873,7 @@
                 <span class="stage-mode-badge demo" id="stageModeBadge">🎭 彩排預演</span>
               </div>
               <div style="font-size: 0.9rem; color: #e2e8f0; margin-top: 4px;">
-                抽籤原則：Fisher-Yates 公平隨機洗牌 ・ 國小六年級優先 ・ 每位學生最多僅錄取 1 個梯次
+                抽籤原則：Fisher-Yates 公平隨機洗牌 ・ AI 光影限小六 ／ 自走車限小五小六（小六優先） ・ 每位學生最多僅錄取 1 個梯次
               </div>
             </div>
             <div class="stage-clock-box">
@@ -1293,6 +1294,7 @@
         if (statusF === 'pending' && !(r.isAdmitted && (!r.confirmStatus || r.confirmStatus.indexOf('待回覆') >= 0))) return false;
         if (statusF === 'expired' && !r.isPendingExpired) return false;
         if (statusF === 'waitlist' && !r.isWaitlist) return false;
+        if (statusF === 'ineligible' && r.status.indexOf('不符年級資格') < 0) return false;
         if (statusF === 'declined' && r.status.indexOf('放棄') < 0) return false;
         if (q) {
           const hay = (r.studentName + r.school + r.parentName + r.phone + r.email + r.campShortName).toLowerCase();
@@ -1874,8 +1876,11 @@
       renderStageCampPills();
       const rd = stageSession.rounds[idx];
       document.getElementById('drumRoundTitle').textContent = `🎯 第 ${idx + 1} 梯次開獎：${rd.label}`;
+      const gradeStatsStr = rd.allowGrade5
+        ? `六年級優先 ${rd.grade6Count} 人 ／ 五年級 ${rd.grade5Count || 0} 人` + (rd.ineligibleCount ? ` ／ 不符年級資格 ${rd.ineligibleCount} 人` : '')
+        : `限六年級 ${rd.grade6Count} 人` + (rd.ineligibleCount ? ` ／ 不符年級資格 ${rd.ineligibleCount} 人` : '');
       document.getElementById('drumRoundStats').textContent =
-        `總登記 ${rd.totalApplicants} 人（六年級優先組 ${rd.grade6Count} 人 ／ 其他年級 ${rd.otherGradeCount} 人）｜本梯錄取名額：${rd.quota} 名`;
+        `總登記 ${rd.totalApplicants} 人（${gradeStatsStr}）｜本梯錄取名額：${rd.quota} 名`;
       document.getElementById('drumWindow').textContent = '🎲 準備開獎，請按下方按鈕！';
       document.getElementById('stageWinnersGrid').innerHTML = '';
       document.getElementById('stageFairnessBar').style.display = 'none';
@@ -1988,8 +1993,11 @@
       fairBar.style.display = 'none';
 
       document.getElementById('drumRoundTitle').textContent = `🎰 正在隨機抽籤：${rd.label}`;
+      const animGradeStatsStr = rd.allowGrade5
+        ? `六年級優先 ${rd.grade6Count} 人 ／ 五年級 ${rd.grade5Count || 0} 人` + (rd.ineligibleCount ? ` ／ 不符年級資格 ${rd.ineligibleCount} 人` : '')
+        : `限六年級 ${rd.grade6Count} 人` + (rd.ineligibleCount ? ` ／ 不符年級資格 ${rd.ineligibleCount} 人` : '');
       document.getElementById('drumRoundStats').textContent =
-        `總登記 ${rd.totalApplicants} 人（六年級優先 ${rd.grade6Count} 人 ／ 其他年級 ${rd.otherGradeCount} 人）｜錄取名額 ${rd.quota} 名`;
+        `總登記 ${rd.totalApplicants} 人（${animGradeStatsStr}）｜錄取名額 ${rd.quota} 名`;
 
       if (rd.admitted.length === 0) {
         drum.textContent = '（本梯次目前尚無符合資格之登記名單）';
@@ -2037,6 +2045,7 @@
         `<div>✅ 本梯次開獎完成：正取 <strong>${rd.admitted.length} 名</strong>` +
         ` ｜ 跨梯次已錄取自動略過 <strong>${rd.skippedDuplicateCount} 人</strong>（名額留給其他同學）` +
         ` ｜ 保留備取 <strong>${rd.waitlistCount} 名</strong>` +
+        (rd.ineligibleCount > 0 ? ` ｜ 不符年級資格 <strong>${rd.ineligibleCount} 人</strong>` : '') +
         (stageSession.dryRun ? ' ｜ ⚠️ 彩排預演未寫入試算表</div>' : ' ｜ 💾 已正式寫入 Google 試算表</div>') +
         `<div id="autoPlayCountdownArea" style="margin-top:6px; color:#fde047;"></div>`;
 
