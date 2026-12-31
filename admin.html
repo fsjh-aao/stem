@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-31 09:20 -->
+<!-- 修訂日期時間：2026-12-31 09:46 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -873,7 +873,7 @@
                 <span class="stage-mode-badge demo" id="stageModeBadge">🎭 彩排預演</span>
               </div>
               <div style="font-size: 0.9rem; color: #e2e8f0; margin-top: 4px;">
-                抽籤原則：Fisher-Yates 公平隨機洗牌 ・ AI 光影先抽滿（限小六）／後三梯限小五小六（小六優先＋人數均衡） ・ 每人最多 1 梯
+                抽籤原則：Fisher-Yates 公平隨機洗牌 ・ AI 光影先抽滿（限小六）／後三梯限小五小六（小六優先＋人數與男女比例均衡） ・ 每人最多 1 梯
               </div>
             </div>
             <div class="stage-clock-box">
@@ -2041,8 +2041,11 @@
       }
 
       fairBar.style.display = 'block';
+      const genderSummaryHtml = (rd.admittedMaleCount != null || rd.admittedFemaleCount != null)
+        ? `（男 <strong>${rd.admittedMaleCount || 0}</strong>／女 <strong>${rd.admittedFemaleCount || 0}</strong>）`
+        : '';
       fairBar.innerHTML =
-        `<div>✅ 本梯次開獎完成：正取 <strong>${rd.admitted.length} 名</strong>` +
+        `<div>✅ 本梯次開獎完成：正取 <strong>${rd.admitted.length} 名</strong>${genderSummaryHtml}` +
         ` ｜ 跨梯次已錄取自動略過 <strong>${rd.skippedDuplicateCount} 人</strong>（名額留給其他同學）` +
         ` ｜ 保留備取 <strong>${rd.waitlistCount} 名</strong>` +
         (rd.ineligibleCount > 0 ? ` ｜ 不符年級資格 <strong>${rd.ineligibleCount} 人</strong>` : '') +
