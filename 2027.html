@@ -1,4 +1,4 @@
-<!-- 修訂日期時間：2026-12-31 10:35 -->
+<!-- 修訂日期時間：2026-12-31 10:40 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
@@ -869,7 +869,7 @@
             <div class="trip-title">👜 袋寶觀光工場「參訪導覽＋體驗」</div>
             <div class="trip-desc">上午雙科技實作＋教室用餐，下午前往袋寶觀光工場體驗袋包工藝導覽與實作！</div>
             <div class="trip-footer">
-              <span class="overview-count-pill" id="infoCount_tech_0125">⏳ 讀取中…</span>
+              <span class="overview-count-pill" id="infoCount_tech_0125">📌 單日全天・抽籤錄取</span>
               <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0125')">📝 選此梯次報名 →</button>
             </div>
           </div>
@@ -878,7 +878,7 @@
             <div class="trip-title">✈️ 岡山空軍教育展示館「參訪導覽」</div>
             <div class="trip-desc">上午雙科技實作＋教室用餐，下午參訪岡山航空教育展示館探索航太科技！</div>
             <div class="trip-footer">
-              <span class="overview-count-pill" id="infoCount_tech_0126">⏳ 讀取中…</span>
+              <span class="overview-count-pill" id="infoCount_tech_0126">📌 單日全天・抽籤錄取</span>
               <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0126')">📝 選此梯次報名 →</button>
             </div>
           </div>
@@ -887,7 +887,7 @@
             <div class="trip-title">🧱 大樹三和瓦窯「參訪導覽」</div>
             <div class="trip-desc">上午雙科技實作＋教室用餐，下午走訪百年傳統磚瓦工藝文化「大樹三和瓦窯」！</div>
             <div class="trip-footer">
-              <span class="overview-count-pill" id="infoCount_tech_0127">⏳ 讀取中…</span>
+              <span class="overview-count-pill" id="infoCount_tech_0127">📌 單日全天・抽籤錄取</span>
               <button type="button" class="overview-pick-btn" onclick="selectCampAndGoForm('tech_0127')">📝 選此梯次報名 →</button>
             </div>
           </div>
@@ -1018,7 +1018,7 @@
                         <div>
                           <div class="camp-check-name">🤖 梯次一：1/25（一）自走車＆足球無人機＋袋寶觀光工場</div>
                           <div class="camp-check-meta">單日全天 08:30–16:00（福山國中川堂報到・教室用餐）</div>
-                          <span class="camp-check-count" id="formCount_tech_0125">目前登記：讀取中…</span>
+                          <span class="camp-check-count" id="formCount_tech_0125">🎲 依名額公平隨機抽籤</span>
                         </div>
                       </div>
                     </label>
@@ -1030,7 +1030,7 @@
                         <div>
                           <div class="camp-check-name">✈️ 梯次二：1/26（二）自走車＆足球無人機＋岡山空軍教育展示館</div>
                           <div class="camp-check-meta">單日全天 08:30–16:00（福山國中川堂報到・教室用餐）</div>
-                          <span class="camp-check-count" id="formCount_tech_0126">目前登記：讀取中…</span>
+                          <span class="camp-check-count" id="formCount_tech_0126">🎲 依名額公平隨機抽籤</span>
                         </div>
                       </div>
                     </label>
@@ -1042,7 +1042,7 @@
                         <div>
                           <div class="camp-check-name">🧱 梯次三：1/27（三）自走車＆足球無人機＋大樹三和瓦窯</div>
                           <div class="camp-check-meta">單日全天 08:30–16:00（福山國中川堂報到・教室用餐）</div>
-                          <span class="camp-check-count" id="formCount_tech_0127">目前登記：讀取中…</span>
+                          <span class="camp-check-count" id="formCount_tech_0127">🎲 依名額公平隨機抽籤</span>
                         </div>
                       </div>
                     </label>
@@ -1190,14 +1190,13 @@
       }
     }
 
-    function updateCampCountsUI(campCounts) {
-      if (!campCounts) return;
+    function updateCampStatusPills(isOpen, reason) {
+      const label = isOpen
+        ? '📌 開放登記中（抽籤錄取）'
+        : (reason === 'not_started' ? '⏰ 尚未開放登記' : (reason === 'paused' ? '⏳ 報名準備中' : '⏰ 已截止登記'));
       ['tech_0125', 'tech_0126', 'tech_0127'].forEach(id => {
-        const cnt = Number(campCounts[id] || 0);
         const infoEl = document.getElementById('infoCount_' + id);
-        if (infoEl) infoEl.textContent = `🔥 目前已登記 ${cnt} 人`;
-        const formEl = document.getElementById('formCount_' + id);
-        if (formEl) formEl.textContent = `目前已登記 ${cnt} 人（依名額公平隨機抽籤）`;
+        if (infoEl) infoEl.textContent = label;
       });
     }
 
@@ -1290,8 +1289,6 @@
         const resp = await fetch(GAS_WEBAPP_URL + '?scope=2027');
         const data = await resp.json();
 
-        if (data.campCounts) updateCampCountsUI(data.campCounts);
-
         const dynStart = data.regStartDisplay || '';
         const dynEnd = data.regEndDisplay || '';
         const dynLot = data.lotteryDateText || '待公告';
@@ -1335,6 +1332,7 @@
 
         if (data.isOpen === false) {
           showClosedState(data.notOpenMessage, data.notOpenReason);
+          updateCampStatusPills(false, data.notOpenReason);
           if (data.notOpenReason === 'not_started') {
             startDeadlineWatcher(data.serverNow, data.regStartTime, data.regEndTime);
           }
@@ -1342,7 +1340,8 @@
           badge.classList.remove('full');
           document.getElementById('campRegForm').style.display = '';
           document.getElementById('statusPanel').className = 'status-panel';
-          badge.textContent = `🔥 三梯次累計已登記 ${data.currentCount} 人次（抽籤：${dynLot}）`;
+          badge.textContent = `📌 開放線上登記中（抽籤：${dynLot}）`;
+          updateCampStatusPills(true, '');
           startDeadlineWatcher(data.serverNow, data.regStartTime, data.regEndTime);
         }
 
@@ -1536,12 +1535,11 @@
         }
 
         if (resData.status === 'success') {
-          if (resData.campCounts) updateCampCountsUI(resData.campCounts);
           const regList = (resData.registeredCamps || []).map(c => `<div style="margin:3px 0;">✅ <strong>${escapeHtml(c)}</strong></div>`).join('');
           const skipList = (resData.skippedDuplicates || []).length > 0
             ? `<div style="margin-top:8px; font-size:0.9rem; color:#92400e;">（已略過先前已登記之梯次：${resData.skippedDuplicates.map(escapeHtml).join('、')}）</div>` : '';
 
-          document.getElementById('quotaBadge').textContent = `✅ 已完成登記報名（累計 ${resData.currentCount} 人次）`;
+          document.getElementById('quotaBadge').textContent = '✅ 已完成登記報名';
           document.getElementById('campRegForm').style.display = 'none';
           const panel = document.getElementById('statusPanel');
           panel.className = 'status-panel success';
