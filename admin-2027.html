@@ -1,0 +1,1337 @@
+<!-- 修訂日期時間：2026-12-31 10:40 -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 科技營隊管理後台｜福山國中 116 年寒假科技體驗營</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: #f0fdfa;
+      color: #0f172a;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top left, #115e59 0%, #0f172a 58%, #020617 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 2px solid #99f6e4;
+    }
+
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ccfbf1;
+      color: #0f766e;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .login-card h1 { font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif; font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; }
+    .login-sub { font-size: 0.92rem; color: #475569; margin-bottom: 18px; }
+    .login-email-box { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.92rem; color: #115e59; font-weight: 700; }
+    .login-input { width: 100%; padding: 12px 14px; font-size: 1.25rem; font-weight: 900; letter-spacing: 0.3em; text-align: center; border: 2px solid #cbd5e1; border-radius: 14px; margin: 10px 0; }
+    .login-msg { font-size: 0.9rem; font-weight: 700; margin-top: 10px; padding: 10px 12px; border-radius: 10px; display: none; }
+    .login-msg.info { display: block; background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+    .login-msg.error { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .login-msg.ok { display: block; background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+
+    .btn {
+      cursor: pointer; border: none; border-radius: 12px;
+      font-family: inherit; font-weight: 800; font-size: 0.94rem;
+      padding: 10px 16px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.16s ease; text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%); color: #fff; box-shadow: 0 3px 0 #115e59; }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-success { background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); color: #fff; box-shadow: 0 3px 0 #15803d; }
+    .btn-amber { background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%); color: #fff; box-shadow: 0 3px 0 #b45309; }
+    .btn-danger { background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); color: #fff; box-shadow: 0 3px 0 #b91c1c; }
+    .btn-outline { background: #ffffff; color: #1e293b; border: 1.5px solid #cbd5e1; }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #0d9488; color: #0f766e; }
+    .btn-sm { padding: 6px 11px; font-size: 0.84rem; border-radius: 9px; }
+
+    .admin-app { display: none; }
+    .top-bar {
+      background: linear-gradient(90deg, #115e59 0%, #0f766e 60%, #0284c7 100%);
+      color: #ffffff;
+      padding: 12px 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+    }
+    .top-brand { font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif; font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .top-meta { font-size: 0.84rem; color: #ccfbf1; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .top-pill { background: rgba(255, 255, 255, 0.16); padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .top-link-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .top-link-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .nav-tabs {
+      background: #ffffff; border-bottom: 2px solid #ccfbf1; padding: 10px 22px;
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .nav-tab {
+      cursor: pointer; border: 1.5px solid transparent; background: transparent;
+      color: #475569; font-weight: 800; font-size: 0.94rem;
+      padding: 8px 15px; border-radius: 11px;
+    }
+    .nav-tab:hover { background: #f0fdfa; color: #0f766e; }
+    .nav-tab.active { background: #ccfbf1; color: #0f766e; border-color: #5eead4; }
+
+    .main-container { max-width: 1280px; margin: 0 auto; padding: 20px 18px 40px; }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    .isolation-banner {
+      background: #ecfeff; border: 1.5px solid #67e8f9; color: #155e75;
+      border-radius: 14px; padding: 10px 14px; margin-bottom: 16px;
+      font-size: 0.9rem; font-weight: 700;
+    }
+
+    .camp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .camp-stat-card { background: #ffffff; border: 2px solid #99f6e4; border-radius: 18px; padding: 15px; }
+    .camp-stat-title { font-weight: 900; font-size: 1rem; color: #0f172a; margin-bottom: 10px; }
+    .stat-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 0.86rem; }
+    .stat-mini { background: #f8fafc; border-radius: 10px; padding: 8px 10px; border: 1px solid #e2e8f0; }
+    .stat-num { font-size: 1.12rem; font-weight: 900; color: #0f766e; }
+    .stat-num.green { color: #15803d; }
+    .stat-num.amber { color: #d97706; }
+    .stat-num.red { color: #dc2626; }
+
+    .panel { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 18px; padding: 18px 20px; margin-bottom: 18px; }
+    .panel-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .panel-title { font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif; font-size: 1.14rem; font-weight: 900; color: #0f172a; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .ctrl-select, .ctrl-input { padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.92rem; font-family: inherit; background: #fff; }
+    .ctrl-input { min-width: 200px; }
+
+    .msg-box { margin-top: 10px; padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 0.92rem; display: none; }
+    .msg-box.info { display: block; background: #f0fdf4; border: 1.5px solid #86efac; color: #166534; }
+    .msg-box.warn { display: block; background: #fffbeb; border: 1.5px solid #fde68a; color: #92400e; }
+    .msg-box.error { display: block; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 14px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .data-table th { background: #f0fdfa; color: #115e59; font-weight: 800; padding: 10px 10px; text-align: left; border-bottom: 2px solid #99f6e4; white-space: nowrap; }
+    .data-table td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    .data-table tr:hover td { background: #f8fafc; }
+
+    .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+    .tag-green { background: #dcfce7; color: #166534; }
+    .tag-amber { background: #fef3c7; color: #92400e; }
+    .tag-red { background: #fee2e2; color: #b91c1c; }
+    .tag-blue { background: #dbeafe; color: #1d4ed8; }
+    .tag-gray { background: #f1f5f9; color: #475569; }
+
+    /* 抽籤舞台 */
+    .stage-controls { background: #ffffff; border: 2px solid #99f6e4; border-radius: 18px; padding: 14px 18px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .stage-toggles { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 0.92rem; font-weight: 700; }
+    .rec-indicator { display: none; align-items: center; gap: 6px; background: #fee2e2; color: #dc2626; font-weight: 900; padding: 5px 12px; border-radius: 999px; font-size: 0.86rem; }
+    .rec-indicator.on { display: inline-flex; }
+
+    .stage-container {
+      position: relative; border-radius: 26px; overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #0f766e 0%, #1e3a8a 45%, #0f172a 100%);
+      color: #ffffff; padding: 24px 26px 28px;
+      border: 3px solid #2dd4bf;
+    }
+    #confettiCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+    .stage-inner { position: relative; z-index: 2; }
+    .stage-witness-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: rgba(15, 23, 42, 0.58); border: 1.5px solid rgba(255, 255, 255, 0.22); border-radius: 16px; padding: 12px 18px; margin-bottom: 16px; }
+    .stage-school-title { font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif; font-size: 1.24rem; font-weight: 900; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stage-mode-badge { font-size: 0.84rem; font-weight: 900; padding: 3px 11px; border-radius: 999px; }
+    .stage-mode-badge.demo { background: #fef08a; color: #854d0e; }
+    .stage-mode-badge.live { background: #ef4444; color: #ffffff; }
+    .stage-clock-box { text-align: right; font-family: monospace; }
+    .stage-clock-time { font-size: 1.15rem; font-weight: 900; color: #fde047; }
+    .stage-audit-code { font-size: 0.82rem; color: #cbd5e1; }
+    .stage-camp-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stage-camp-pill { background: rgba(255, 255, 255, 0.1); border: 1.5px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 10px 12px; text-align: center; font-weight: 800; font-size: 0.9rem; }
+    .stage-camp-pill.current { background: rgba(250, 204, 21, 0.24); border-color: #fde047; color: #fef08a; }
+    .stage-camp-pill.done { background: rgba(34, 197, 94, 0.22); border-color: #4ade80; color: #bbf7d0; }
+
+    .drum-box { background: rgba(15, 23, 42, 0.65); border: 2px solid rgba(94, 234, 212, 0.5); border-radius: 22px; padding: 20px; text-align: center; margin-bottom: 18px; }
+    .drum-round-title { font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif; font-size: 1.32rem; font-weight: 900; color: #fde047; margin-bottom: 6px; }
+    .drum-round-stats { font-size: 0.94rem; color: #ccfbf1; margin-bottom: 14px; font-weight: 700; }
+    .drum-window { max-width: 560px; margin: 0 auto 14px; min-height: 74px; display: flex; align-items: center; justify-content: center; background: #ffffff; color: #0f172a; border-radius: 18px; border: 3px solid #2dd4bf; font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif; font-size: 1.55rem; font-weight: 900; padding: 10px 18px; }
+    .stage-winners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 7px; }
+    .winner-card { background: linear-gradient(145deg, #ffffff 0%, #f0fdfa 100%); color: #0f172a; border: 1.5px solid #99f6e4; border-radius: 11px; padding: 6px 9px; }
+    .winner-top-row { display: flex; align-items: baseline; gap: 5px; }
+    .winner-seq { font-size: 0.72rem; font-weight: 900; color: #0f766e; background: #ccfbf1; padding: 1px 5px; border-radius: 5px; }
+    .winner-name { font-size: 1rem; font-weight: 900; }
+    .winner-sub { font-size: 0.76rem; color: #475569; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stage-fairness-bar { margin-top: 14px; background: rgba(15, 23, 42, 0.62); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 12px; padding: 10px 14px; font-size: 0.88rem; color: #e2e8f0; }
+
+    /* A4 列印區 */
+    .print-sheet-preview { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 24px 28px; }
+    .print-doc-page { page-break-after: always; margin-bottom: 28px; }
+    .print-doc-page:last-child { page-break-after: auto; }
+    .print-doc-header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+    .print-doc-header h2 { font-size: 1.25rem; font-weight: 900; margin-bottom: 4px; }
+    .print-doc-sub { font-size: 0.88rem; color: #334155; font-weight: 700; }
+    .print-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .print-table th, .print-table td { border: 1px solid #334155; padding: 6px 8px; vertical-align: middle; }
+    .print-table th { background: #f1f5f9; font-weight: 900; text-align: center; }
+    .print-table td.center { text-align: center; }
+    .print-lunch-summary { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; padding: 10px 14px; border: 1.5px solid #0f172a; border-radius: 8px; font-weight: 800; font-size: 0.94rem; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #ffffff !important; }
+      .login-screen, .top-bar, .nav-tabs, .no-print { display: none !important; }
+      .admin-app, .main-container, #tabPrint { display: block !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+      .print-sheet-preview { border: none !important; padding: 0 !important; }
+    }
+
+    @media (max-width: 900px) {
+      .camp-cards, .stage-camp-pills { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 管理員登入畫面（與原後台共用部署者 Session） -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-badge">🚀 2027 科技營隊獨立後台</div>
+      <h1>2027 專頁管理與抽籤系統</h1>
+      <p class="login-sub">與原第一階段後台共用 GAS 部署者安全驗證（資料與抽籤分頁完全獨立，絕不影響第一階段）。</p>
+      <div class="login-email-box" id="loginEmailHint">⏳ 正在偵測 GAS 部署者信箱…</div>
+      <button type="button" class="btn btn-primary" id="btnSendAdminOtp" style="width:100%;" onclick="requestAdminOtp()">📩 寄送 6 碼管理員登入碼至部署者信箱</button>
+      <div id="otpInputArea" style="display:none; margin-top: 14px;">
+        <input type="text" id="adminOtpInput" class="login-input" maxlength="6" inputmode="numeric" placeholder="輸入 6 位數字" oninput="handleAdminOtpInput()">
+        <button type="button" class="btn btn-success" id="btnVerifyAdminOtp" style="width:100%;" onclick="submitAdminOtp()">🔓 驗證並進入 2027 後台</button>
+      </div>
+      <div id="loginMsg" class="login-msg"></div>
+    </div>
+  </div>
+
+  <!-- 2027 後台主畫面 -->
+  <div id="adminApp" class="admin-app">
+    <div class="top-bar">
+      <div class="top-brand">
+        <span>🚀 2027 科技營隊獨立管理後台（三梯次專頁）</span>
+        <a href="admin.html" class="top-link-btn">← 回到原第一階段後台</a>
+        <a href="2027.html" target="_blank" class="top-link-btn">🌐 開啟 2027.html 前台</a>
+      </div>
+      <div class="top-meta">
+        <span class="top-pill" id="topAdminEmail">部署者：—</span>
+        <span class="top-pill" id="topMailQuota">今日寄信額度：—</span>
+        <span class="top-pill" id="topPublishState">名單狀態：—</span>
+        <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.35);" onclick="refreshDashboard()">🔄 重新整理</button>
+        <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.35);" onclick="adminLogout()">登出</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button type="button" class="nav-tab active" id="navBtnDash" onclick="switchAdminTab('dash')">📊 2027 報名與確認追蹤</button>
+      <button type="button" class="nav-tab" id="navBtnLottery" onclick="switchAdminTab('lottery')">🎬 2027 公開抽籤舞台</button>
+      <button type="button" class="nav-tab" id="navBtnPrint" onclick="switchAdminTab('print')">🖨️ A4 列印與合併總表中心</button>
+      <button type="button" class="nav-tab" id="navBtnRaw" onclick="switchAdminTab('raw')">🧾 2027 原始登記名單</button>
+      <button type="button" class="nav-tab" id="navBtnSettings" onclick="switchAdminTab('settings')">⚙️ 時間、名額設定與測試工具</button>
+    </div>
+
+    <div class="main-container">
+      <div class="isolation-banner no-print">
+        🛡️ <strong>資料完全隔離中</strong>：本後台僅讀寫 <code>2027_報名資料</code> 與 <code>2027_抽籤結果名單</code>，與原第一階段名單完全分開不互踩；需要活動點名或投保造冊時，可至「🖨️ A4 列印與合併總表中心」一鍵合併兩批名單列印！
+      </div>
+
+      <!-- 分頁 1：2027 報名與確認追蹤 -->
+      <div id="tabDash" class="tab-view active">
+        <div class="camp-cards" id="campCardsGrid"></div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">⚡ 2027 專頁常用操作</div>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" onclick="switchAdminTab('lottery')">🎬 前往 2027 公開抽籤舞台</button>
+            <button type="button" class="btn btn-success" id="btnSendEmails" onclick="runSendLotteryEmails()">📧 一鍵寄發 2027 抽籤結果通知信</button>
+            <button type="button" class="btn btn-amber" id="btnWaitlist" onclick="runWaitlistReplacement()">🔄 檢查逾期並一鍵備取遞補</button>
+            <button type="button" class="btn btn-outline" id="btnTogglePublish" onclick="runTogglePublish()">📢 公布 2027 名單至 2027.html</button>
+          </div>
+          <div id="dashMsgBox" class="msg-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">📋 2027 抽籤錄取與二階段回覆追蹤表</div>
+            <div style="font-size: 0.88rem; color: #64748b; font-weight: 700;" id="resultTableCountText">共 0 筆</div>
+          </div>
+          <div class="filter-row">
+            <select id="resFilterCamp" class="ctrl-select" onchange="renderResultsTable()">
+              <option value="all">全部三梯次</option>
+              <option value="tech_0125">🤖 1/25 梯次一（袋寶）</option>
+              <option value="tech_0126">✈️ 1/26 梯次二（空軍展示館）</option>
+              <option value="tech_0127">🧱 1/27 梯次三（三和瓦窯）</option>
+            </select>
+            <select id="resFilterStatus" class="ctrl-select" onchange="renderResultsTable()">
+              <option value="all">全部狀態</option>
+              <option value="admitted">僅看正取／遞補錄取</option>
+              <option value="confirmed">✅ 已確定參加</option>
+              <option value="pending">⏳ 待回覆</option>
+              <option value="expired">⏰ 已逾期未回</option>
+              <option value="waitlist">📋 備取候選</option>
+              <option value="ineligible">🚫 不符年級資格</option>
+              <option value="declined">❌ 已放棄／逾期放棄</option>
+            </select>
+            <input type="text" id="resSearchInput" class="ctrl-input" placeholder="搜尋姓名、學校、手機…" oninput="renderResultsTable()">
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>梯次</th>
+                  <th>抽籤結果</th>
+                  <th>學生（年級）</th>
+                  <th>就讀學校</th>
+                  <th>家長／手機</th>
+                  <th>報到狀態／期限</th>
+                  <th>午餐</th>
+                  <th>保險資料</th>
+                  <th>同意確認</th>
+                  <th>操作／連結</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分頁 2：2027 公開抽籤舞台 -->
+      <div id="tabLottery" class="tab-view">
+        <div class="stage-controls">
+          <div class="stage-toggles">
+            <label style="color: #b45309;"><input type="radio" name="lotteryMode" value="demo" checked onchange="updateStageModeUI()"> 🎭 彩排預演模式（不寫入試算表）</label>
+            <label style="color: #dc2626;"><input type="radio" name="lotteryMode" value="live" onchange="updateStageModeUI()"> 🔴 正式公開抽籤（寫入 2027_抽籤結果名單）</label>
+            <label><input type="checkbox" id="stagePrivacyMask" checked onchange="rerenderCurrentStage()"> 🔒 隱私遮蔽（王○明）</label>
+            <label><input type="checkbox" id="stageSoundOn" checked> 🔊 抽籤音效</label>
+          </div>
+          <div class="action-bar">
+            <span class="rec-indicator" id="recIndicator">● REC 錄影中</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnRecordScreen" onclick="toggleScreenRecord()">🎥 開始網頁錄影</button>
+            <button type="button" class="btn btn-amber" id="btnStartLottery" onclick="startWebLottery()">🎲 啟動 2027 三梯次抽籤！</button>
+          </div>
+        </div>
+
+        <div class="stage-container" id="lotteryStage">
+          <canvas id="confettiCanvas"></canvas>
+          <div class="stage-inner">
+            <div class="stage-witness-bar">
+              <div>
+                <div class="stage-school-title">
+                  🏫 高雄市立福山國民中學 ｜ 116 寒假科技體驗營（三梯次）公開抽籤
+                  <span class="stage-mode-badge demo" id="stageModeBadge">🎭 彩排預演</span>
+                </div>
+                <div style="font-size: 0.9rem; color: #ccfbf1; margin-top: 4px;">
+                  抽籤原則：Fisher-Yates 公平隨機洗牌 ・ 福山國一及國小五六年級平等共抽 ・ 三梯人數與男女比例均衡 ・ 每人最多 1 梯
+                </div>
+              </div>
+              <div class="stage-clock-box">
+                <div class="stage-clock-time" id="stageLiveClock">----/--/-- --:--:--</div>
+                <div class="stage-audit-code" id="stageAuditCode">見證編號：尚未啟動</div>
+              </div>
+            </div>
+
+            <div class="stage-camp-pills" id="stageCampPills"></div>
+
+            <div class="drum-box">
+              <div class="drum-round-title" id="drumRoundTitle">準備就緒：點擊右上方「🎲 啟動 2027 三梯次抽籤！」開始</div>
+              <div class="drum-round-stats" id="drumRoundStats">可先以「🎭 彩排預演模式」確認各梯人數與男女比</div>
+              <div class="drum-window" id="drumWindow">✨ 等待啟動抽籤 ✨</div>
+              <div class="action-bar" style="justify-content: center;">
+                <button type="button" class="btn btn-success" id="btnDrawNextRound" style="display:none;" onclick="playNextCampRound()">▶️ 開獎此梯次！</button>
+                <button type="button" class="btn btn-primary" id="btnAutoPlayAll" style="display:none;" onclick="autoPlayRemainingRounds()">⚡ 連續自動開獎三梯次</button>
+              </div>
+            </div>
+
+            <div class="stage-winners-grid" id="stageWinnersGrid"></div>
+            <div class="stage-fairness-bar" id="stageFairnessBar" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分頁 3：A4 列印與合併總表中心 -->
+      <div id="tabPrint" class="tab-view">
+        <div class="panel no-print">
+          <div class="panel-header">
+            <div class="panel-title">🖨️ A4 正式表單列印與合併總表匯出</div>
+          </div>
+          <div class="filter-row">
+            <select id="printSourceSelect" class="ctrl-select" onchange="renderPrintSheet()" style="border-color:#0d9488; font-weight:800;">
+              <option value="merged">📦 合併總表（原名單 ＋ 2027 專頁全部一起印！）</option>
+              <option value="r2_only">🚀 僅列印 2027 專頁名單</option>
+            </select>
+            <select id="printCampSelect" class="ctrl-select" onchange="renderPrintSheet()">
+              <option value="all_science">📋 三梯次全部（1/25＋1/26＋1/27 連續分頁）</option>
+              <option value="tech_0125">🤖 梯次一：1/25 袋寶觀光工場</option>
+              <option value="tech_0126">✈️ 梯次二：1/26 岡山空軍展示館</option>
+              <option value="tech_0127">🧱 梯次三：1/27 大樹三和瓦窯</option>
+            </select>
+            <select id="printTypeSelect" class="ctrl-select" onchange="renderPrintSheet()">
+              <option value="checkin">📋 報到簽到點名表</option>
+              <option value="insurance">🛡️ 團體保險造冊暨法定代理人同意確認表</option>
+              <option value="lunch">🍱 午餐訂購統計單（含素食名單）</option>
+            </select>
+            <select id="printScopeSelect" class="ctrl-select" onchange="renderPrintSheet()">
+              <option value="admitted_all">全部正取／遞補（含待回覆）</option>
+              <option value="confirmed_only">僅列印「✅ 已確定參加」</option>
+            </select>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ 列印目前 A4 報表</button>
+            <button type="button" class="btn btn-success" onclick="exportPrintCsv()">📥 匯出目前報表 Excel (CSV)</button>
+            <button type="button" class="btn btn-outline" onclick="exportR2RawCsv()">🧾 匯出 2027 原始登記名單 (CSV)</button>
+          </div>
+        </div>
+        <div class="print-sheet-preview" id="printSheetPreview"></div>
+      </div>
+
+      <!-- 分頁 4：2027 原始登記名單 -->
+      <div id="tabRaw" class="tab-view">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">🧾 2027 專頁所有原始線上登記名單</div>
+            <div style="font-size: 0.88rem; color: #64748b; font-weight: 700;" id="rawRegCountText">共 0 筆</div>
+          </div>
+          <div class="filter-row">
+            <select id="rawFilterCamp" class="ctrl-select" onchange="renderRawRegsTable()">
+              <option value="all">全部三梯次</option>
+              <option value="tech_0125">🤖 1/25 梯次一</option>
+              <option value="tech_0126">✈️ 1/26 梯次二</option>
+              <option value="tech_0127">🧱 1/27 梯次三</option>
+            </select>
+            <select id="rawFilterGrade" class="ctrl-select" onchange="renderRawRegsTable()">
+              <option value="all">全部年級</option>
+              <option value="eligible">✅ 符合資格（國一／小五／小六）</option>
+              <option value="ineligible">🚫 不符資格（小四以下等）</option>
+            </select>
+            <input type="text" id="rawSearchInput" class="ctrl-input" placeholder="搜尋姓名、學校、手機、Email…" oninput="renderRawRegsTable()">
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>登記時間</th><th>梯次</th><th>學生姓名</th><th>就讀學校</th><th>年級</th><th>性別</th><th>家長／手機</th><th>放學接送</th><th>備註</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="rawRegsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分頁 5：時間、名額設定與測試工具 -->
+      <div id="tabSettings" class="tab-view">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">⏰ 2027 專頁報名時程、名額與開放開關</div>
+          </div>
+          <p style="font-size:0.9rem; color:#475569; margin-bottom:14px;">
+            這裡的設定僅套用於 <code>2027.html</code>，完全不影響原第一階段頁面。剛上線時預設為「暫停準備中」，設定好三梯名額與起訖時間後，<strong>取消勾選「⏸️ 暫停受理報名」並按下儲存</strong>，<code>2027.html</code> 就會立刻開放！
+          </p>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px; background:#f0fdfa; border:1.5px solid #99f6e4; border-radius:14px; padding:12px 14px;">
+            <div>
+              <label style="display:block; font-weight:800; font-size:0.9rem; color:#115e59; margin-bottom:4px;">🤖 1/25 梯次一名額（預設 29）</label>
+              <input type="number" id="setQuota25" class="ctrl-input" style="width:100%; min-width:0;" min="0" max="100" value="29">
+            </div>
+            <div>
+              <label style="display:block; font-weight:800; font-size:0.9rem; color:#115e59; margin-bottom:4px;">✈️ 1/26 梯次二名額（預設 19）</label>
+              <input type="number" id="setQuota26" class="ctrl-input" style="width:100%; min-width:0;" min="0" max="100" value="19">
+            </div>
+            <div>
+              <label style="display:block; font-weight:800; font-size:0.9rem; color:#115e59; margin-bottom:4px;">🧱 1/27 梯次三名額（預設 20）</label>
+              <input type="number" id="setQuota27" class="ctrl-input" style="width:100%; min-width:0;" min="0" max="100" value="20">
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:12px; margin-bottom:14px;">
+            <div>
+              <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">🟢 報名開放時間（留空＝取消暫停後立即開放）</label>
+              <input type="datetime-local" id="setRegStart" class="ctrl-input" style="width:100%; min-width:0;">
+            </div>
+            <div>
+              <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">🔴 報名截止日期時間</label>
+              <input type="datetime-local" id="setRegEnd" class="ctrl-input" style="width:100%; min-width:0;">
+            </div>
+            <div>
+              <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">🎲 預計抽籤日期顯示文字</label>
+              <input type="text" id="setLotteryDateText" class="ctrl-input" style="width:100%; min-width:0;" placeholder="例如：116 年 1 月 8 日（五）">
+            </div>
+            <div>
+              <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">⏳ 正取回覆期限（天）</label>
+              <input type="number" id="setConfirmDays" class="ctrl-input" style="width:100%; min-width:0;" min="1" max="14" value="2">
+            </div>
+            <div>
+              <label style="display:block; font-weight:800; font-size:0.9rem; margin-bottom:4px;">🔄 備取遞補回覆期限（天）</label>
+              <input type="number" id="setWaitlistDays" class="ctrl-input" style="width:100%; min-width:0;" min="1" max="14" value="2">
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <label style="display:inline-flex; align-items:center; gap:8px; font-weight:800; color:#b91c1c; background:#fef2f2; border:1.5px solid #fca5a5; padding:9px 14px; border-radius:12px; width:100%; cursor:pointer;">
+                <input type="checkbox" id="setRegPaused" checked style="width:18px; height:18px; accent-color:#dc2626;">
+                ⏸️ 暫停受理報名（準備中）
+              </label>
+            </div>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" id="btnSaveSettings" onclick="saveAdminSettings()">💾 儲存 2027 設定並即時同步前台</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('setRegStart').value=''">清除開放時間（改立即開放）</button>
+          </div>
+          <div id="settingsMsgBox" class="msg-box"></div>
+        </div>
+
+        <div class="panel" style="border-color: #93c5fd;">
+          <div class="panel-header">
+            <div class="panel-title">🧪 2027 專頁測試工具（只影響 2027 分頁，絕不動第一階段）</div>
+          </div>
+          <div class="filter-row">
+            <select id="seedCountSelect" class="ctrl-select">
+              <option value="0">僅建立指定實測信箱（0 筆假資料）</option>
+              <option value="40">額外產生 40 筆模擬資料（小規模測試）</option>
+              <option value="120" selected>額外產生 120 筆模擬資料（含國一／小六／小五／小四）</option>
+            </select>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.9rem; font-weight:700; color:#0f766e; cursor:pointer;">
+              <input type="checkbox" id="seedIncludeDeployer" checked style="width:17px; height:17px;">
+              加入 1 筆部署者信箱實測生
+            </label>
+          </div>
+          <textarea id="seedExtraEmails" rows="2" class="ctrl-input" style="width:100%; margin-bottom:10px; font-family:monospace;" placeholder="選填：額外實測信箱（逗號或換行分隔）"></textarea>
+          <div class="action-bar">
+            <button type="button" class="btn btn-success" id="btnSeedTest" onclick="runSeedTestData()">🧪 產生 2027 測試報名資料</button>
+            <button type="button" class="btn btn-danger" id="btnClearTest" onclick="runClearTestData()">🧹 清除 2027 測試資料並重置 2027 抽籤</button>
+          </div>
+          <div id="testToolMsgBox" class="msg-box"></div>
+        </div>
+
+        <div class="panel" style="border-color: #fca5a5; background: #fffafa;">
+          <div class="panel-header">
+            <div class="panel-title" style="color: #991b1b;">🗑️ 活動結束個資法收尾：銷毀 2027 敏感投保個資</div>
+          </div>
+          <button type="button" class="btn btn-danger" id="btnPurgePii" onclick="runPurgePii()">🗑️ 一鍵依法銷毀 2027 生日與身分證字號</button>
+          <div id="piiMsgBox" class="msg-box"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyJAy7iW3Uca5ga8yKtkT_zrT4ux2sVVzPMHPDBFH4oKohjB2r08h37hA5xsEqzpdGD/exec';
+    let adminToken = sessionStorage.getItem('fsjh_camp_admin_token') || '';
+    let dashboardData = null;
+    let stageSession = null;
+    let currentRoundIdx = -1;
+    let lastDisplayedRoundIdx = -1;
+    let stageIsAnimating = false;
+    let autoPlayActive = false;
+    let autoPlaySkipNow = false;
+    let audioCtx = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let captureStream = null;
+    let otpCdTimer = null;
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    async function callGas(payload) {
+      const resp = await fetch(GAS_WEBAPP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return resp.json();
+    }
+
+    function showLoginMsg(type, text) {
+      const el = document.getElementById('loginMsg');
+      el.className = 'login-msg ' + type;
+      el.textContent = text;
+    }
+
+    function showBoxMsg(id, type, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'msg-box ' + type;
+      el.textContent = text;
+    }
+
+    async function initLoginCheck() {
+      try {
+        const res = await callGas({ action: 'adminCheckConfig' });
+        const box = document.getElementById('loginEmailHint');
+        if (res.status === 'ok' && res.hasAdminEmail) {
+          box.textContent = '📧 已綁定 GAS 部署者信箱：' + res.maskedEmail;
+        } else {
+          box.textContent = '⚠️ 無法自動偵測部署者信箱，請先於試算表選單點「🔐 綁定目前帳號為網頁後台管理員」。';
+        }
+      } catch (err) {
+        document.getElementById('loginEmailHint').textContent = '⚠️ 無法連線至 GAS，請重新整理。';
+      }
+    }
+
+    async function requestAdminOtp() {
+      const btn = document.getElementById('btnSendAdminOtp');
+      btn.disabled = true;
+      showLoginMsg('info', '⏳ 正在寄送 6 碼管理員登入碼…');
+      try {
+        const res = await callGas({ action: 'adminSendOtp' });
+        if (res.status === 'otp_sent' || res.status === 'cooldown') {
+          showLoginMsg('ok', '✅ ' + res.message);
+          document.getElementById('otpInputArea').style.display = 'block';
+          document.getElementById('adminOtpInput').focus();
+          let cd = 60;
+          if (otpCdTimer) clearInterval(otpCdTimer);
+          otpCdTimer = setInterval(() => {
+            cd--;
+            if (cd <= 0) { clearInterval(otpCdTimer); btn.disabled = false; btn.textContent = '📩 重新寄送登入碼'; }
+            else btn.textContent = `⏳ ${cd} 秒後可重寄`;
+          }, 1000);
+        } else {
+          showLoginMsg('error', '⚠️ ' + (res.message || '寄送失敗'));
+          btn.disabled = false;
+        }
+      } catch (err) {
+        showLoginMsg('error', '⚠️ 網路異常。');
+        btn.disabled = false;
+      }
+    }
+
+    function handleAdminOtpInput() {
+      const el = document.getElementById('adminOtpInput');
+      el.value = el.value.replace(/\D/g, '').slice(0, 6);
+      if (el.value.length === 6) submitAdminOtp();
+    }
+
+    async function submitAdminOtp() {
+      const code = document.getElementById('adminOtpInput').value.trim();
+      if (code.length !== 6) return;
+      showLoginMsg('info', '⏳ 驗證中…');
+      try {
+        const res = await callGas({ action: 'adminVerifyOtp', otpCode: code });
+        if (res.status === 'ok' && res.adminToken) {
+          adminToken = res.adminToken;
+          sessionStorage.setItem('fsjh_camp_admin_token', adminToken);
+          enterAdminApp();
+        } else {
+          showLoginMsg('error', '⚠️ ' + (res.message || '驗證失敗'));
+        }
+      } catch (err) {
+        showLoginMsg('error', '⚠️ 網路異常。');
+      }
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem('fsjh_camp_admin_token');
+      adminToken = '';
+      document.getElementById('adminApp').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+      initLoginCheck();
+    }
+
+    async function enterAdminApp() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminApp').style.display = 'block';
+      await refreshDashboard();
+    }
+
+    function switchAdminTab(tab) {
+      const map = { dash: ['tabDash', 'navBtnDash'], lottery: ['tabLottery', 'navBtnLottery'], print: ['tabPrint', 'navBtnPrint'], raw: ['tabRaw', 'navBtnRaw'], settings: ['tabSettings', 'navBtnSettings'] };
+      Object.keys(map).forEach(k => {
+        document.getElementById(map[k][0]).classList.toggle('active', k === tab);
+        document.getElementById(map[k][1]).classList.toggle('active', k === tab);
+      });
+      if (tab === 'print') renderPrintSheet();
+    }
+
+    function isoToDatetimeLocal(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const pad = n => String(n).padStart(2, '0');
+      const tw = new Date(d.getTime() + 8 * 3600000);
+      return `${tw.getUTCFullYear()}-${pad(tw.getUTCMonth() + 1)}-${pad(tw.getUTCDate())}T${pad(tw.getUTCHours())}:${pad(tw.getUTCMinutes())}`;
+    }
+
+    async function refreshDashboard() {
+      try {
+        const res = await callGas({ action: 'r2_adminDashboard', adminToken: adminToken });
+        if (res.status === 'unauthorized') { adminLogout(); return; }
+        if (res.status !== 'ok') { showBoxMsg('dashMsgBox', 'error', '⚠️ ' + (res.message || '載入失敗')); return; }
+
+        dashboardData = res;
+        document.getElementById('topAdminEmail').textContent = '部署者：' + res.adminEmail;
+        document.getElementById('topMailQuota').textContent = '今日寄信額度：' + res.remainingMailQuota + ' 封';
+        document.getElementById('topPublishState').textContent = res.isResultsPublished ? '📢 2027 名單已公布' : '🔒 2027 名單未公布';
+        const pubBtn = document.getElementById('btnTogglePublish');
+        pubBtn.textContent = res.isResultsPublished ? '🔒 隱藏 2027.html 公開名單' : '📢 公布 2027 名單至 2027.html';
+
+        renderCampCards();
+        renderResultsTable();
+        renderRawRegsTable();
+        renderSettingsForm();
+        renderPrintSheet();
+      } catch (err) {
+        showBoxMsg('dashMsgBox', 'error', '⚠️ 網路連線異常，無法讀取 2027 儀表板。');
+      }
+    }
+
+    function renderCampCards() {
+      const grid = document.getElementById('campCardsGrid');
+      grid.innerHTML = dashboardData.campStats.map(c => `
+        <div class="camp-stat-card">
+          <div class="camp-stat-title">${escapeHtml(c.shortName)}</div>
+          <div class="stat-mini-grid">
+            <div class="stat-mini">登記 <span class="stat-num">${c.regTotal}</span> 人<br><small style="color:#64748b;">合格 ${c.regEligible}／不符 ${c.regIneligible}</small></div>
+            <div class="stat-mini">確定參加 <span class="stat-num green">${c.confirmedCount}</span>/${c.quota}<br><small style="color:#64748b;">本批正取 ${c.admittedCount} 人</small></div>
+            <div class="stat-mini">待回覆 <span class="stat-num amber">${c.pendingCount}</span>${c.expiredCount > 0 ? ` <small style="color:#dc2626;">(逾期${c.expiredCount})</small>` : ''}</div>
+            <div class="stat-mini">放棄 <span class="stat-num red">${c.declinedCount}</span> ｜ 備取 <strong>${c.waitlistCount}</strong></div>
+          </div>
+          <div style="margin-top:8px; font-size:0.82rem; color:#475569; font-weight:700;">
+            🍱 便當：葷 ${c.lunchMeat} ｜ 素 ${c.lunchVeg} ｜ 自理 ${c.lunchSelf}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderResultsTable() {
+      if (!dashboardData) return;
+      const campF = document.getElementById('resFilterCamp').value;
+      const statusF = document.getElementById('resFilterStatus').value;
+      const q = document.getElementById('resSearchInput').value.trim().toLowerCase();
+
+      const rows = dashboardData.results.filter(r => {
+        if (campF !== 'all' && r.campId !== campF) return false;
+        if (statusF === 'admitted' && !r.isAdmitted) return false;
+        if (statusF === 'confirmed' && r.confirmStatus.indexOf('確定參加') < 0) return false;
+        if (statusF === 'pending' && !(r.isAdmitted && (!r.confirmStatus || r.confirmStatus.indexOf('待回覆') >= 0))) return false;
+        if (statusF === 'expired' && !r.isPendingExpired) return false;
+        if (statusF === 'waitlist' && !r.isWaitlist) return false;
+        if (statusF === 'ineligible' && r.status.indexOf('不符年級資格') < 0) return false;
+        if (statusF === 'declined' && r.status.indexOf('放棄') < 0) return false;
+        if (q && (r.studentName + r.school + r.parentName + r.phone + r.email).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      });
+
+      document.getElementById('resultTableCountText').textContent = `顯示 ${rows.length} / 共 ${dashboardData.results.length} 筆`;
+      const tbody = document.getElementById('resultsTableBody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:22px; color:#64748b;">尚無符合條件之 2027 抽籤紀錄</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const resTag = r.isAdmitted ? 'tag-green' : (r.isWaitlist ? 'tag-blue' : (r.status.indexOf('放棄') >= 0 ? 'tag-red' : 'tag-gray'));
+        const confTag = r.confirmStatus.indexOf('確定參加') >= 0 ? 'tag-green' : (r.isPendingExpired ? 'tag-red' : (r.confirmStatus.indexOf('待回覆') >= 0 ? 'tag-amber' : 'tag-gray'));
+        const confLabel = r.isPendingExpired ? '⏰ 已逾期未回' : (r.confirmStatus || '—');
+        return `
+          <tr>
+            <td style="font-weight:700;">${escapeHtml(r.campShortName)}</td>
+            <td><span class="tag ${resTag}">${escapeHtml(r.status)}</span></td>
+            <td><strong>${escapeHtml(r.studentName)}</strong><br><small style="color:#64748b;">${escapeHtml(r.grade)}・${escapeHtml(r.gender)}</small></td>
+            <td>${escapeHtml(r.school)}</td>
+            <td>${escapeHtml(r.parentName)}<br><small>${escapeHtml(r.phone)}</small></td>
+            <td><span class="tag ${confTag}">${escapeHtml(confLabel)}</span><br><small style="color:#64748b;">${escapeHtml(r.replyDeadline || '')}</small></td>
+            <td>${escapeHtml(r.lunch || '—')}</td>
+            <td><small>${r.dob ? `${escapeHtml(r.dob)}<br>${escapeHtml(r.nationalId)}` : '—'}</small></td>
+            <td>${r.consent ? `<span class="tag tag-green">${escapeHtml(r.consent)}</span>${r.guardian ? `<br><small>${escapeHtml(r.guardian)}</small>` : ''}` : '<small style="color:#94a3b8;">尚未確認</small>'}</td>
+            <td>
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                ${r.confirmUrl ? `<button type="button" class="btn btn-outline btn-sm" onclick="copyText('${escapeHtml(r.confirmUrl)}')">📋 連結</button>` : ''}
+                ${r.isAdmitted ? `<button type="button" class="btn btn-outline btn-sm" onclick="runSingleResend(${r.rowNum}, '${escapeHtml(r.studentName)}')">📧 重寄</button>` : ''}
+                ${r.isAdmitted ? `<button type="button" class="btn btn-outline btn-sm" style="color:#b91c1c;" onclick="runSingleCancel(${r.rowNum}, '${escapeHtml(r.studentName)}')">❌ 取消</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function copyText(t) { navigator.clipboard.writeText(t).then(() => showBoxMsg('dashMsgBox', 'info', '✅ 已複製專屬確認連結！')); }
+
+    function renderRawRegsTable() {
+      if (!dashboardData) return;
+      const campF = document.getElementById('rawFilterCamp').value;
+      const gradeF = document.getElementById('rawFilterGrade').value;
+      const q = document.getElementById('rawSearchInput').value.trim().toLowerCase();
+      const rows = dashboardData.registrations.filter(r => {
+        if (campF !== 'all' && r.campId !== campF) return false;
+        if (gradeF === 'eligible' && !r.isEligibleGrade) return false;
+        if (gradeF === 'ineligible' && r.isEligibleGrade) return false;
+        if (q && (r.studentName + r.school + r.parentName + r.phone + r.email + r.notes).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      });
+      document.getElementById('rawRegCountText').textContent = `顯示 ${rows.length} / 共 ${dashboardData.registrations.length} 筆`;
+      const tbody = document.getElementById('rawRegsTableBody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding:22px; color:#64748b;">尚無符合條件之 2027 登記資料</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><small>${escapeHtml(r.timestamp)}</small></td>
+          <td><strong>${escapeHtml(r.campShortName)}</strong></td>
+          <td><strong>${escapeHtml(r.studentName)}</strong></td>
+          <td>${escapeHtml(r.school)}</td>
+          <td><span class="tag ${r.isEligibleGrade ? 'tag-green' : 'tag-red'}">${escapeHtml(r.grade)}</span></td>
+          <td>${escapeHtml(r.gender)}</td>
+          <td>${escapeHtml(r.parentName)}<br><small>${escapeHtml(r.phone)}</small></td>
+          <td><small>${escapeHtml(r.pickupMethod)}</small></td>
+          <td><small>${escapeHtml(r.notes || '—')}</small></td>
+          <td><button type="button" class="btn btn-outline btn-sm" style="color:#b91c1c;" onclick="runDeleteReg(${r.sheetRowNum}, '${escapeHtml(r.studentName)}', '${escapeHtml(r.phone)}', '${escapeHtml(r.campLabel)}')">🗑️ 刪除</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderSettingsForm() {
+      if (!dashboardData || !dashboardData.settings) return;
+      const s = dashboardData.settings;
+      document.getElementById('setQuota25').value = s.quotas.tech_0125;
+      document.getElementById('setQuota26').value = s.quotas.tech_0126;
+      document.getElementById('setQuota27').value = s.quotas.tech_0127;
+      document.getElementById('setRegStart').value = isoToDatetimeLocal(s.regStartTime);
+      document.getElementById('setRegEnd').value = isoToDatetimeLocal(s.regEndTime);
+      document.getElementById('setLotteryDateText').value = s.lotteryDateText || '';
+      document.getElementById('setConfirmDays').value = s.confirmReplyDays || 2;
+      document.getElementById('setWaitlistDays').value = s.waitlistReplyDays || 2;
+      document.getElementById('setRegPaused').checked = Boolean(s.regPaused);
+    }
+
+    async function saveAdminSettings() {
+      const btn = document.getElementById('btnSaveSettings');
+      btn.disabled = true;
+      showBoxMsg('settingsMsgBox', 'warn', '⏳ 正在儲存 2027 專頁設定…');
+      try {
+        const res = await callGas({
+          action: 'r2_adminSaveSettings',
+          adminToken: adminToken,
+          quota_tech_0125: Number(document.getElementById('setQuota25').value),
+          quota_tech_0126: Number(document.getElementById('setQuota26').value),
+          quota_tech_0127: Number(document.getElementById('setQuota27').value),
+          regStartTime: document.getElementById('setRegStart').value,
+          regEndTime: document.getElementById('setRegEnd').value,
+          lotteryDateText: document.getElementById('setLotteryDateText').value.trim(),
+          confirmReplyDays: Number(document.getElementById('setConfirmDays').value || 2),
+          waitlistReplyDays: Number(document.getElementById('setWaitlistDays').value || 2),
+          regPaused: document.getElementById('setRegPaused').checked
+        });
+        if (res.status === 'ok') { showBoxMsg('settingsMsgBox', 'info', res.message); await refreshDashboard(); }
+        else showBoxMsg('settingsMsgBox', 'error', '⚠️ ' + (res.message || '儲存失敗'));
+      } catch (err) { showBoxMsg('settingsMsgBox', 'error', '⚠️ 網路異常。'); }
+      btn.disabled = false;
+    }
+
+    async function runSendLotteryEmails() {
+      if (!confirm('確定要批次寄發 2027 抽籤結果通知信嗎？（已寄出會自動略過，每人保證最多收 1 封信）')) return;
+      const btn = document.getElementById('btnSendEmails');
+      btn.disabled = true;
+      let totA = 0, totN = 0, totMock = 0, totFail = 0, round = 0;
+      try {
+        while (round < 50) {
+          round++;
+          showBoxMsg('dashMsgBox', 'warn', `⏳ 正在批次寄發 2027 通知信（第 ${round} 批，已寄錄取 ${totA}／未錄取 ${totN} 封）…`);
+          const res = await callGas({ action: 'r2_adminSendLotteryEmails', adminToken: adminToken });
+          if (res.status !== 'ok') { showBoxMsg('dashMsgBox', 'error', '⚠️ ' + (res.message || '寄信失敗')); break; }
+          totA += res.sentAdmitted || 0;
+          totN += res.sentNotAdmitted || 0;
+          totMock += res.skippedMock || 0;
+          totFail += res.failedCount || 0;
+          if (!res.hasMore || res.quotaStopped) {
+            showBoxMsg('dashMsgBox', res.quotaStopped ? 'warn' : 'info',
+              `✅ 2027 寄信完成！共寄出錄取 ${totA} 封、未錄取綜合信 ${totN} 封` +
+              (totMock ? `、測試略過 ${totMock} 筆` : '') + (totFail ? `、失敗 ${totFail} 封` : '') + '。');
+            break;
+          }
+        }
+        await refreshDashboard();
+      } catch (err) { showBoxMsg('dashMsgBox', 'error', '⚠️ 寄信過程網路中斷，可再點一次接續未寄名單。'); }
+      btn.disabled = false;
+    }
+
+    async function runWaitlistReplacement() {
+      if (!confirm('確定要檢查 2027 逾期未回覆者並依序遞補下一位備取生嗎？')) return;
+      const btn = document.getElementById('btnWaitlist');
+      btn.disabled = true;
+      showBoxMsg('dashMsgBox', 'warn', '⏳ 正在執行 2027 逾期與遞補作業…');
+      try {
+        const res = await callGas({ action: 'r2_adminProcessWaitlist', adminToken: adminToken });
+        if (res.status === 'ok') { showBoxMsg('dashMsgBox', 'info', '✅ ' + res.message); await refreshDashboard(); }
+        else showBoxMsg('dashMsgBox', 'error', '⚠️ ' + (res.message || '執行失敗'));
+      } catch (err) { showBoxMsg('dashMsgBox', 'error', '⚠️ 網路異常。'); }
+      btn.disabled = false;
+    }
+
+    async function runTogglePublish() {
+      const targetPub = !(dashboardData && dashboardData.isResultsPublished);
+      if (!confirm(targetPub ? '確定要公布 2027 錄取名單（遮蔽中間字）至 2027.html 嗎？' : '確定要隱藏 2027.html 公開名單嗎？')) return;
+      const res = await callGas({ action: 'r2_adminTogglePublish', adminToken: adminToken, publish: targetPub });
+      if (res.status === 'ok') { showBoxMsg('dashMsgBox', 'info', res.message); await refreshDashboard(); }
+      else showBoxMsg('dashMsgBox', 'error', '⚠️ ' + res.message);
+    }
+
+    async function runSingleResend(rowNum, name) {
+      const ext = prompt(`重寄「${name}」的 2027 錄取確認信。\n若需順便展延回覆期限請輸入天數（例如 2），維持原期限請留 0：`, '0');
+      if (ext === null) return;
+      const res = await callGas({ action: 'r2_adminResendEmail', adminToken: adminToken, rowNum: rowNum, extendDays: Number(ext || 0) });
+      if (res.status === 'ok') { showBoxMsg('dashMsgBox', 'info', res.message); await refreshDashboard(); }
+      else showBoxMsg('dashMsgBox', 'error', '⚠️ ' + res.message);
+    }
+
+    async function runSingleCancel(rowNum, name) {
+      const reason = prompt(`確定要將「${name}」標記放棄以釋出名額嗎？請輸入原因：`, '家長電話通知放棄');
+      if (reason === null) return;
+      const res = await callGas({ action: 'r2_adminCancelAdmitted', adminToken: adminToken, rowNum: rowNum, reason: reason });
+      if (res.status === 'ok') { showBoxMsg('dashMsgBox', 'info', res.message); await refreshDashboard(); }
+      else showBoxMsg('dashMsgBox', 'error', '⚠️ ' + res.message);
+    }
+
+    async function runDeleteReg(rowNum, name, phone, campLabel) {
+      if (!confirm(`確定永久刪除「${name}」（${phone}）於 2027 報名表的紀錄嗎？`)) return;
+      const res = await callGas({ action: 'r2_adminDeleteRegistration', adminToken: adminToken, sheetRowNum: rowNum, studentName: name, phone: phone, campLabel: campLabel });
+      if (res.status === 'ok') { showBoxMsg('dashMsgBox', 'info', res.message); await refreshDashboard(); }
+      else showBoxMsg('dashMsgBox', 'error', '⚠️ ' + res.message);
+    }
+
+    async function runSeedTestData() {
+      const count = Number(document.getElementById('seedCountSelect').value);
+      const inc = document.getElementById('seedIncludeDeployer').checked;
+      const extra = document.getElementById('seedExtraEmails').value.trim();
+      if (!confirm('確定要寫入 2027 測試資料嗎？（只寫入 2027_報名資料，絕不影響第一階段）')) return;
+      const btn = document.getElementById('btnSeedTest');
+      btn.disabled = true;
+      showBoxMsg('testToolMsgBox', 'warn', '⏳ 寫入 2027 測試資料中…');
+      const res = await callGas({ action: 'r2_adminSeedTestData', adminToken: adminToken, count: count, includeDeployerSample: inc, extraTestEmails: extra });
+      if (res.status === 'ok') { showBoxMsg('testToolMsgBox', 'info', res.message); await refreshDashboard(); }
+      else showBoxMsg('testToolMsgBox', 'error', '⚠️ ' + res.message);
+      btn.disabled = false;
+    }
+
+    async function runClearTestData() {
+      if (!confirm('確定清除所有 2027 測試資料並重置 2027 抽籤分頁嗎？（原第一階段完全不受影響）')) return;
+      const btn = document.getElementById('btnClearTest');
+      btn.disabled = true;
+      showBoxMsg('testToolMsgBox', 'warn', '⏳ 清除 2027 測試資料中…');
+      const res = await callGas({ action: 'r2_adminClearTestData', adminToken: adminToken });
+      if (res.status === 'ok') { showBoxMsg('testToolMsgBox', 'info', res.message); await refreshDashboard(); }
+      else showBoxMsg('testToolMsgBox', 'error', '⚠️ ' + res.message);
+      btn.disabled = false;
+    }
+
+    async function runPurgePii() {
+      const phrase = prompt('⚠️ 將永久清空 2027 專頁所有出生年月日與身分證字號！確定請輸入：確認清除個資');
+      if (phrase === null) return;
+      const res = await callGas({ action: 'r2_adminPurgePii', adminToken: adminToken, confirmPhrase: phrase.trim() });
+      if (res.status === 'ok') { showBoxMsg('piiMsgBox', 'info', res.message); await refreshDashboard(); }
+      else showBoxMsg('piiMsgBox', 'error', '⚠️ ' + res.message);
+    }
+
+    // ========== 公開抽籤舞台 ==========
+    function startLiveClock() {
+      const update = () => {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        document.getElementById('stageLiveClock').textContent =
+          `${d.getFullYear() - 1911}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    function updateStageModeUI() {
+      const mode = document.querySelector('input[name="lotteryMode"]:checked').value;
+      const badge = document.getElementById('stageModeBadge');
+      badge.className = 'stage-mode-badge ' + (mode === 'live' ? 'live' : 'demo');
+      badge.textContent = mode === 'live' ? '🔴 正式公開抽籤' : '🎭 彩排預演';
+    }
+
+    function playTone(freq, dur) {
+      if (!document.getElementById('stageSoundOn').checked) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+      const pcs = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width, y: -10, vx: (Math.random() - 0.5) * 5, vy: 2 + Math.random() * 4,
+        c: ['#fde047', '#38bdf8', '#4ade80', '#f472b6', '#ffffff'][Math.floor(Math.random() * 5)], s: 5 + Math.random() * 5
+      }));
+      let f = 0;
+      const step = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pcs.forEach(p => { p.x += p.vx; p.y += p.vy; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s * 0.6); });
+        if (++f < 75) requestAnimationFrame(step); else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      };
+      step();
+    }
+
+    function displayNameForStage(item) {
+      return document.getElementById('stagePrivacyMask').checked ? item.maskedName : item.studentName;
+    }
+
+    function renderStageCampPills() {
+      if (!stageSession) return;
+      document.getElementById('stageCampPills').innerHTML = stageSession.rounds.map((r, i) => `
+        <div class="stage-camp-pill ${i === currentRoundIdx ? 'current' : (i < currentRoundIdx ? 'done' : '')}">
+          ${i < currentRoundIdx ? '✅ ' : (i === currentRoundIdx ? '🎲 ' : '')}${escapeHtml(r.shortName)}<br>
+          <small>名額 ${r.quota} ｜ 正取 ${i < currentRoundIdx || i === lastDisplayedRoundIdx ? r.admitted.length : '—'}</small>
+        </div>
+      `).join('');
+    }
+
+    async function startWebLottery() {
+      const mode = document.querySelector('input[name="lotteryMode"]:checked').value;
+      const dryRun = mode !== 'live';
+      if (!dryRun && !confirm('⚠️ 即將執行 2027 專頁【正式公開抽籤】並寫入「2027_抽籤結果名單」（絕不動原第一階段名單）！\n確定啟動嗎？')) return;
+      const btn = document.getElementById('btnStartLottery');
+      btn.disabled = true;
+      document.getElementById('drumWindow').textContent = '⏳ 正在執行公平洗牌與均衡配額…';
+      try {
+        const res = await callGas({ action: 'r2_adminRunLottery', adminToken: adminToken, dryRun: dryRun });
+        if (res.status !== 'ok') { alert(res.message || '抽籤失敗'); btn.disabled = false; return; }
+        stageSession = res;
+        lastDisplayedRoundIdx = -1;
+        document.getElementById('stageAuditCode').textContent = `見證編號：${res.auditCode}（${res.drawTime}）`;
+        prepareRoundReady(0);
+        if (!dryRun) await refreshDashboard();
+      } catch (err) { alert('網路異常！'); }
+      btn.disabled = false;
+    }
+
+    function prepareRoundReady(idx) {
+      currentRoundIdx = idx;
+      renderStageCampPills();
+      const rd = stageSession.rounds[idx];
+      document.getElementById('drumRoundTitle').textContent = `🎯 第 ${idx + 1} 梯次開獎：${rd.label}`;
+      document.getElementById('drumRoundStats').textContent = `總登記 ${rd.totalApplicants} 人（合格 ${rd.eligibleCount} 人 ／ 不符年級資格 ${rd.ineligibleCount} 人）｜本梯名額 ${rd.quota} 名`;
+      document.getElementById('drumWindow').textContent = '🎲 準備開獎，請按下方按鈕！';
+      document.getElementById('stageWinnersGrid').innerHTML = '';
+      document.getElementById('stageFairnessBar').style.display = 'none';
+      document.getElementById('btnDrawNextRound').style.display = 'inline-flex';
+      document.getElementById('btnDrawNextRound').textContent = `▶️ 揭曉第 ${idx + 1} 梯次`;
+      document.getElementById('btnAutoPlayAll').style.display = 'inline-flex';
+    }
+
+    function rerenderCurrentStage() {
+      if (!stageSession || lastDisplayedRoundIdx < 0) return;
+      const rd = stageSession.rounds[lastDisplayedRoundIdx];
+      document.getElementById('stageWinnersGrid').innerHTML = rd.admitted.map(w => `
+        <div class="winner-card">
+          <div class="winner-top-row"><span class="winner-seq">#${w.order}</span><span class="winner-name">${escapeHtml(displayNameForStage(w))}</span></div>
+          <div class="winner-sub">${escapeHtml(w.school)}・${escapeHtml(w.grade)}</div>
+        </div>
+      `).join('');
+    }
+
+    async function autoPlayRemainingRounds() {
+      if (stageIsAnimating || !stageSession) return;
+      autoPlayActive = true;
+      for (let i = currentRoundIdx; i < stageSession.rounds.length; i++) {
+        if (!autoPlayActive) break;
+        currentRoundIdx = i;
+        await playCampRoundAnimation(i);
+        if (autoPlayActive && i < stageSession.rounds.length - 1) {
+          const nextName = stageSession.rounds[i + 1].shortName;
+          autoPlaySkipNow = false;
+          for (let s = 5; s > 0; s--) {
+            if (!autoPlayActive || autoPlaySkipNow) break;
+            const cd = document.getElementById('autoPlayCountdownArea');
+            if (cd) cd.innerHTML = `⏳ 完整名單展示中，<strong>${s} 秒</strong>後進入「${escapeHtml(nextName)}」 <button type="button" class="btn btn-outline btn-sm" onclick="autoPlayActive=false">⏸️ 停留</button> <button type="button" class="btn btn-amber btn-sm" onclick="autoPlaySkipNow=true">⏭️ 下一梯</button>`;
+            for (let m = 0; m < 10 && autoPlayActive && !autoPlaySkipNow; m++) await new Promise(r => setTimeout(r, 100));
+          }
+        }
+      }
+      autoPlayActive = false;
+    }
+
+    async function playNextCampRound() {
+      if (!stageIsAnimating && stageSession) await playCampRoundAnimation(currentRoundIdx);
+    }
+
+    async function playCampRoundAnimation(idx) {
+      const rd = stageSession.rounds[idx];
+      lastDisplayedRoundIdx = idx;
+      stageIsAnimating = true;
+      document.getElementById('btnDrawNextRound').style.display = 'none';
+      document.getElementById('btnAutoPlayAll').style.display = 'none';
+      renderStageCampPills();
+      document.getElementById('lotteryStage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      const drum = document.getElementById('drumWindow');
+      const grid = document.getElementById('stageWinnersGrid');
+      const fairBar = document.getElementById('stageFairnessBar');
+      grid.innerHTML = ''; fairBar.style.display = 'none';
+      document.getElementById('drumRoundTitle').textContent = `🎰 正在隨機抽籤：${rd.label}`;
+      document.getElementById('drumRoundStats').textContent = `總登記 ${rd.totalApplicants} 人（合格 ${rd.eligibleCount} 人 ／ 不符年級資格 ${rd.ineligibleCount} 人）｜本梯名額 ${rd.quota} 名`;
+
+      if (rd.admitted.length === 0) {
+        drum.textContent = '（本梯次目前無符合資格之名單）';
+        stageIsAnimating = false;
+        if (idx + 1 < stageSession.rounds.length) prepareRoundReady(idx + 1);
+        return;
+      }
+
+      const pool = rd.candidates.length ? rd.candidates : rd.admitted;
+      for (let t = 0; t < 24; t++) {
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        drum.textContent = `🎲 ${displayNameForStage(pick)}（${pick.school}）`;
+        playTone(520 + t * 15, 0.04);
+        await new Promise(r => setTimeout(r, t < 16 ? 60 : 95));
+      }
+      drum.textContent = `🎉 恭喜以下 ${rd.admitted.length} 位同學獲選錄取！`;
+      playTone(880, 0.2); fireConfetti();
+
+      for (let i = 0; i < rd.admitted.length; i++) {
+        const w = rd.admitted[i];
+        const card = document.createElement('div');
+        card.className = 'winner-card';
+        card.innerHTML = `<div class="winner-top-row"><span class="winner-seq">#${w.order}</span><span class="winner-name">${escapeHtml(displayNameForStage(w))}</span></div><div class="winner-sub">${escapeHtml(w.school)}・${escapeHtml(w.grade)}</div>`;
+        grid.appendChild(card);
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight - 28) window.scrollBy({ top: rect.bottom - window.innerHeight + 84, behavior: 'smooth' });
+        await new Promise(r => setTimeout(r, 75));
+      }
+
+      fairBar.style.display = 'block';
+      fairBar.innerHTML =
+        `<div>✅ 開獎完成：正取 <strong>${rd.admitted.length} 名</strong>（男 <strong>${rd.admittedMaleCount || 0}</strong>／女 <strong>${rd.admittedFemaleCount || 0}</strong>）` +
+        ` ｜ 跨梯／已錄取略過 <strong>${rd.skippedDuplicateCount} 人</strong> ｜ 備取 <strong>${rd.waitlistCount} 名</strong>` +
+        (rd.ineligibleCount > 0 ? ` ｜ 不符年級資格 <strong>${rd.ineligibleCount} 人</strong>` : '') +
+        (stageSession.dryRun ? ' ｜ ⚠️ 彩排未寫入</div>' : ' ｜ 💾 已寫入 2027_抽籤結果名單</div>') +
+        `<div id="autoPlayCountdownArea" style="margin-top:6px; color:#fde047;"></div>`;
+
+      stageIsAnimating = false;
+      if (idx + 1 < stageSession.rounds.length) {
+        currentRoundIdx = idx + 1;
+        if (!autoPlayActive) {
+          document.getElementById('btnDrawNextRound').style.display = 'inline-flex';
+          document.getElementById('btnDrawNextRound').textContent = `⏭️ 開獎下一梯次（${stageSession.rounds[currentRoundIdx].shortName}）`;
+          document.getElementById('btnAutoPlayAll').style.display = 'inline-flex';
+        }
+      } else {
+        currentRoundIdx = stageSession.rounds.length;
+        renderStageCampPills();
+        document.getElementById('drumRoundTitle').textContent = stageSession.dryRun ? '🎭 2027 彩排預演完成！' : '🏆 2027 正式抽籤全部完成！';
+      }
+    }
+
+    async function toggleScreenRecord() {
+      const btn = document.getElementById('btnRecordScreen');
+      const rec = document.getElementById('recIndicator');
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        if (captureStream) captureStream.getTracks().forEach(t => t.stop());
+        rec.classList.remove('on');
+        btn.textContent = '🎥 開始網頁錄影';
+        return;
+      }
+      try {
+        captureStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(captureStream, { mimeType: 'video/webm' });
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = url; a.download = '福山科技營2027_公開抽籤錄影.webm'; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+        };
+        mediaRecorder.start();
+        rec.classList.add('on');
+        btn.textContent = '⏹️ 停止並下載錄影';
+      } catch (_) {}
+    }
+
+    // ========== A4 列印與合併總表中心 ==========
+    function getPrintGroups() {
+      if (!dashboardData) return [];
+      const source = document.getElementById('printSourceSelect').value;
+      const campSel = document.getElementById('printCampSelect').value;
+      const scope = document.getElementById('printScopeSelect').value;
+      const targetIds = campSel === 'all_science' ? ['tech_0125', 'tech_0126', 'tech_0127'] : [campSel];
+
+      const r2Admitted = dashboardData.results.filter(r => r.isAdmitted);
+      const r1Admitted = source === 'merged' ? (dashboardData.round1AdmittedForMerge || []) : [];
+      const combined = r1Admitted.concat(r2Admitted);
+
+      return targetIds.map(cid => {
+        const c = dashboardData.campStats.find(x => x.id === cid) || { id: cid, label: cid, dateText: '' };
+        let rows = combined.filter(r => r.campId === cid);
+        if (scope === 'confirmed_only') rows = rows.filter(r => (r.confirmStatus || '').indexOf('確定參加') >= 0);
+        return { camp: c, rows: rows };
+      });
+    }
+
+    function renderPrintSheet() {
+      const container = document.getElementById('printSheetPreview');
+      if (!dashboardData) { container.innerHTML = ''; return; }
+      const source = document.getElementById('printSourceSelect').value;
+      const sourceLabel = source === 'merged' ? '合併總表（全部正取名單）' : '2027 專頁名單';
+      const type = document.getElementById('printTypeSelect').value;
+      const groups = getPrintGroups();
+
+      container.innerHTML = groups.map(g => {
+        const c = g.camp, rows = g.rows;
+        if (type === 'checkin') {
+          return `
+            <div class="print-doc-page">
+              <div class="print-doc-header">
+                <h2>高雄市立福山國民中學 116 年寒假科技體驗營｜報到簽到點名表（${sourceLabel}）</h2>
+                <div class="print-doc-sub">${escapeHtml(c.label)} ｜ ${escapeHtml(c.dateText)} ｜ 總人數：${rows.length} 人</div>
+              </div>
+              <table class="print-table">
+                <thead><tr><th style="width:40px;">序號</th><th>學生姓名</th><th>就讀學校</th><th>年級／性別</th><th>家長／聯絡手機</th><th>放學接送方式</th><th style="width:76px;">午餐</th><th style="width:95px;">報到簽名</th></tr></thead>
+                <tbody>
+                  ${rows.length === 0 ? '<tr><td colspan="8" class="center" style="padding:16px;">尚無符合條件之名單</td></tr>' : rows.map((r, i) => `
+                    <tr>
+                      <td class="center">${i + 1}</td>
+                      <td class="center"><strong>${escapeHtml(r.studentName)}</strong></td>
+                      <td>${escapeHtml(r.school)}</td>
+                      <td class="center">${escapeHtml(r.grade)}／${escapeHtml(r.gender)}</td>
+                      <td>${escapeHtml(r.parentName)}（${escapeHtml(r.phone)}）</td>
+                      <td>${escapeHtml(r.pickupMethod)}</td>
+                      <td class="center">${escapeHtml(r.lunch || '待回填')}</td>
+                      <td></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+        if (type === 'insurance') {
+          return `
+            <div class="print-doc-page">
+              <div class="print-doc-header">
+                <h2>高雄市立福山國民中學 116 年寒假科技體驗營｜團體旅遊平安險造冊表（${sourceLabel}）</h2>
+                <div class="print-doc-sub">${escapeHtml(c.label)} ｜ ${escapeHtml(c.dateText)} ｜ 人數：${rows.length} 人 ｜ ※ 僅供投保用，用畢依法銷毀</div>
+              </div>
+              <table class="print-table">
+                <thead><tr><th style="width:38px;">序號</th><th>學生姓名</th><th>出生年月日</th><th>身分證字號</th><th>就讀學校</th><th>法定代理人／關係</th><th>同意事項確認</th><th>線上確認時間</th></tr></thead>
+                <tbody>
+                  ${rows.length === 0 ? '<tr><td colspan="8" class="center" style="padding:16px;">尚無符合條件之名單</td></tr>' : rows.map((r, i) => `
+                    <tr>
+                      <td class="center">${i + 1}</td>
+                      <td class="center"><strong>${escapeHtml(r.studentName)}</strong></td>
+                      <td class="center">${escapeHtml(r.dob || '尚未回填')}</td>
+                      <td class="center" style="font-family:monospace; font-weight:700;">${escapeHtml(r.nationalId || '尚未回填')}</td>
+                      <td>${escapeHtml(r.school)}</td>
+                      <td class="center">${escapeHtml(r.guardian || r.parentName)}</td>
+                      <td class="center">${escapeHtml(r.consent || '待確認')}</td>
+                      <td class="center">${escapeHtml(r.replyTime || '尚未回覆')}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+        const meat = rows.filter(r => r.lunch === '葷食');
+        const veg = rows.filter(r => r.lunch === '素食');
+        const self = rows.filter(r => (r.lunch || '').indexOf('自理') >= 0);
+        const pend = rows.filter(r => !r.lunch || (r.lunch !== '葷食' && r.lunch !== '素食' && r.lunch.indexOf('自理') < 0));
+        return `
+          <div class="print-doc-page">
+            <div class="print-doc-header">
+              <h2>高雄市立福山國民中學 116 年寒假科技體驗營｜午餐訂購統計單（${sourceLabel}）</h2>
+              <div class="print-doc-sub">${escapeHtml(c.label)} ｜ ${escapeHtml(c.dateText)}</div>
+            </div>
+            <div class="print-lunch-summary">
+              <span>🍖 葷食：${meat.length} 份</span>
+              <span>🥬 素食：${veg.length} 份</span>
+              <span>🥡 自理：${self.length} 人</span>
+              <span>⏳ 尚未回填：${pend.length} 人</span>
+              <span>📊 總計：${rows.length} 人</span>
+            </div>
+            <table class="print-table">
+              <thead><tr><th style="width:40px;">序號</th><th>學生姓名</th><th>就讀學校</th><th>餐食選擇</th><th>備註／過敏</th></tr></thead>
+              <tbody>
+                ${rows.length === 0 ? '<tr><td colspan="5" class="center" style="padding:16px;">尚無名單</td></tr>' : rows.map((r, i) => `
+                  <tr><td class="center">${i + 1}</td><td class="center"><strong>${escapeHtml(r.studentName)}</strong></td><td>${escapeHtml(r.school)}</td><td class="center"><strong>${escapeHtml(r.lunch || '尚未回填')}</strong></td><td>${escapeHtml(r.notes || '')}</td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function downloadCsv(filename, headers, rows) {
+      const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      const lines = [headers.map(esc).join(',')].concat(rows.map(r => r.map(esc).join(',')));
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    function exportPrintCsv() {
+      const groups = getPrintGroups();
+      const flat = [];
+      groups.forEach(g => g.rows.forEach(r => flat.push(r)));
+      const headers = ['批次來源', '梯次', '錄取狀態', '確認狀態', '回覆時間', '學生姓名', '就讀學校', '年級', '性別', '家長姓名', '聯絡手機', 'Email', '放學接送', '午餐葷素', '出生年月日', '身分證字號', '法定代理人', '同意事項', '備註'];
+      const rows = flat.map(r => [r.sourceBatch || '', r.campShortName, r.status, r.confirmStatus, r.replyTime, r.studentName, r.school, r.grade, r.gender, r.parentName, "'" + r.phone, r.email, r.pickupMethod, r.lunch, r.dob, r.nationalId, r.guardian, r.consent, r.notes]);
+      const src = document.getElementById('printSourceSelect').value;
+      downloadCsv(src === 'merged' ? '福山科技營_合併總報表(含保險午餐).csv' : '福山科技營_2027報表.csv', headers, rows);
+    }
+
+    function exportR2RawCsv() {
+      if (!dashboardData) return;
+      const headers = ['登記時間', '報名梯次', '學生姓名', '就讀學校', '年級', '性別', '家長姓名', '聯絡手機', 'Email', '放學接送', '備註'];
+      const rows = dashboardData.registrations.map(r => [r.timestamp, r.campLabel, r.studentName, r.school, r.grade, r.gender, r.parentName, "'" + r.phone, r.email, r.pickupMethod, r.notes]);
+      downloadCsv('福山科技營_2027原始登記名單.csv', headers, rows);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      startLiveClock();
+      updateStageModeUI();
+      if (adminToken) enterAdminApp();
+      else initLoginCheck();
+    });
+  </script>
+</body>
+</html>
